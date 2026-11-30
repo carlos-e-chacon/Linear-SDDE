@@ -687,8 +687,9 @@ Tabla&nbsp;3.1: Variables de estado, forzantes climáticas y parámetros del mod
 <ol type="1">
 <li><p><strong>Condición de Lipschitz global:</strong> Para cualesquiera <span class="math inline">\(x_1, x_2, y_1, y_2 \in \mathbb{R}\)</span> y todo <span class="math inline">\(t \in [0, T]\)</span>, utilizando la desigualdad elemental <span class="math inline">\((a + b)^2 \le 2(a^2 + b^2)\)</span>, se tiene que: <span id="eq-prueba-lipschitz"><span class="math display">\[
 \begin{aligned}
-|\mu(t, x_1, y_1) - \mu(t, x_2, y_2)|^2 + |g(t, x_1, y_1) - g(t, x_2, y_2)|^2 &amp;= |\beta(x_1 - x_2) + \gamma(y_1 - y_2)|^2 + |\sigma(x_1 - x_2)|^2 \\
-&amp;\le (2\beta^2 + \sigma^2)|x_1 - x_2|^2 + 2\gamma^2|y_1 - y_2|^2 \\
+|\mu(t, x_1, y_1) - \mu(t, x_2, y_2)|^2 &amp; + |g(t, x_1, y_1) - g(t, x_2, y_2)|^2 \\
+&amp; = |\beta(x_1 - x_2) + \gamma(y_1 - y_2)|^2 + |\sigma(x_1 - x_2)|^2\\  
+&amp; \le (2\beta^2 + \sigma^2)|x_1 - x_2|^2 + 2\gamma^2|y_1 - y_2|^2 \\
 &amp;\le K_L \left( |x_1 - x_2|^2 + |y_1 - y_2|^2 \right),
 \end{aligned}
 \tag{3.6}\]</span></span> donde <span class="math inline">\(K_L = \max(2\beta^2 + \sigma^2, 2\gamma^2) &gt; 0\)</span> es una constante independiente de <span class="math inline">\(t\)</span>.</p></li>
@@ -731,7 +732,10 @@ X_{n+1} = X_n + \left[\alpha + \beta X_n + \gamma X_{n-k} + \delta^\top C_n\righ
 <p>donde <span class="math inline">\(\Delta W_n = W(t_{n+1}) - W(t_n) = \sqrt{\Delta t}\,Z_n\)</span>, con <span class="math inline">\(Z_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)\)</span>, representa el incremento independiente del Movimiento Browniano en cada subintervalo.</p>
 <p>Como se demostró en la <a href="cap1_matematicos.html#sec-euler-maruyama" class="quarto-xref"><span>Sección 1.5</span></a>, al ser multiplicativo el coeficiente de difusión (<span class="math inline">\(\partial g / \partial x = \sigma \neq 0\)</span>), el esquema de Euler-Maruyama posee orden de convergencia fuerte <span class="math inline">\(\gamma = 1/2\)</span> y orden débil <span class="math inline">\(\beta = 1.0\)</span>, y difiere algebraicamente del <strong>esquema de Milstein</strong> (de orden fuerte <span class="math inline">\(\gamma = 1.0\)</span>), cuya actualización incorpora el término corrector de segundo orden de Itô-Taylor:</p>
 <p><span id="eq-milstein-fenologico"><span class="math display">\[
-X_{n+1}^{\text{Mil}} = X_n^{\text{Mil}} + \left[\alpha + \beta X_n^{\text{Mil}} + \gamma X_{n-k}^{\text{Mil}} + \delta^\top C_n\right]\Delta t + \sigma X_n^{\text{Mil}} \Delta W_n + \frac{1}{2}\sigma^2 X_n^{\text{Mil}}\left[(\Delta W_n)^2 - \Delta t\right].
+\begin{aligned}
+X_{n+1}^{\text{Mil}} =  X_n^{\text{Mil}} &amp; + \left[\alpha + \beta X_n^{\text{Mil}} + \gamma X_{n-k}^{\text{Mil}} + \delta^\top C_n\right]\Delta t \\
+&amp; + \sigma X_n^{\text{Mil}} \Delta W_n + \frac{1}{2}\sigma^2 X_n^{\text{Mil}}\left[(\Delta W_n)^2 - \Delta t\right].
+\end{aligned}
 \tag{3.12}\]</span></span></p>
 <p>En el flujo de inferencia estadística se adopta la <a href="#eq-euler-maruyama-fenologico" class="quarto-xref">Ecuación&nbsp;<span>3.11</span></a> porque su transición condicional a un paso es exactamente gaussiana (permitiendo deducir un estimador de máxima verosimilitud condicional cerrado); paralelamente, en los Capítulos 4 y 5 se implementa la <a href="#eq-milstein-fenologico" class="quarto-xref">Ecuación&nbsp;<span>3.12</span></a> bajo Números Aleatorios Comunes para cuantificar de manera explícita la magnitud del término corrector <span class="math inline">\(\frac{1}{2}\sigma^2 X_n[(\Delta W_n)^2 - \Delta t]\)</span> sobre trayectorias y cuantiles simulados.</p>
 </section>
@@ -872,7 +876,7 @@ c = \alpha, \qquad \boldsymbol{\psi} = \boldsymbol{\delta}, \qquad
 \tag{3.26}\]</span></span></p></li>
 <li><p><strong>Ausencia de autocorrelación serial (Incrementos independientes):</strong> Puesto que el movimiento browniano posee incrementos independientes sobre intervalos disjuntos <span class="math inline">\([t, t+1)\)</span> y <span class="math inline">\([s, s+1)\)</span> para <span class="math inline">\(t \neq s\)</span>, tanto la secuencia <span class="math inline">\(\{\epsilon_t\}\)</span> como la secuencia estandarizada <span class="math inline">\(\{z_t\}\)</span> constituyen procesos de diferencias de martingala no correlacionados serialmente: <span id="eq-no-autocorrelacion"><span class="math display">\[
 \operatorname{Cov}(\epsilon_t, \epsilon_s \mid \mathcal{F}_{\max(t, s)}) = 0 \quad \text{y} \quad \operatorname{Cov}(z_t, z_s \mid \mathcal{F}_{\max(t, s)}) = \mathbb{E}[z_t z_s] = 0, \qquad \forall t \neq s.
-\tag{3.27}\]</span></span> En notación matricial, las Ecuaciones <a href="#eq-heterocedasticidad-condicional" class="quarto-xref">Ecuación&nbsp;<span>3.24</span></a>–<a href="#eq-no-autocorrelacion" class="quarto-xref">Ecuación&nbsp;<span>3.27</span></a> implican una estructura diagonal heterocedástica para <span class="math inline">\(\boldsymbol{\epsilon}\)</span> y esférica para <span class="math inline">\(\mathbf{z}\)</span>: <span id="eq-covarianza-matricial"><span class="math display">\[
+\tag{3.27}\]</span></span> En notación matricial, la <a href="#eq-heterocedasticidad-condicional" class="quarto-xref">Ecuación&nbsp;<span>3.24</span></a> y la <a href="#eq-no-autocorrelacion" class="quarto-xref">Ecuación&nbsp;<span>3.27</span></a> implican una estructura diagonal heterocedástica para <span class="math inline">\(\boldsymbol{\epsilon}\)</span> y esférica para <span class="math inline">\(\mathbf{z}\)</span>: <span id="eq-covarianza-matricial"><span class="math display">\[
 \operatorname{Var}(\boldsymbol{\epsilon} \mid \mathbf{X}) = \sigma^2 \mathbf{W}^{-1}, \qquad \operatorname{Var}(\mathbf{z} \mid \mathbf{X}) = \mathbb{E}[\mathbf{z}\mathbf{z}^\top] = \sigma^2 \mathbf{I}_n.
 \tag{3.28}\]</span></span></p></li>
 <li><p><strong>Normalidad condicional de las perturbaciones:</strong> Como consecuencia directa de la gaussianidad de <span class="math inline">\(\Delta W_t \sim \mathcal{N}(0, 1)\)</span>, la distribución condicional de transición de <span class="math inline">\(\epsilon_t\)</span> es gaussiana heterocedástica y las innovaciones estandarizadas son normales i.i.d.: <span id="eq-normalidad-z"><span class="math display">\[
@@ -1115,7 +1119,10 @@ W = \frac{\left(\sum_{i=1}^{n} a_i \hat{z}_{(i)}\right)^2}{\sum_{t=1}^{n} (\hat{
 <h4 data-number="3.5.3.2" class="anchored" data-anchor-id="prueba-de-normalidad-asintótica-de-jarque-bera"><span class="header-section-number">3.5.3.2</span> Prueba de normalidad asintótica de Jarque-Bera</h4>
 <p>La prueba de <span class="citation" data-cites="jarque1980tests">Jarque &amp; Bera (<a href="bibliografia.html#ref-jarque1980tests" role="doc-biblioref">1980</a>)</span> evalúa conjuntamente si la asimetría muestral (<span class="math inline">\(\hat{S}\)</span>) y la curtosis muestral (<span class="math inline">\(\hat{K}\)</span>) de <span class="math inline">\(\hat{z}_t\)</span> concuerdan con los valores teóricos gaussianos (<span class="math inline">\(S = 0\)</span>, <span class="math inline">\(K = 3\)</span>):</p>
 <p><span id="eq-jarque-bera"><span class="math display">\[
-JB = \frac{n}{6}\left[\hat{S}^2 + \frac{(\hat{K} - 3)^2}{4}\right] \xrightarrow[H_0]{d} \chi_2^2, \qquad \hat{S} = \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^3}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^{3/2}}, \qquad \hat{K} = \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^4}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^2}.
+\begin{aligned}
+JB &amp; = \frac{n}{6}\left[\hat{S}^2 + \frac{(\hat{K} - 3)^2}{4}\right] \xrightarrow[H_0]{d} \chi_2^2, \\
+\hat{S} &amp;= \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^3}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^{3/2}}, \qquad \hat{K} = \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^4}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^2}.
+\end{aligned}
 \tag{3.51}\]</span></span></p>
 </section>
 <section id="prueba-de-homocedasticidad-residual-de-breusch-pagan" class="level4" data-number="3.5.3.3">
