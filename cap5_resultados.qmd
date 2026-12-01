@@ -11,20 +11,20 @@ Como resultado del algoritmo de preprocesamiento y segmentación temporal autom�
 Para caracterizar tanto la tendencia central como la dispersión, los cuantiles de orden y la morfología distribucional (asimetría y curtosis de Fisher) del índice fenológico GCC y de las tres forzantes meteorológicas diarias de ERA5 (`SE33`), la @tbl-desc-1 y la @tbl-desc-2 reportan la estadística descriptiva extendida desglosada por periodo.
 
 | Periodo | Variable | $N$ | Media | Desv. Est. | Mínimo | $Q_{25}$ (25 %) | Mediana (50 %) |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Periodo 1 (2022)** | GCC (adim.) | 105 | 0.340976 | 0.010733 | 0.325000 | 0.329300 | 0.344200 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1 (2022)** | GCC (adim.) | 105 | 0.340976 | 0.010733 | 0.325000 | 0.329300 | 0.344200 |
 | | Rad ($\text{W/m}^2$) | 105 | 147.705134 | 70.437802 | 20.685048 | 95.757984 | 154.067662 |
 | | Temp ($\text{K}$) | 105 | 284.961056 | 3.932926 | 277.014040 | 282.138618 | 284.569545 |
 | | Prec ($\text{m}$) | 105 | 0.003187 | 0.003842 | 0.000000 | 0.000365 | 0.001818 |
-| **Periodo 2 (2023)** | GCC (adim.) | 146 | 0.349105 | 0.004672 | 0.333900 | 0.345950 | 0.350300 |
+| **2 (2023)** | GCC (adim.) | 146 | 0.349105 | 0.004672 | 0.333900 | 0.345950 | 0.350300 |
 | | Rad ($\text{W/m}^2$) | 146 | 137.052974 | 84.955946 | 11.126335 | 62.195631 | 120.446174 |
 | | Temp ($\text{K}$) | 146 | 283.258819 | 6.112358 | 264.563900 | 279.609856 | 285.261455 |
 | | Prec ($\text{m}$) | 146 | 0.003115 | 0.003750 | 0.000001 | 0.000563 | 0.001899 |
-| **Periodo 3 (2024)** | GCC (adim.) | 245 | 0.335706 | 0.013867 | 0.309300 | 0.321600 | 0.343000 |
+| **3 (2024)** | GCC (adim.) | 245 | 0.335706 | 0.013867 | 0.309300 | 0.321600 | 0.343000 |
 | | Rad ($\text{W/m}^2$) | 245 | 138.407267 | 78.275662 | 5.179859 | 72.765224 | 129.197630 |
 | | Temp ($\text{K}$) | 245 | 279.753666 | 8.043525 | 261.700200 | 272.935027 | 282.059744 |
 | | Prec ($\text{m}$) | 245 | 0.002755 | 0.003521 | 0.000001 | 0.000356 | 0.001324 |
-| **Periodo 4 (2025)** | GCC (adim.) | 76 | 0.325455 | 0.005888 | 0.311900 | 0.323050 | 0.326850 |
+| **4 (2025)** | GCC (adim.) | 76 | 0.325455 | 0.005888 | 0.311900 | 0.323050 | 0.326850 |
 | | Rad ($\text{W/m}^2$) | 76 | 113.434000 | 56.955765 | 16.444550 | 73.306081 | 113.031137 |
 | | Temp ($\text{K}$) | 76 | 271.973347 | 3.888652 | 261.811100 | 269.665790 | 272.610842 |
 | | Prec ($\text{m}$) | 76 | 0.001481 | 0.001460 | 0.000000 | 0.000441 | 0.001147 |
@@ -32,22 +32,22 @@ Para caracterizar tanto la tendencia central como la dispersión, los cuantiles 
 : Estadística descriptiva extendida del índice fenológico GCC y de las variables climáticas diarias de ERA5 (`SE33`) por periodo continuo. Primera mitad: medidas de tendencia central y dispersión. {#tbl-desc-1}
 
 | Periodo | Variable | $Q_{75}$ (75 %) | Máximo | Asimetría | Curtosis |
-| :--- | :--- | ---: | ---: | ---: | ---: |
-| **Periodo 1 (2022)** | GCC (adim.) | 0.350500 | 0.356700 | -0.143080 | -1.620911 |
-| | Rad ($\text{W/m}^2$) | 195.694459 | 313.191045 | 0.171724 | -0.596858 |
-| | Temp ($\text{K}$) | 287.402107 | 294.522816 | 0.453494 | -0.133139 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **1 (2022)** | GCC (adim.) | 0.350500 | 0.356700 | $-0.143080$ | $-1.620911$ |
+| | Rad ($\text{W/m}^2$) | 195.694459 | 313.191045 | 0.171724 | $-0.596858$ |
+| | Temp ($\text{K}$) | 287.402107 | 294.522816 | 0.453494 | $-0.133139$ |
 | | Prec ($\text{m}$) | 0.004759 | 0.022168 | 1.978469 | 5.139134 |
-| **Periodo 2 (2023)** | GCC (adim.) | 0.352175 | 0.357100 | -0.785760 | 0.157297 |
-| | Rad ($\text{W/m}^2$) | 198.460444 | 339.133547 | 0.517992 | -0.763956 |
-| | Temp ($\text{K}$) | 287.470790 | 293.077715 | -1.035678 | 0.611588 |
+| **2 (2023)** | GCC (adim.) | 0.352175 | 0.357100 | $-0.785760$ | 0.157297 |
+| | Rad ($\text{W/m}^2$) | 198.460444 | 339.133547 | 0.517992 | $-0.763956$ |
+| | Temp ($\text{K}$) | 287.470790 | 293.077715 | $-1.035678$ | 0.611588 |
 | | Prec ($\text{m}$) | 0.004187 | 0.023504 | 2.367136 | 7.204029 |
-| **Periodo 3 (2024)** | GCC (adim.) | 0.346500 | 0.353600 | -0.590751 | -1.227883 |
-| | Rad ($\text{W/m}^2$) | 205.068810 | 301.019999 | 0.205974 | -1.073091 |
-| | Temp ($\text{K}$) | 286.646009 | 293.236529 | -0.381748 | -1.103757 |
+| **3 (2024)** | GCC (adim.) | 0.346500 | 0.353600 | $-0.590751$ | $-1.227883$ |
+| | Rad ($\text{W/m}^2$) | 205.068810 | 301.019999 | 0.205974 | $-1.073091$ |
+| | Temp ($\text{K}$) | 286.646009 | 293.236529 | $-0.381748$ | $-1.103757$ |
 | | Prec ($\text{m}$) | 0.004034 | 0.018801 | 2.004674 | 4.368864 |
-| **Periodo 4 (2025)** | GCC (adim.) | 0.329625 | 0.335300 | -0.768282 | -0.245988 |
-| | Rad ($\text{W/m}^2$) | 162.563789 | 221.724329 | 0.096229 | -1.048906 |
-| | Temp ($\text{K}$) | 274.607825 | 281.381597 | -0.451999 | 0.216446 |
+| **4 (2025)** | GCC (adim.) | 0.329625 | 0.335300 | $-0.768282$ | $-0.245988$ |
+| | Rad ($\text{W/m}^2$) | 162.563789 | 221.724329 | 0.096229 | $-1.048906$ |
+| | Temp ($\text{K}$) | 274.607825 | 281.381597 | $-0.451999$ | 0.216446 |
 | | Prec ($\text{m}$) | 0.002136 | 0.006933 | 1.645471 | 2.906001 |
 
 : Continuación de la estadística descriptiva extendida del índice fenológico GCC y de las variables climáticas diarias de ERA5 (`SE33`) por periodo continuo. Segunda mitad: medidas de posición y forma distribucional. {#tbl-desc-2}
@@ -96,17 +96,31 @@ Complementariamente, las Figuras @fig-boxplots-variables y @fig-densidad-gcc ilu
 
 Antes de interpretar los parámetros biofísicos, se auditó la exactitud algebraica de la implementación del Algoritmo 4.2 para el retraso operativo base $\tau = 15$ días en los cuatro periodos continuos. Como reporta la @tbl-verificacion-wls, la discrepancia máxima entre el vector estimado por factorización SVD/QR en `statsmodels.WLS` y la solución directa de las ecuaciones normales ponderadas mediante `np.linalg.solve` es idénticamente nula a seis decimales ($\max |\hat{\boldsymbol{\theta}}_{\text{WLS}} - \hat{\boldsymbol{\theta}}_{\text{solve}}| < 10^{-12}$). De manera análoga, la log-verosimilitud reportada por `sm.WLS` coincide exactamente con la log-verosimilitud condicional heterocedástica teórica (Ecuación 3.4.4), confirmando la inclusión íntegra del término jacobiano $-\sum_{t=1}^{n_p}\ln(X_t) > 0$ en los cuatro periodos.
 
+```{=latex}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+```
 | Periodo | $n_p$ | $\max \lvert \hat{\boldsymbol{\theta}}_{\text{WLS}} - \hat{\boldsymbol{\theta}}_{\text{solve}} \rvert$ | $\ell_{\text{CMLE}}$ (`sm.WLS`) | Jacobiano $-\sum \ln(X_t)$ | $\lvert \ell_{\text{sm}} - \ell_{\text{exacta}} \rvert$ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Periodo 1 (2022) | 89 | 0.000000 | 419.516828 | 96.037557 | 0.000000 |
-| Periodo 2 (2023) | 130 | 0.000000 | 593.762134 | 136.937486 | 0.000000 |
-| Periodo 3 (2024) | 229 | 0.000000 | 1053.490904 | 249.120995 | 0.000000 |
-| Periodo 4 (2025) | 60 | 0.000000 | 288.500002 | 66.958769 | 0.000000 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 (2022) | 89 | 0.000000 | 419.516828 | 96.037557 | 0.000000 |
+| 2 (2023) | 130 | 0.000000 | 593.762134 | 136.937486 | 0.000000 |
+| 3 (2024) | 229 | 0.000000 | 1053.490904 | 249.120995 | 0.000000 |
+| 4 (2025) | 60 | 0.000000 | 288.500002 | 66.958769 | 0.000000 |
 
 : Verificación numérica de consistencia algebraica entre `sm.WLS`, `np.linalg.solve` y la log-verosimilitud condicional exacta con término jacobiano $-\sum \ln(X_t)$ ($\tau = 15$ días). {#tbl-verificacion-wls}
 
+```{=latex}
+\endgroup
+```
+
 Aplicando el estimador WLS/CMLE (con pesos $w_t = X_t^{-2}$) a cada periodo continuo para $\tau = 15$ días, se obtuvieron los coeficientes de deriva $\hat{\boldsymbol{\theta}}_{\text{WLS}} = [\hat{\alpha}, \hat{\beta}, \hat{\gamma}, \hat{\delta}_1, \hat{\delta}_2, \hat{\delta}_3]^\top$ y sus $p$-valores bilaterales asociados reportados en la @tbl-coeficientes-wls y sintetizados en la @fig-coeficientes-wls.
 
+```{=latex}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+```
 | Parámetro del Modelo SDDE | Símbolo | Periodo 1 ($n_1 = 89$) | Periodo 2 ($n_2 = 130$) | Periodo 3 ($n_3 = 229$) | Periodo 4 ($n_4 = 60$) | Signo Dominante y Significancia |
 | :--- | :---: | ---: | ---: | ---: | ---: | :--- |
 | **Tasa de crecimiento basal** | $\hat{\alpha}$ | $0.046180$ | $0.023346$ | $-0.002093$ | $0.092266$ | Positivo en $P_1, P_2, P_4$; cercano a cero en $P_3$ |
@@ -117,6 +131,10 @@ Aplicando el estimador WLS/CMLE (con pesos $w_t = X_t^{-2}$) a cada periodo cont
 | **Sensibilidad a precipitación ($\mathrm{Prec}_t$)** | $\hat{\delta}_3$ ($p$) | $+0.128640$ ($0.1498$) | $+0.125369$ ($0.0819^{\cdot}$) | $+0.077673$ ($0.1474$) | $+0.492438$ ($0.0260^{*}$) | **Positivo ($\hat{\delta}_3 > 0$) en los 4 periodos**; significativo en $P_4$ |
 
 : Comparativa de los coeficientes estimados por WLS/CMLE y sus $p$-valores bilaterales para el modelo SDDE multiplicativo discretizado en los cuatro periodos continuos ($\tau = 15$ días). Códigos de significancia: $^{***}p < 0.001$, $^{**}p < 0.01$, $^{*}p < 0.05$, $^{\cdot}p < 0.10$. {#tbl-coeficientes-wls}
+
+```{=latex}
+\endgroup
+```
 
 ![Gráfico de barras agrupadas comparando la magnitud y el signo de los coeficientes estimados por WLS/CMLE endógenos ($\hat{\beta}, \hat{\gamma}$) y climáticos ($\hat{\delta}_1, \hat{\delta}_2, \hat{\delta}_3$) entre los cuatro periodos continuos para $\tau = 15$ días.](figuras/fig_5_4_comparacion_parametros_sdde.pdf){#fig-coeficientes-wls}
 
@@ -132,23 +150,40 @@ Los resultados de la @tbl-coeficientes-wls evidencian cuatro hallazgos dinámico
 
 Para facilitar la lectura, los resultados diagnósticos del ajuste WLS/CMLE para $\tau = 15$ días se presentan en dos tablas complementarias: la @tbl-diagnostico-z-1 concentra las métricas de bondad de ajuste ponderado ($R^2_{\text{WLS}}$, $R^2_{\text{adj, WLS}}$), la log-verosimilitud condicional exacta ($\ell_{\text{CMLE}}$), el $\mathrm{AIC}_{\text{WLS}}$ y los estimadores directos de la difusión multiplicativa ($\hat{\sigma}_{\text{WLS}}$ y $\hat{\sigma}_{\text{MLE}}$); por su parte, la @tbl-diagnostico-z-2 reporta los resultados de las cinco pruebas formales de especificación aplicadas sobre las innovaciones estandarizadas $\hat{z}_t = \hat{\epsilon}_t / X_t$.
 
+```{=latex}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+```
 | Periodo | $n_p$ | $R^2_{\text{WLS}}$ | $R^2_{\text{adj, WLS}}$ | $\ell_{\text{CMLE}}$ | $\mathrm{AIC}_{\text{WLS}}$ | $\hat{\sigma}_{\text{WLS}}$ | $\hat{\sigma}_{\text{MLE}}$ |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Periodo 1 | 89 | 0.081606 | 0.026281 | 419.516828 | -827.033656 | 0.006614 | 0.006387 |
-| Periodo 2 | 130 | 0.144177 | 0.109667 | 593.762134 | -1175.524268 | 0.007377 | 0.007205 |
-| Periodo 3 | 229 | 0.082362 | 0.061787 | 1053.490904 | -2094.981807 | 0.007312 | 0.007216 |
-| Periodo 4 | 60 | 0.216670 | 0.144139 | 288.500002 | -565.000004 | 0.006354 | 0.006028 |
+| :--: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | 89 | 0.081606 | 0.02628 | 419.516828 | $-827.0336$ | 0.00661 | 0.00638 |
+| 2 | 130 | 0.144177 | 0.10966 | 593.762134 | $-1175.5242$ | 0.00737 | 0.0072 |
+| 3 | 229 | 0.082362 | 0.06178 | 1053.490904 | $-2094.9818$ | 0.00731 | 0.00721 |
+| 4 | 60 | 0.216670 | 0.14413 | 288.500002 | $-565.000004$ | 0.006354 | 0.00602 |
 
 : Bondad de ajuste ponderado, log-verosimilitud condicional exacta y estimación directa del coeficiente de difusión multiplicativo $\sigma$ ($\text{días}^{-1/2}$) por periodo para $\tau = 15$ días. Primera mitad: métricas de ajuste y difusión. {#tbl-diagnostico-z-1}
+```{=latex}
+\endgroup
+```
 
+```{=latex}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+```
 | Periodo | $n_p$ | Shapiro-Wilk ($p$) | Jarque-Bera ($p$) | Breusch-Pagan ($p$) | Durbin-Watson | Ljung-Box $L_{10}$ ($p$) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Periodo 1 | 89 | 0.000388 | 0.000000 | 0.253822 | 2.726084 | 0.000224 |
-| Periodo 2 | 130 | 0.000059 | 0.000000 | 0.944758 | 2.215188 | 0.541157 |
-| Periodo 3 | 229 | 0.000060 | 0.000000 | 0.015615 | 2.251081 | 0.033461 |
-| Periodo 4 | 60 | 0.993189 | 0.990009 | 0.003735 | 2.482167 | 0.094993 |
+| :---: | :---: | :---: | ---: | ---: | ---: | ---: |
+| 1 | 89 | 0.000388 | 0.000000 | 0.253822 | 2.726084 | 0.000224 |
+| 2 | 130 | 0.000059 | 0.000000 | 0.944758 | 2.215188 | 0.541157 |
+| 3 | 229 | 0.000060 | 0.000000 | 0.015615 | 2.251081 | 0.033461 |
+| 4 | 60 | 0.993189 | 0.990009 | 0.003735 | 2.482167 | 0.094993 |
 
 : Pruebas formales de especificación aplicadas sobre las innovaciones estandarizadas $\hat{z}_t = \hat{\epsilon}_t / X_t$ por periodo para $\tau = 15$ días. Segunda mitad: normalidad, homocedasticidad residual e independencia serial. {#tbl-diagnostico-z-2}
+
+```{=latex}
+\endgroup
+```
 
 El examen riguroso de la @tbl-diagnostico-z-1 y la @tbl-diagnostico-z-2 arroja cuatro hallazgos esenciales:
 
@@ -163,14 +198,23 @@ El examen riguroso de la @tbl-diagnostico-z-1 y la @tbl-diagnostico-z-2 arroja c
 
 Aplicando el Algoritmo 4.3 bajo el modelo WLS/CMLE sobre la malla $\mathcal{T} = \{3, 4, \dots, 23\}$ días con el protocolo estricto de truncamiento de muestra común ($\tau_{\text{corte}} = 23$ días, manteniendo constantes tanto $n_{\text{común}}^{(p)}$ como el término jacobiano $-\sum \ln X_t$ en los 21 modelos candidatos de cada periodo), se obtuvieron los retrasos óptimos reportados en la @tbl-seleccion-tau y los perfiles graficados en la @fig-perfiles-tau.
 
+```{=latex}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+```
 | Periodo | Tamaño Muestral Común ($n_{\text{común}}$) | $\tau^*$ Óptimo (Mín $\mathrm{AIC}$) | $\mathrm{AIC}$ Mínimo (Común) | $\tau^*$ Óptimo (Máx $R^2_{\text{adj, WLS}}$) | $R^2_{\text{adj, WLS}}$ Máxima (Común) | $\hat{\gamma}(\tau^*)$ [Muestra Común] | $\hat{\gamma}(\tau^*)$ [Muestra Libre] |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Periodo 1 (2022) | 81 | 3 días | -750.151423 | 3 días | 0.071590 | +0.211561 | +0.171915 |
-| Periodo 2 (2023) | 122 | 3 días | -1106.496731 | 3 días | 0.103326 | -0.061505 | -0.026344 |
-| Periodo 3 (2024) | 221 | 6 días | -2045.952711 | 6 días | 0.060677 | +0.063945 | +0.092623 |
-| Periodo 4 (2025) | 52 | 7 días | -509.524664 | 7 días | 0.181314 | -0.180838 | +0.107918 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 (2022) | 81 | 3 días | $-750.1514$ | 3 días | $0.071590$ | $+0.211561$ | $+0.17191$ |
+| 2 (2023) | 122 | 3 días | $-1106.4967$ | 3 días | $0.103326$ | $-0.061505$ | $-0.02634$ |
+| 3 (2024) | 221 | 6 días | $-2045.9527$ | 6 días | $0.060677$ | $+0.063945$ | $+0.09262$ |
+| 4 (2025) | 52 | 7 días | $-509.5246$ | 7 días | $0.181314$ | $-0.180838$ | $+0.10791$ |
 
 : Selección automatizada del retraso fisiológico óptimo ($\tau^*$) por periodo mediante WLS/CMLE evaluado sobre muestra común ($\tau_{\text{corte}} = 23$ días). Óptimos globales agregados: $\tau^*_{\text{global, AIC}} = 17$ días (mínimo de $\sum_p \mathrm{AIC}_{\text{común}}^{(p)}$) y $\tau^*_{\text{global}, R^2} = 7$ días (máximo de $\overline{R^2_{\text{adj, WLS}}}$). {#tbl-seleccion-tau}
+
+```{=latex}
+\endgroup
+```
 
 ![Perfiles de evolución en función del retraso temporal $\tau \in [3, 23]$ días bajo estimación WLS/CMLE para los cuatro periodos: (a) Coeficiente de memoria biológica $\hat{\gamma}(\tau)$, (b) Criterio de Información de Akaike ($\mathrm{AIC}_{\text{común}}$) evaluado en muestra común, y (c) Coeficiente de determinación ponderado ajustado ($R^2_{\text{adj, WLS, común}}$) en muestra común.](figuras/fig_5_5_perfiles_tau_sdde.pdf){#fig-perfiles-tau}
 
@@ -188,7 +232,7 @@ La inspección conjunta de la @tbl-seleccion-tau y la @fig-perfiles-tau confirma
 Para contrastar de forma metodológicamente simétrica la formulación mecanicista $\text{SDDE}(\tau)$ multiplicativa (estimada por WLS/CMLE con $k_{\text{SDDE}} = 7$ parámetros totales: $6$ de deriva más la difusión $\sigma$) frente a modelos autorregresivos puros no restringidos $\text{AR}(\tau)$ (con $k_{\text{AR}} = \tau + 2$ parámetros totales: intercepto, $\tau$ rezagos y varianza residual), ambas familias se evaluaron sobre el Periodo 1 imponiendo **muestra común estricta** ($\tau_{\text{corte}} = 23$ días, fijando exactamente las mismas $n_{\text{común}} = 81$ observaciones objetivo $X_{t+1}$ para todos los horizontes $\tau \in \{4, 12, 15, 16, 19, 22\}$ días) y conservando el término jacobiano $-\sum \ln(X_t)$ en $\ell_{\text{CMLE}}$ de la SDDE. Para facilitar la lectura, los resultados se desglosan en dos tablas complementarias: la @tbl-comparacion-ar-1 compara el tamaño muestral, la complejidad paramétrica y la log-verosimilitud condicional exacta, mientras que la @tbl-comparacion-ar-2 presenta los criterios de información $\mathrm{AIC}$ y $\mathrm{BIC}$ junto con sus diferencias relativas.
 
 | Retraso ($\tau$) | $n_{\text{común}}$ | $k_{\text{SDDE}}$ | $k_{\text{AR}}$ | $\ell_{\text{SDDE}}$ (CMLE) | $\ell_{\text{AR}(\tau)}$ |
-| ---: | ---: | ---: | ---: | ---: | ---: |
+| :---: | :---: | :---: | :---: | :---: | :---: |
 | 4 días | 81 | 7 | 6 | 380.571912 | 383.079526 |
 | 12 días | 81 | 7 | 14 | 378.784476 | 391.194911 |
 | 15 días | 81 | 7 | 17 | 379.653799 | 396.740641 |
@@ -198,16 +242,26 @@ Para contrastar de forma metodológicamente simétrica la formulación mecanicis
 
 : Comparación de complejidad paramétrica y log-verosimilitud condicional exacta entre el modelo propuesto $\text{SDDE}(\tau)$ [WLS/CMLE] y modelos autorregresivos $\text{AR}(\tau)$ en muestra común estricta ($n_{\text{común}} = 81$, Periodo 1). Primera mitad: dimensión paramétrica y verosimilitud. {#tbl-comparacion-ar-1}
 
+```{=latex}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+```
+
 | Retraso ($\tau$) | $\mathrm{AIC}_{\text{SDDE}}$ | $\mathrm{AIC}_{\text{AR}}$ | $\Delta\mathrm{AIC}$ | $\mathrm{BIC}_{\text{SDDE}}$ | $\mathrm{BIC}_{\text{AR}}$ | $\Delta\mathrm{BIC}$ |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4 días | -747.143824 | -754.159053 | +7.015229 | -730.382680 | -739.792358 | +9.409678 |
-| 12 días | -743.568953 | -754.389823 | +10.820870 | -726.807809 | -720.867535 | **-5.940274** |
-| 15 días | -745.307598 | -759.481282 | +14.173683 | -728.546454 | -718.775646 | **-9.770808** |
-| 16 días | -743.804775 | -761.044358 | +17.239583 | -727.043631 | -717.944273 | **-9.099358** |
-| 19 días | -744.476083 | -759.398729 | +14.922646 | -727.714939 | -709.115297 | **-18.599642** |
-| 22 días | -745.835746 | -754.529875 | +8.694129 | -729.074602 | -697.063095 | **-32.011507** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 4 días | $-747.143824$ | $-754.159053$ | $+7.015229$ | $-730.382680$ | $-739.792358$ | $+9.409678$ |
+| 12 días | $-743.568953$ | $-754.389823$ | $+10.820870$ | $-726.807809$ | $-720.867535$ | $-5.940274$ |
+| 15 días | $-745.307598$ | $-759.481282$ | $+14.173683$ | $-728.546454$ | $-718.775646$ | $-9.770808$ |
+| 16 días | $-743.804775$ | $-761.044358$ | $+17.239583$ | $-727.043631$ | $-717.944273$ | $-9.099358$ |
+| 19 días | $-744.476083$ | $-759.398729$ | $+14.922646$ | $-727.714939$ | $-709.115297$ | $-18.599642$ |
+| 22 días | $-745.835746$ | $-754.529875$ | $+8.694129$ | $-729.074602$ | $-697.063095$ | $-32.011507$ |
 
 : Comparación de criterios de información ($\mathrm{AIC}$ y $\mathrm{BIC}$) entre $\text{SDDE}(\tau)$ [WLS/CMLE] y $\text{AR}(\tau)$ en muestra común estricta ($n_{\text{común}} = 81$, Periodo 1), donde $\Delta\mathrm{AIC} = \mathrm{AIC}_{\text{SDDE}} - \mathrm{AIC}_{\text{AR}}$ y $\Delta\mathrm{BIC} = \mathrm{BIC}_{\text{SDDE}} - \mathrm{BIC}_{\text{AR}}$. Valores negativos en $\Delta\mathrm{BIC}$ indican superioridad del modelo SDDE. Segunda mitad: criterios de selección. {#tbl-comparacion-ar-2}
+
+```{=latex}
+\endgroup
+```
 
 ### Interpretación del compromiso entre ajuste en muestra (AIC) y parsimonia estructural (BIC) {#sec-interpretacion-sdde-ar}
 
@@ -242,15 +296,23 @@ Los resultados de la @tbl-forward-chaining y la @fig-forward-chaining confirman 
 
 Para auditar la generalización interanual del modelo SDDE multiplicativo sobre campañas completamente excluidas de la calibración, se aplicó el protocolo LODO mediante **Pooled WLS** (Ecuación 4.7) para $\tau = 15$ días y $M = 10\,000$ trayectorias de Monte Carlo por periodo retenido. La @tbl-lodo resume las métricas a un paso y en simulación libre de trayectoria completa, mientras que la @fig-lodo muestra los cuatro paneles fuera de muestra.
 
+```{=latex}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+```
 | Periodo de Prueba (Test) | Entrenamiento (*Pooled WLS*) | $N_{\text{Train}}$ | $N_{\text{Test}}$ | $\hat{\sigma}_{\text{WLS}}$ (Pool) | RMSE (1-Paso) | MAE (1-Paso) | RMSE (Tray. MC) | MAE (Tray. MC) | Cobertura IC 95 % (MC) | Positividad ($X > 0$) | Mínimo Simulado |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
-| Periodo 1 (2022) | $P_2, P_3, P_4$ | 419 | 89 | 0.007199 | 0.002617 | 0.002012 | 0.012924 | 0.010339 | 50.561798 % | `True` | 0.321172 |
-| Periodo 2 (2023) | $P_1, P_3, P_4$ | 378 | 130 | 0.007137 | 0.002600 | 0.001953 | 0.007980 | 0.007167 | 99.230769 % | `True` | 0.303895 |
-| Periodo 3 (2024) | $P_1, P_2, P_4$ | 279 | 229 | 0.007117 | 0.002449 | 0.001862 | 0.006746 | 0.005627 | 98.253275 % | `True` | 0.297184 |
-| Periodo 4 (2025) | $P_1, P_2, P_3$ | 448 | 60 | 0.007285 | 0.002151 | 0.001615 | 0.005795 | 0.004617 | 93.333333 % | `True` | 0.294810 |
+| 1 (2022) | $P_2, P_3, P_4$ | 419 | 89 | 0.007199 | 0.002617 | 0.002012 | 0.012924 | 0.010339 | 50.561798 % | `True` | 0.321172 |
+| 2 (2023) | $P_1, P_3, P_4$ | 378 | 130 | 0.007137 | 0.002600 | 0.001953 | 0.007980 | 0.007167 | 99.230769 % | `True` | 0.303895 |
+| 3 (2024) | $P_1, P_2, P_4$ | 279 | 229 | 0.007117 | 0.002449 | 0.001862 | 0.006746 | 0.005627 | 98.253275 % | `True` | 0.297184 |
+| 4 (2025) | $P_1, P_2, P_3$ | 448 | 60 | 0.007285 | 0.002151 | 0.001615 | 0.005795 | 0.004617 | 93.333333 % | `True` | 0.294810 |
 | **Promedio Interanual** | **Validación 4-Fold** | **381** | **127** | **0.007185** | **0.002454** | **0.001861** | **0.008361** | **0.006937** | **85.344794 %** | **`True`** | **0.294810** |
 
 : Resultados cuantitativos de la validación cruzada interanual *Leave-One-Dataset-Out* (LODO) mediante *Pooled WLS* a un paso y en simulación libre de trayectoria completa de Monte Carlo multiplicativo ($\tau = 15$ días, $M = 10\,000$). {#tbl-lodo}
+```{=latex}
+\endgroup
+```
 
 ![Panel $2 \times 2$ de evaluación fuera de muestra *Leave-One-Dataset-Out* (LODO, *Pooled WLS* multiplicativo) para los Periodos 1, 2, 3 y 4. En cada subgráfico el modelo fue entrenado exclusivamente con los otros tres periodos y simulado en lazo cerrado mediante Monte Carlo ($M = 10\,000$) a partir de la condición inicial $\mathcal{H}_0$ (segmento rojo).](figuras/fig_5_8_validacion_lodo_mc.pdf){#fig-lodo}
 
@@ -266,10 +328,10 @@ Se ejecutaron ensambles de Monte Carlo multiplicativos *in-sample* ($M = 10\,000
 
 | Periodo | $\hat{\sigma}_{\text{WLS}}$ | RMSE Media $\mathbb{E}[X_t]$ | RMSE Trayectoria $\omega_1$ | Cobertura IC 95 % (%) | Amplitud Final $W_{0.95}(T)$ | Positividad ($X > 0$) | Mínimo Simulado |
 | :--- | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
-| Periodo 1 (2022) | 0.006614 | 0.005941 | 0.007858 | 100.000000 % | 0.027609 | `True` | 0.298407 |
-| Periodo 2 (2023) | 0.007377 | 0.003814 | 0.005764 | 95.384615 % | 0.017338 | `True` | 0.324142 |
-| Periodo 3 (2024) | 0.007312 | 0.004500 | 0.007108 | 97.379913 % | 0.021215 | `True` | 0.297880 |
-| Periodo 4 (2025) | 0.006354 | 0.002868 | 0.004991 | 95.000000 % | 0.012409 | `True` | 0.311900 |
+| 1 (2022) | 0.006614 | 0.005941 | 0.007858 | 100.000000 % | 0.027609 | `True` | 0.298407 |
+| 2 (2023) | 0.007377 | 0.003814 | 0.005764 | 95.384615 % | 0.017338 | `True` | 0.324142 |
+| 3 (2024) | 0.007312 | 0.004500 | 0.007108 | 97.379913 % | 0.021215 | `True` | 0.297880 |
+| 4 (2025) | 0.006354 | 0.002868 | 0.004991 | 95.000000 % | 0.012409 | `True` | 0.311900 |
 
 : Resumen cuantitativo de las simulaciones de Monte Carlo multiplicativas *in-sample* ($M = 10\,000$ trayectorias, $\tau = 15$ días) por periodo continuo. {#tbl-mc-insample}
 
@@ -283,20 +345,35 @@ Los resultados de la @tbl-mc-insample y las Figuras @fig-ensambles-mc–@fig-evo
 2. **Estabilización asintótica de la incertidumbre y cobertura bien calibrada:** En todos los segmentos la cobertura empírica se alinea estrechamente con el nivel nominal ($95.00$ % en $P_4$, $95.38$ % en $P_2$, $97.38$ % en $P_3$ y $100.00$ % en $P_1$). Como exhibe la @fig-evolucion-incertidumbre, la retroalimentación disipativa ($\hat{\beta} < 0$) impide que la dispersión del ensamble diverja con el horizonte temporal, estabilizando la amplitud final $W_{0.95}(T)$ entre $0.012409$ ($P_4$, donde $|\hat{\beta}|$ es máximo) y $0.027609$ ($P_1$, donde $|\hat{\beta}|$ es menor).
 3. **Verificación numérica Euler-Maruyama frente a Milstein y positividad global:** Para auditar rigurosamente el efecto del término corrector cuadrático $\frac{1}{2}\hat{\sigma}^2 X_i[(\Delta W_i)^2 - \Delta t]$ propio del ruido multiplicativo (Sección 1.5.2 y 3.2.1), la @tbl-em-vs-milstein compara ambos integradores acoplados bajo Números Aleatorios Comunes ($M = 10\,000$, `semilla = 42`).
 
+```{=latex}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+```
+
 | Periodo | $\hat{\sigma}_{\text{WLS}}$ | Escala Milstein $\frac{1}{2}\hat{\sigma}^2\bar{X}$ | $\max \lvert X_{\text{EM}} - X_{\text{Mil}} \rvert$ (Tray.) | Media $\lvert X_{\text{EM}} - X_{\text{Mil}} \rvert$ | $\max \lvert \mathbb{E}[X_{\text{EM}}] - \mathbb{E}[X_{\text{Mil}}] \rvert$ | $\max \Delta q_{0.025}$ | $\max \Delta q_{0.975}$ | Positividad Milstein |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| Periodo 1 | 0.006614 | 0.000007 | 0.000272 | 0.000026 | 0.000001 | 0.000076 | 0.000054 | `True` |
-| Periodo 2 | 0.007377 | 0.000009 | 0.000271 | 0.000018 | 0.000001 | 0.000045 | 0.000054 | `True` |
-| Periodo 3 | 0.007312 | 0.000009 | 0.000286 | 0.000022 | 0.000001 | 0.000053 | 0.000055 | `True` |
-| Periodo 4 | 0.006354 | 0.000007 | 0.000169 | 0.000011 | 0.000000 | 0.000027 | 0.000044 | `True` |
+| 1 | 0.006614 | 0.000007 | 0.000272 | 0.000026 | 0.000001 | 0.000076 | 0.000054 | `True` |
+| 2 | 0.007377 | 0.000009 | 0.000271 | 0.000018 | 0.000001 | 0.000045 | 0.000054 | `True` |
+| 3 | 0.007312 | 0.000009 | 0.000286 | 0.000022 | 0.000001 | 0.000053 | 0.000055 | `True` |
+| 4 | 0.006354 | 0.000007 | 0.000169 | 0.000011 | 0.000000 | 0.000027 | 0.000044 | `True` |
 
 : Verificación numérica comparativa entre los esquemas de Euler-Maruyama multiplicativo y Milstein acoplados bajo Números Aleatorios Comunes (CRN, $M = 10\,000$, $\tau = 15$ días). {#tbl-em-vs-milstein}
+```{=latex}
+\endgroup
+```
 
 La @tbl-em-vs-milstein confirma numéricamente el análisis asintótico del Capítulo 1: debido a que la volatilidad relativa estimada es pequeña ($\hat{\sigma}_{\text{WLS}} \approx 0.0069\,\text{días}^{-1/2}$), la escala del término corrector de Milstein $\frac{1}{2}\hat{\sigma}^2\bar{X}$ es inferior a $9 \times 10^{-6}$ unidades de GCC. En consecuencia, la diferencia media trayectoria a trayectoria se mantiene en el orden de $1.1 \times 10^{-5}$ a $2.6 \times 10^{-5}$, la discrepancia máxima sobre la trayectoria esperada $\mathbb{E}[X_t]$ a través de los cuatro periodos es de apenas $7.76 \times 10^{-7}$ unidades de GCC, y los cuantiles extremos $q_{0.025}$ y $q_{0.975}$ difieren en menos de $7.6 \times 10^{-5}$ (menos del 0.3% del ancho de banda). Por último, el 100% de las trayectorias simuladas en todos los experimentos (in-sample, Forward Chaining, LODO, sensibilidad y Milstein) verificaron $X_t^{(m)} > 0$ sin excepción.
 
 ## Análisis de sensibilidad de parámetros {#sec-sensibilidad-parametros}
 
 Para cuantificar la respuesta dinámica del modelo SDDE multiplicativo ante variaciones en las sensibilidades climáticas, se aplicó el protocolo de perturbación porcentual controlada ($\pm 10$ %) sobre los coeficientes estimados por WLS de temperatura del aire ($\hat{\delta}_2^{(3)} = +9.8 \times 10^{-5}$) y radiación solar ($\hat{\delta}_1^{(3)} \approx -3.0 \times 10^{-7}$) en el Periodo 3 ($\tau = 15$ días, $M = 10\,000$), empleando Números Aleatorios Comunes (`semilla = 42`). Los resultados cuantitativos se resumen en la @tbl-sensibilidad y las trayectorias de respuesta en la @fig-sensibilidad.
+
+```{=latex}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+```
 
 | Escenario de Perturbación Paramétrica | GCC Medio Simulado | GCC Final (Día $T$) | Desviación Media ($\Delta\mathrm{GCC}$) | Desviación Máxima ($\lvert \Delta\mathrm{GCC} \rvert_{\text{máx}}$) | Cambio Relativo Promedio (%) | Positividad ($X > 0$) | Mínimo Simulado |
 | :--- | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
@@ -309,6 +386,10 @@ Para cuantificar la respuesta dinámica del modelo SDDE multiplicativo ante vari
 | Conjunto (Temp y Rad $-10$ %) | 0.304684 | 0.302505 | -0.032937 | 0.037397 | -9.755587 % | `True` | 0.273327 |
 
 : Resumen cuantitativo del análisis de sensibilidad paramétrica ($\pm 10$ %) en los coeficientes climáticos de temperatura ($\hat{\delta}_2$) y radiación solar ($\hat{\delta}_1$) sobre la trayectoria esperada $\mathbb{E}[X_t]$ en el Periodo 3 (CRN, $\tau = 15$ días, $M = 10\,000$). {#tbl-sensibilidad}
+
+```{=latex}
+\endgroup
+```
 
 ![Análisis de sensibilidad dinámica en el Periodo 3 bajo el modelo SDDE multiplicativo ante perturbaciones del $\pm 10$ % en los parámetros climáticos y de memoria mediante Números Aleatorios Comunes: (a) Sensibilidad térmica ($\hat{\delta}_2 \pm 10$ %); (b) Sensibilidad a la memoria biológica ($\hat{\gamma} \pm 10$ %) y a la radiación solar ($\hat{\delta}_1 \pm 10$ %).](figuras/fig_5_11_analisis_sensibilidad_p3.pdf){#fig-sensibilidad}
 

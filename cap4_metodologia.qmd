@@ -114,15 +114,27 @@ $$
 
 La aplicación del Algoritmo 4.1 sobre los registros de Röbäcksdalen estructura los $572$ días válidos en los cuatro periodos continuos resumidos en la @tbl-resumen-segmentacion.
 
+```{=latex}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+```
+
 | Periodo | Fecha de Inicio ($t_{\text{ini}}^{(p)}$) | Fecha de Fin ($t_{\text{fin}}^{(p)}$) | Duración ($N_p$, días) | $\text{GCC}$ Medio | $\text{GCC}$ Mínimo | $\text{GCC}$ Máximo | Régimen Fenológico Predominante |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| :---: | :---: | :---: | :--: | :--: | :--: | :--: | :--- |
 | **Periodo 1** | 2022-06-13 | 2022-09-25 | $105$ | $0.340976$ | $0.3250$ | $0.3567$ | Pico estival y senescencia otoñal |
 | **Periodo 2** | 2023-05-30 | 2023-10-22 | $146$ | $0.349105$ | $0.3339$ | $0.3571$ | Maduración de verano y declive otoñal |
 | **Periodo 3** | 2024-02-20 | 2024-10-21 | $245$ | $0.335706$ | $0.3093$ | $0.3536$ | Ciclo completo (fin de invierno a otoño) |
 | **Periodo 4** | 2025-02-19 | 2025-05-05 | $76$ | $0.325455$ | $0.3119$ | $0.3353$ | Salida de dormancia y reverdecimiento |
 | **Total / Global** | **2022-06-13** | **2025-05-05** | **572** | **0.338732** | **0.3093** | **0.3571** | **4 campañas interanuales** |
 
-: Resumen de la segmentación automática en periodos continuos de monitoreo fenológico en Umeå, Suecia. {#tbl-resumen-segmentacion}
+: Resumen de la segmentación automática en periodos continuos de monitoreo fenológico en Umeå, Suecia. {#tbl-resumen-segmentacion tbl-colwidths="[11,12,12,8,10,9,9,29]"}
+
+```{=latex}
+\endgroup
+```
+
+
 
 Como revela la @tbl-resumen-segmentacion, la segmentación captura una notable diversidad de fases fenológicas que enriquecen la estimación del modelo SDDE:
 

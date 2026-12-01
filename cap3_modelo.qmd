@@ -118,8 +118,9 @@ Por el Teorema 5.2.1 de @mao2007stochastic (establecido en el Capítulo 1), bast
 1. **Condición de Lipschitz global:** Para cualesquiera $x_1, x_2, y_1, y_2 \in \mathbb{R}$ y todo $t \in [0, T]$, utilizando la desigualdad elemental $(a + b)^2 \le 2(a^2 + b^2)$, se tiene que:
    $$
    \begin{aligned}
-   |\mu(t, x_1, y_1) - \mu(t, x_2, y_2)|^2 + |g(t, x_1, y_1) - g(t, x_2, y_2)|^2 &= |\beta(x_1 - x_2) + \gamma(y_1 - y_2)|^2 + |\sigma(x_1 - x_2)|^2 \\
-   &\le (2\beta^2 + \sigma^2)|x_1 - x_2|^2 + 2\gamma^2|y_1 - y_2|^2 \\
+   |\mu(t, x_1, y_1) - \mu(t, x_2, y_2)|^2 & + |g(t, x_1, y_1) - g(t, x_2, y_2)|^2 \\
+   & = |\beta(x_1 - x_2) + \gamma(y_1 - y_2)|^2 + |\sigma(x_1 - x_2)|^2\\  
+   & \le (2\beta^2 + \sigma^2)|x_1 - x_2|^2 + 2\gamma^2|y_1 - y_2|^2 \\
    &\le K_L \left( |x_1 - x_2|^2 + |y_1 - y_2|^2 \right),
    \end{aligned}
    $$ {#eq-prueba-lipschitz}
@@ -177,7 +178,10 @@ donde $\Delta W_n = W(t_{n+1}) - W(t_n) = \sqrt{\Delta t}\,Z_n$, con $Z_n \stack
 Como se demostró en la @sec-euler-maruyama, al ser multiplicativo el coeficiente de difusión ($\partial g / \partial x = \sigma \neq 0$), el esquema de Euler-Maruyama posee orden de convergencia fuerte $\gamma = 1/2$ y orden débil $\beta = 1.0$, y difiere algebraicamente del **esquema de Milstein** (de orden fuerte $\gamma = 1.0$), cuya actualización incorpora el término corrector de segundo orden de Itô-Taylor:
 
 $$
-X_{n+1}^{\text{Mil}} = X_n^{\text{Mil}} + \left[\alpha + \beta X_n^{\text{Mil}} + \gamma X_{n-k}^{\text{Mil}} + \delta^\top C_n\right]\Delta t + \sigma X_n^{\text{Mil}} \Delta W_n + \frac{1}{2}\sigma^2 X_n^{\text{Mil}}\left[(\Delta W_n)^2 - \Delta t\right].
+\begin{aligned}
+X_{n+1}^{\text{Mil}} =  X_n^{\text{Mil}} & + \left[\alpha + \beta X_n^{\text{Mil}} + \gamma X_{n-k}^{\text{Mil}} + \delta^\top C_n\right]\Delta t \\
+& + \sigma X_n^{\text{Mil}} \Delta W_n + \frac{1}{2}\sigma^2 X_n^{\text{Mil}}\left[(\Delta W_n)^2 - \Delta t\right].
+\end{aligned}
 $$ {#eq-milstein-fenologico}
 
 En el flujo de inferencia estadística se adopta la @eq-euler-maruyama-fenologico porque su transición condicional a un paso es exactamente gaussiana (permitiendo deducir un estimador de máxima verosimilitud condicional cerrado); paralelamente, en los Capítulos 4 y 5 se implementa la @eq-milstein-fenologico bajo Números Aleatorios Comunes para cuantificar de manera explícita la magnitud del término corrector $\frac{1}{2}\sigma^2 X_n[(\Delta W_n)^2 - \Delta t]$ sobre trayectorias y cuantiles simulados.
@@ -354,7 +358,7 @@ $$ {#eq-homocedasticidad-z}
 $$
 \operatorname{Cov}(\epsilon_t, \epsilon_s \mid \mathcal{F}_{\max(t, s)}) = 0 \quad \text{y} \quad \operatorname{Cov}(z_t, z_s \mid \mathcal{F}_{\max(t, s)}) = \mathbb{E}[z_t z_s] = 0, \qquad \forall t \neq s.
 $$ {#eq-no-autocorrelacion}
-En notación matricial, las Ecuaciones @eq-heterocedasticidad-condicional–@eq-no-autocorrelacion implican una estructura diagonal heterocedástica para $\boldsymbol{\epsilon}$ y esférica para $\mathbf{z}$:
+En notación matricial, la @eq-heterocedasticidad-condicional y la @eq-no-autocorrelacion implican una estructura diagonal heterocedástica para $\boldsymbol{\epsilon}$ y esférica para $\mathbf{z}$:
 $$
 \operatorname{Var}(\boldsymbol{\epsilon} \mid \mathbf{X}) = \sigma^2 \mathbf{W}^{-1}, \qquad \operatorname{Var}(\mathbf{z} \mid \mathbf{X}) = \mathbb{E}[\mathbf{z}\mathbf{z}^\top] = \sigma^2 \mathbf{I}_n.
 $$ {#eq-covarianza-matricial}
@@ -606,7 +610,10 @@ donde $\hat{z}_{(1)} \le \dots \le \hat{z}_{(n)}$ son las innovaciones estandari
 La prueba de @jarque1980tests evalúa conjuntamente si la asimetría muestral ($\hat{S}$) y la curtosis muestral ($\hat{K}$) de $\hat{z}_t$ concuerdan con los valores teóricos gaussianos ($S = 0$, $K = 3$):
 
 $$
-JB = \frac{n}{6}\left[\hat{S}^2 + \frac{(\hat{K} - 3)^2}{4}\right] \xrightarrow[H_0]{d} \chi_2^2, \qquad \hat{S} = \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^3}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^{3/2}}, \qquad \hat{K} = \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^4}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^2}.
+\begin{aligned}
+JB & = \frac{n}{6}\left[\hat{S}^2 + \frac{(\hat{K} - 3)^2}{4}\right] \xrightarrow[H_0]{d} \chi_2^2, \\ 
+\hat{S} &= \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^3}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^{3/2}}, \qquad \hat{K} = \frac{\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^4}{\left[\frac{1}{n}\sum_{t=1}^{n}(\hat{z}_t - \bar{\hat{z}})^2\right]^2}.
+\end{aligned}
 $$ {#eq-jarque-bera}
 
 #### Prueba de homocedasticidad residual de Breusch-Pagan
