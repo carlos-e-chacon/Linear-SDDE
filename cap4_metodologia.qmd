@@ -154,8 +154,7 @@ Serie temporal histórica del índice de verdor cromático ($\text{GCC}$) en Rö
 :::
 
 ::: {#fig-periodos-normalizados}
-<!-- ESPACIO PARA INSERTAR LA FIGURA 4.2 EXTRAÍDA DEL NOTEBOOK -->
-<!-- Descomentar la siguiente línea al colocar el archivo de imagen en tu carpeta: -->
+
 ![](figuras/fig_4_2_periodos_normalizados_dia0.png){width=100% fig-align="center"}
 
 Comparación superpuesta de la dinámica del índice $\text{GCC}$ en los cuatro periodos continuos en función de los días transcurridos desde el inicio de cada segmento ($t - t_{\text{ini}}^{(p)}$).

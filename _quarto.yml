@@ -91,6 +91,7 @@ format:
     smooth-scroll: true
     link-external-newwindow: true
     css: styles.css
+    page-layout: full
   
   pdf:  
     documentclass: book
