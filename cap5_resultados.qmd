@@ -10,27 +10,41 @@ Como resultado del algoritmo de preprocesamiento y segmentación temporal autom�
 
 Para caracterizar tanto la tendencia central como la dispersión, los cuantiles de orden y la morfología distribucional (asimetría y curtosis de Fisher) del índice fenológico GCC y de las tres forzantes meteorológicas diarias de ERA5 (`SE33`), la @tbl-desc-1 y la @tbl-desc-2 reportan la estadística descriptiva extendida desglosada por periodo.
 
+```{=latex}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+```
 | Periodo | Variable | $N$ | Media | Desv. Est. | Mínimo | $Q_{25}$ (25 %) | Mediana (50 %) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1 (2022)** | GCC (adim.) | 105 | 0.340976 | 0.010733 | 0.325000 | 0.329300 | 0.344200 |
-| | Rad ($\text{W/m}^2$) | 105 | 147.705134 | 70.437802 | 20.685048 | 95.757984 | 154.067662 |
-| | Temp ($\text{K}$) | 105 | 284.961056 | 3.932926 | 277.014040 | 282.138618 | 284.569545 |
-| | Prec ($\text{m}$) | 105 | 0.003187 | 0.003842 | 0.000000 | 0.000365 | 0.001818 |
-| **2 (2023)** | GCC (adim.) | 146 | 0.349105 | 0.004672 | 0.333900 | 0.345950 | 0.350300 |
-| | Rad ($\text{W/m}^2$) | 146 | 137.052974 | 84.955946 | 11.126335 | 62.195631 | 120.446174 |
-| | Temp ($\text{K}$) | 146 | 283.258819 | 6.112358 | 264.563900 | 279.609856 | 285.261455 |
-| | Prec ($\text{m}$) | 146 | 0.003115 | 0.003750 | 0.000001 | 0.000563 | 0.001899 |
-| **3 (2024)** | GCC (adim.) | 245 | 0.335706 | 0.013867 | 0.309300 | 0.321600 | 0.343000 |
-| | Rad ($\text{W/m}^2$) | 245 | 138.407267 | 78.275662 | 5.179859 | 72.765224 | 129.197630 |
-| | Temp ($\text{K}$) | 245 | 279.753666 | 8.043525 | 261.700200 | 272.935027 | 282.059744 |
-| | Prec ($\text{m}$) | 245 | 0.002755 | 0.003521 | 0.000001 | 0.000356 | 0.001324 |
-| **4 (2025)** | GCC (adim.) | 76 | 0.325455 | 0.005888 | 0.311900 | 0.323050 | 0.326850 |
-| | Rad ($\text{W/m}^2$) | 76 | 113.434000 | 56.955765 | 16.444550 | 73.306081 | 113.031137 |
-| | Temp ($\text{K}$) | 76 | 271.973347 | 3.888652 | 261.811100 | 269.665790 | 272.610842 |
-| | Prec ($\text{m}$) | 76 | 0.001481 | 0.001460 | 0.000000 | 0.000441 | 0.001147 |
+| **1 (2022)** | GCC (adim.) | 105 | 0.3409 | 0.010733 | 0.325000 | 0.32930 | 0.3442 |
+| | Rad ($\text{W/m}^2$) | 105 | 147.7051 | 70.437802 | 20.685048 | 95.75798 | 154.0676 |
+| | Temp ($\text{K}$) | 105 | 284.9610 | 3.932926 | 277.014040 | 282.13861 | 284.5695 |
+| | Prec ($\text{m}$) | 105 | 0.0031 | 0.003842 | 0.0000 | 0.00036 | 0.0018 |
+| **2 (2023)** | GCC (adim.) | 146 | 0.3491 | 0.004672 | 0.333900 | 0.34595 | 0.3503 |
+| | Rad ($\text{W/m}^2$) | 146 | 137.0529 | 84.955946 | 11.126335 | 62.19563 | 120.4461 |
+| | Temp ($\text{K}$) | 146 | 283.2588 | 6.112358 | 264.563900 | 279.60985 | 285.2614 |
+| | Prec ($\text{m}$) | 146 | 0.0031 | 0.003750 | 0.000001 | 0.00056 | 0.0019 |
+| **3 (2024)** | GCC (adim.) | 245 | 0.3357 | 0.013867 | 0.309300 | 0.32160 | 0.3430 |
+| | Rad ($\text{W/m}^2$) | 245 | 138.4072 | 78.275662 | 5.179859 | 72.76522 | 129.1976 |
+| | Temp ($\text{K}$) | 245 | 279.7536 | 8.043525 | 261.700200 | 272.93502 | 282.0597 |
+| | Prec ($\text{m}$) | 245 | 0.0027 | 0.003521 | 0.000001 | 0.00035 | 0.0013 |
+| **4 (2025)** | GCC (adim.) | 76 | 0.3254 | 0.005888 | 0.311900 | 0.32305 | 0.3268 |
+| | Rad ($\text{W/m}^2$) | 76 | 113.4340 | 56.955765 | 16.444550 | 73.30608 | 113.0311 |
+| | Temp ($\text{K}$) | 76 | 271.9733 | 3.888652 | 261.811100 | 269.66579 | 272.6108 |
+| | Prec ($\text{m}$) | 76 | 0.001481 | 0.001460 | 0.0000 | 0.00044 | 0.0011 |
 
 : Estadística descriptiva extendida del índice fenológico GCC y de las variables climáticas diarias de ERA5 (`SE33`) por periodo continuo. Primera mitad: medidas de tendencia central y dispersión. {#tbl-desc-1}
+```{=latex}
+\endgroup
+```
 
+
+```{=latex}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+```
 | Periodo | Variable | $Q_{75}$ (75 %) | Máximo | Asimetría | Curtosis |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1 (2022)** | GCC (adim.) | 0.350500 | 0.356700 | $-0.143080$ | $-1.620911$ |
@@ -51,6 +65,10 @@ Para caracterizar tanto la tendencia central como la dispersión, los cuantiles 
 | | Prec ($\text{m}$) | 0.002136 | 0.006933 | 1.645471 | 2.906001 |
 
 : Continuación de la estadística descriptiva extendida del índice fenológico GCC y de las variables climáticas diarias de ERA5 (`SE33`) por periodo continuo. Segunda mitad: medidas de posición y forma distribucional. {#tbl-desc-2}
+```{=latex}
+\endgroup
+```
+
 
 ### Análisis del comportamiento de la serie del índice GCC {#sec-analisis-gcc}
 
@@ -353,12 +371,12 @@ Los resultados de la @tbl-mc-insample y las Figuras @fig-ensambles-mc–@fig-evo
 
 ```{=latex}
 \begingroup
-\scriptsize
+\tiny
 \setlength{\tabcolsep}{3pt}
 ```
 
-| Periodo | $\hat{\sigma}_{\text{WLS}}$ | Escala Milstein $\frac{1}{2}\hat{\sigma}^2\bar{X}$ | $\max \lvert X_{\text{EM}} - X_{\text{Mil}} \rvert$ (Tray.) | Media $\lvert X_{\text{EM}} - X_{\text{Mil}} \rvert$ | $\max \lvert \mathbb{E}[X_{\text{EM}}] - \mathbb{E}[X_{\text{Mil}}] \rvert$ | $\max \Delta q_{0.025}$ | $\max \Delta q_{0.975}$ | Positividad Milstein |
-| :-----: | :----: | :-----: | :--------: | :--------: | :---------: | :--------: | :--------: | :---: |
+| Periodo | $\hat{\sigma}_{\text{WLS}}$ | Escala Milstein $\frac{1}{2}\hat{\sigma}^2\bar{X}$ | Máximo $\lvert X_{\text{EM}} - X_{\text{Mil}} \rvert$ (Tray.) | Media $\lvert X_{\text{EM}} - X_{\text{Mil}} \rvert$ | Máximo $\lvert \mathbb{E}[X_{\text{EM}}]-\mathbb{E}[X_{\text{Mil}}] \rvert$ | Máximo $\Delta q_{0.025}$ | Máximo $\Delta q_{0.975}$ | Milstein Positivo |
+| :-----: | :----: | :-----: | :--------: | :--------: | :-----------: | :--------: | :--------: | :---: |
 | 1 | 0.006614 | 0.000007 | 0.000272 | 0.000026 | 0.000001 | 0.000076 | 0.000054 | `True` |
 | 2 | 0.007377 | 0.000009 | 0.000271 | 0.000018 | 0.000001 | 0.000045 | 0.000054 | `True` |
 | 3 | 0.007312 | 0.000009 | 0.000286 | 0.000022 | 0.000001 | 0.000053 | 0.000055 | `True` |
@@ -455,7 +473,7 @@ Mientras que las innovaciones estandarizadas $\hat{z}_t = \hat{\epsilon}_t / X_t
 
 ### Estructura de retraso puntual único ($\tau$) frente a memoria fisiológica distribuida {#sec-lim-retardo-distribuido}
 
-El modelo concentra la memoria del cultivo en un único instante pasado $X(t-\tau)$. Sin embargo, la dualidad hallada en la Sección 5.3 —donde la optimización individual por periodo favorece retardos cortos-semanales ($\tau_p^* \in [3, 7]$ días, $\tau^*_{\text{global}, R^2} = 7$ días) mientras que la verosimilitud conjunta interanual selecciona $\tau^*_{\text{global, AIC}} = 17$ días— confirma lo señalado por Ogle et al. (2015): la memoria ecológica opera simultáneamente en múltiples escalas temporales superpuestas (respuestas hidráulicas de $1$–$4$ días, transporte floemático de $7$–$17$ días y maduración tisular de $15$–$30$ días). Concentrar toda la memoria en un solo rezago discreto expone además al estimador $\hat{\gamma}$ al ruido observacional puntual ocurrido específicamente en la fecha $t - \tau$.
+El modelo concentra la memoria del cultivo en un único instante pasado $X(t-\tau)$. Sin embargo, la dualidad hallada en la @sec-identificacion-tau, donde la optimización individual por periodo favorece retardos cortos-semanales ($\tau_p^* \in [3, 7]$ días, $\tau^*_{\text{global}, R^2} = 7$ días) mientras que la verosimilitud conjunta interanual selecciona $\tau^*_{\text{global, AIC}} = 17$ días, confirma lo señalado por Ogle et al. (2015): la memoria ecológica opera simultáneamente en múltiples escalas temporales superpuestas (respuestas hidráulicas de $1$–$4$ días, transporte floemático de $7$–$17$ días y maduración tisular de $15$–$30$ días). Concentrar toda la memoria en un solo rezago discreto expone además al estimador $\hat{\gamma}$ al ruido observacional puntual ocurrido específicamente en la fecha $t - \tau$.
 
 ### Heterocedasticidad residual más allá de la difusión lineal multiplicativa $\sigma X(t)\,dW(t)$ {#sec-lim-heterocedasticidad-residual}
 
