@@ -102,7 +102,7 @@ $${#eq-diferencial-ito}
 La herramienta analítica fundamental para operar con transformaciones no lineales de procesos de Itô es la fórmula de Itô, la cual extiende la regla de la cadena del cálculo clásico incorporando una corrección de segundo orden derivada de la variación cuadrática no nula del Movimiento Browniano ($(dW(t))^2 = dt$).
 
 
-A partir del cálculo de Itô, podemos formular rigurosamente una ecuación diferencial estocástica (SDE) en la cual los coeficientes de deriva y difusión dependen del estado instantáneo del proceso. Sean $0 \le t_0 < T < \infty$, $X_0$ una variable aleatoria $\mathcal{F}_{t_0}$-medible tal que $\mathbb{E}\vert{}X_0\vert{}^2 < \infty$, y sean $f: \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^d$ y $g: \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^{d \times m}$ funciones Borel-medibles. Una SDE de tipo Itô en dimensión $d$ se escribe como:
+A partir del cálculo de Itô, podemos formular rigurosamente una Ecuación Diferencial Estocástica (SDE) en la cual los coeficientes de deriva y difusión dependen del estado instantáneo del proceso. Sean $0 \le t_0 < T < \infty$, $X_0$ una variable aleatoria $\mathcal{F}_{t_0}$-medible tal que $\mathbb{E}\vert{}X_0\vert{}^2 < \infty$, y sean $f: \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^d$ y $g: \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^{d \times m}$ funciones Borel-medibles. Una SDE de tipo Itô en dimensión $d$ se escribe como:
 
 $$
 dX(t) = f(X(t), t)dt + g(X(t), t)dW(t), \quad t_0 \le t \le T,
@@ -158,7 +158,7 @@ $$
 X_t = {X(t + \theta) : -\tau \le \theta \le 0}, \quad \text{es decir,} \quad X_t(\theta) = X(t + \theta).
 $${#eq-segmento-funcional}
 
-Sean los funcionales Borel-medibles $f: C([-\tau, 0]; \mathbb{R}^d) \times [t_0, T] \to \mathbb{R}^d$ y $g: C([-\tau, 0]; \mathbb{R}^d) \times [t_0, T] \to \mathbb{R}^{d \times m}$. Una ecuación diferencial estocástica funcional general toma la forma:
+Sean los funcionales Borel-medibles $f: C([-\tau, 0]; \mathbb{R}^d) \times [t_0, T] \to \mathbb{R}^d$ y $g: C([-\tau, 0]; \mathbb{R}^d) \times [t_0, T] \to \mathbb{R}^{d \times m}$. Una Ecuación Diferencial Estocástica funcional general toma la forma:
 
 $$
 dX(t) = f(X_t, t)dt + g(X_t, t)dW(t), \quad t_0 \le t \le T.
