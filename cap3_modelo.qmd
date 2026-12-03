@@ -24,9 +24,9 @@ En su trabajo seminal, @rupsys2006stochastic distingue formalmente entre perturb
 Si bien el modelo autónomo de @rupsys2006stochastic captura satisfactoriamente la dinámica endógena de crecimiento y autorregulación sobre escalas plurianuales, la fenología intraanual del dosel vegetal medida a escala diaria mediante cámaras digitales (PhenoCam) no constituye un sistema cerrado, sino un sistema disipativo fuertemente acoplado a forzantes meteorológicos externos [@dietze2017ecological; @richardson2018tracking]. En consecuencia, en este trabajo se generaliza la formulación multiplicativa de @rupsys2006stochastic incorporando explícitamente un término lineal no autónomo de forzamiento climático $\delta^\top C(t)$ dentro del funcional de deriva, y desarrollando una inferencia estadística exacta en tiempo discreto consistente con la difusión multiplicativa $\sigma X(t)\,dW(t)$.
 
 
-### Planteamiento de la ecuación diferencial estocástica con retraso
+### Planteamiento de la Ecuación Diferencial Estocástica con Retraso (SDDE)
 
-Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio de probabilidad filtrado completo que satisface las condiciones habituales (completitud y continuidad por la derecha de la filtración $\{\mathcal{F}_t\}_{t \ge 0}$), sobre el cual está definido un Movimiento Browniano estándar unidimensional $\{W(t)\}_{t \ge 0}$ [@mao2007stochastic]. Redefiniendo los coeficientes endógenos de la @eq-rupsys-2006 mediante la correspondencia $\alpha = K$, $\beta = -a$ y $\gamma = -b$, el modelo propuesto para describir la dinámica temporal del índice de verdor cromático ($\text{GCC}$) se define mediante la siguiente ecuación diferencial estocástica con retraso:
+Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio de probabilidad filtrado completo que satisface las condiciones habituales (completitud y continuidad por la derecha de la filtración $\{\mathcal{F}_t\}_{t \ge 0}$), sobre el cual está definido un Movimiento Browniano estándar unidimensional $\{W(t)\}_{t \ge 0}$ [@mao2007stochastic]. Redefiniendo los coeficientes endógenos de la @eq-rupsys-2006 mediante la correspondencia $\alpha = K$, $\beta = -a$ y $\gamma = -b$, el modelo propuesto para describir la dinámica temporal del índice de verdor cromático ($\text{GCC}$) se define mediante la siguiente Ecuación Diferencial Estocástica con Retraso (SDDE):
 
 $$
 dX(t) = \left[ \alpha + \beta X(t) +\gamma X(t-\tau) + \boldsymbol{\delta}^T \mathbf{C}(t) \right] dt + \sigma X(t) \, dW(t), \quad t \geq 0
@@ -218,7 +218,7 @@ $$
 
 3. **Interpretación biofísica en escala diaria:** Los parámetros de deriva $(\alpha, \beta, \gamma, \delta)$ quedan expresados en escala diaria ($\text{días}^{-1}$ o tasas por unidad climática y día), representando el aporte neto de cada proceso al cambio diario $\Delta X_t = X_{t+1} - X_t$ (Dietze, 2017), mientras que el parámetro de difusión $\sigma$ (en $\text{días}^{-1/2}$) mide la volatilidad relativa diaria del dosel.
 
-4. **Control del error de discretización y preservación de positividad:** Aunque $\Delta t = 1$ día no es infinitesimal, en regímenes de baja volatilidad relativa ($\sigma \sim \mathcal{O}(10^{-3})\,\text{días}^{-1/2}$), la escala del corrector de Milstein $\frac{1}{2}\sigma^2 \bar{X}$ resulta del orden de $10^{-5}$ unidades de GCC (dos órdenes de magnitud menor que la difusión diaria $\sigma \bar{X}$ y que el ruido radiométrico del sensor), por lo que el error de truncamiento fuerte entre Euler-Maruyama y Milstein es despreciable en la práctica [@dietze2017ecological]. Asimismo, al ser $\sigma \sqrt{\Delta t} \ll 1$, la probabilidad de un cruce espurio hacia valores no positivos en un paso discreto de Euler-Maruyama es virtualmente nula, propiedad que se audita explícitamente en el 100 % de las trayectorias de Monte Carlo generadas en el Capítulo 5.
+4. **Control del error de discretización y preservación de positividad:** Aunque $\Delta t = 1$ día no es infinitesimal, en regímenes de baja volatilidad relativa ($\sigma \sim \mathcal{O}(10^{-3})\,\text{días}^{-1/2}$), la escala del corrector de Milstein $\frac{1}{2}\sigma^2 \bar{X}$ resulta del orden de $10^{-5}$ unidades de GCC (dos órdenes de magnitud menor que la difusión diaria $\sigma \bar{X}$ y que el ruido radiométrico del sensor), por lo que el error de truncamiento fuerte entre Euler-Maruyama y Milstein es despreciable en la práctica [@dietze2017ecological]. Asimismo, al ser $\sigma \sqrt{\Delta t} \ll 1$, la probabilidad de un cruce artificial hacia valores no positivos en un paso discreto de Euler-Maruyama es virtualmente nula, propiedad que se audita explícitamente en el 100 % de las trayectorias de Monte Carlo generadas en el Capítulo 5.
 
 ## Formulación Estadística como Modelo de Regresión {#sec-formulacion-regresion}
 
@@ -426,7 +426,7 @@ $$
 \mathbb{E}\!\left[X_t^{-2}\mathbf{x}_t \mathbf{x}_t^\top\right](\boldsymbol{\theta}_1 - \boldsymbol{\theta}_2) = \boldsymbol{\Sigma}_{xx}^{(W)}(\tau)(\boldsymbol{\theta}_1 - \boldsymbol{\theta}_2) = \mathbf{0}.
 $$
 
-Como por hipótesis $\boldsymbol{\Sigma}_{xx}^{(W)}(\tau)$ es definida positiva (y por ende invertible), su núcleo es trivial, lo cual implica necesariamente que $\boldsymbol{\theta}_1 - \boldsymbol{\theta}_2 = \mathbf{0}$, es decir, $\boldsymbol{\theta}_1 = \boldsymbol{\theta}_2$. $\square$
+Como por hipótesis $\boldsymbol{\Sigma}_{xx}^{(W)}(\tau)$ es definida positiva (y por ende invertible), su núcleo es trivial, lo cual implica necesariamente que $\boldsymbol{\theta}_1 - \boldsymbol{\theta}_2 = \mathbf{0}$, es decir, $\boldsymbol{\theta}_1 = \boldsymbol{\theta}_2$.
 :::
 
 #### No identificabilidad lineal de $\tau$ y degeneración en equilibrio
@@ -477,7 +477,7 @@ $$ {#eq-estimador-wls}
 En la implementación computacional del cuaderno reproducible (función `ajustar_wls_sdde`), el cálculo de $\hat{\boldsymbol{\theta}}_{\text{WLS}}$ evita la inversión matricial explícita y se valida mediante dos vías numéricas independientes que coinciden hasta precisión de máquina ($\max |\hat{\boldsymbol{\theta}}_{\text{WLS}} - \hat{\boldsymbol{\theta}}_{\text{solve}}| < 10^{-12}$):
 
 1. Resolución directa del sistema lineal simétrico definido positivo $(\mathbf{X}^\top \mathbf{W} \mathbf{X})\hat{\boldsymbol{\theta}} = \mathbf{X}^\top \mathbf{W} \mathbf{Y}$ mediante `numpy.linalg.solve`.
-2. Ajuste mediante `statsmodels.api.WLS(Y, X, weights=1.0 / (X_t**2)).fit()`, que aplica descomposición en valores singulares (SVD) o factorización ortogonal-triangular $\tilde{\mathbf{X}} = \mathbf{W}^{1/2}\mathbf{X} = \mathbf{Q}\mathbf{R}$ sobre el sistema blanqueado $\tilde{\mathbf{Y}} = \mathbf{W}^{1/2}\mathbf{Y}$ (Greene, 2018).
+2. Ajuste mediante `statsmodels.api.WLS(Y, X, weights=1.0 / (X_t**2)).fit()`, que aplica descomposición en valores singulares (SVD) o factorización ortogonal-triangular $\tilde{\mathbf{X}} = \mathbf{W}^{1/2}\mathbf{X} = \mathbf{Q}\mathbf{R}$ sobre el sistema blanqueado $\tilde{\mathbf{Y}} = \mathbf{W}^{1/2}\mathbf{Y}$ [@greene2018econometric].
 
 #### Equivalencia exacta con la Máxima Verosimilitud Condicional (CMLE) y término jacobiano
 

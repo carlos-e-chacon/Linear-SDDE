@@ -51,7 +51,7 @@ $$
 
 Ello destruye la consistencia dimensional (tasas en $\text{días}^{-1}$) y rompe la homocedasticidad de las innovaciones estandarizadas $z_t = \epsilon_t / X_t$, invalidando la matriz de pesos $\mathbf{W} = \operatorname{diag}(X_t^{-2})$.
 
-- **Desfase espurio del operador de retardo ($L^\tau X_t = X_{t-\tau}$):** En cualquier estructura tabular indexada por posición de fila, aplicar un desplazamiento de $\tau$ posiciones hacia atrás (`.shift(tau)`) a través de una brecha invernal emparejaría un estado de primavera $X(t_i)$ con un estado otoñal del año anterior $X(t_{i-\tau})$, separados en el tiempo real por cientos de días ($t_i - t_{i-\tau} \gg \tau$).
+- **Desfase aparente del operador de retardo ($L^\tau X_t = X_{t-\tau}$):** En cualquier estructura tabular indexada por posición de fila, aplicar un desplazamiento de $\tau$ posiciones hacia atrás (`.shift(tau)`) a través de una brecha invernal emparejaría un estado de primavera $X(t_i)$ con un estado otoñal del año anterior $X(t_{i-\tau})$, separados en el tiempo real por cientos de días ($t_i - t_{i-\tau} \gg \tau$).
 
 Por consiguiente, la partición del conjunto de datos en segmentos conexos donde $t_i - t_{i-1} \equiv 1$ día garantiza que, dentro de cada periodo, la diferencia entre filas adyacentes corresponda exactamente a $24$ horas, el rezago de orden $\tau$ corresponda exactamente a $\tau$ días calendario y los incrementos estandarizados $z_t$ compartan un paso unitario idéntico $\Delta t = 1$ día.
 
@@ -288,7 +288,7 @@ En la Sección 4.5 del cuaderno computacional, la validez de los supuestos gauss
 
 Complementariamente, como se ilustra en la Figura 4.3 para el Periodo 3 (el segmento continuo de mayor extensión, con $n_3 = 229$ transiciones efectivas para $\tau = 15$ días), se construye un panel de diagnóstico visual tripartito sobre $\hat{z}_t$: **(a)** histograma de densidad empírica superpuesto con la densidad normal teórica $\mathcal{N}(0, \hat{\sigma}_{\text{MLE}}^2)$, **(b)** gráfico cuantil-cuantil (Q-Q Plot) normal para detectar desviaciones en las colas asociadas a perturbaciones extremas o artefactos ópticos, y **(c)** diagrama de dispersión de $\hat{z}_t$ frente a los incrementos predichos $\widehat{\Delta X}_t$ para inspeccionar visualmente la linealidad de la deriva y la estabilidad de la varianza residual tras la ponderación por $1/X_t$.
 
-![Panel de diagnóstico visual de las innovaciones estandarizadas $\hat{z}_t = \hat{\epsilon}_t / X_t$ en el Periodo 3 ($n = 229$, $\tau = 15$ días): (a) Histograma empírico y curva de densidad normal teórica $\mathcal{N}(0, \hat{\sigma}_{\text{MLE}}^2)$; (b) Gráfico Q-Q normal de cuantiles muestrales frente a cuantiles teóricos; (c) Dispersión de innovaciones ponderadas frente a incrementos predichos ($\widehat{\Delta X}_t$) para auditar linealidad y homocedasticidad residual.](figuras/fig_4_3_diagnostico_residuos_p3.pdf){#fig-diagnostico-residuos-p3}
+![Panel de diagnóstico visual de las innovaciones estandarizadas $\hat{z}_t = \hat{\epsilon}_t / X_t$ en el Periodo 3 ($n = 229$, $\tau = 15$ días): (a) Histograma empírico y curva de densidad normal teórica $\mathcal{N}(0, \hat{\sigma}_{\text{MLE}}^2)$; (b) Gráfico Q-Q normal de cuantiles muestrales frente a cuantiles teóricos; (c) Dispersión de innovaciones ponderadas frente a incrementos predichos ($\widehat{\Delta X}_t$) para auditar linealidad y homocedasticidad residual.](figuras/fig_4_3_diagnostico_residuos_p3.png){#fig-diagnostico-residuos-p3}
 
 ## Selección óptima del retraso temporal ($\tau$) {#sec-seleccion-tau}
 

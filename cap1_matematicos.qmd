@@ -45,13 +45,13 @@ $$
 $${#eq-martingala}
 :::
 
-Para representar matemáticamente las fluctuaciones continuas de alta frecuencia asociadas al ruido ambiental o microclimático, se introduce el movimiento browniano estándar (también denominado proceso de Wiener), originalmente observado en granos de polen suspendidos en agua por el botánico Robert Brown en 1828 y axiomatizado dentro de la teoría moderna de la probabilidad [@mao2007stochastic; @revuz1999continuous].
+Para representar matemáticamente las fluctuaciones continuas de alta frecuencia asociadas al ruido ambiental o microclimático, se introduce el Movimiento Browniano estándar (también denominado proceso de Wiener), originalmente observado en granos de polen suspendidos en agua por el botánico Robert Brown en 1828 y axiomatizado dentro de la teoría moderna de la probabilidad [@mao2007stochastic; @revuz1999continuous].
 
 ::: {#def-movimiento-browniano}
 
 ### Movimiento Browniano estándar (Proceso de Wiener)
 
-Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio de probabilidad filtrado. Un proceso estocástico a tiempo continuo real-valuado $\{W(t)\}_{t \ge 0}$, continuo y $\{\mathcal{F}_t\}$-adaptado, es un **movimiento browniano estándar unidimensional** si cumple con las siguientes propiedades [@mao2007stochastic]:
+Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio de probabilidad filtrado. Un proceso estocástico a tiempo continuo real-valuado $\{W(t)\}_{t \ge 0}$, continuo y $\{\mathcal{F}_t\}$-adaptado, es un **Movimiento Browniano estándar unidimensional** si cumple con las siguientes propiedades [@mao2007stochastic]:
 
 1. **Condición inicial nula:** $W(0) = 0$ casi seguramente ($\mathbb{P}\{W(0) = 0\} = 1$).
 
@@ -61,17 +61,17 @@ Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio 
 
 :::
 
-El movimiento browniano posee propiedades analíticas y de regularidad de trayectorias que determinan la naturaleza del cálculo estocástico [@mao2007stochastic]:
+El Movimiento Browniano posee propiedades analíticas y de regularidad de trayectorias que determinan la naturaleza del cálculo estocástico [@mao2007stochastic]:
 
 * **Estructura de martingala y variación cuadrática:** El proceso $\{W(t)\}_{t \ge 0}$ es una martingala continua de cuadrado integrable y su variación cuadrática es determinista e igual al tiempo transcurrido, esto es, $\langle W, W \rangle_t = t$ para todo $t \ge 0$. En el caso $m$-dimensional, las variaciones cuadráticas cruzadas satisfacen $\langle W_i, W_j \rangle_t = \delta_{ij} t$, donde $\delta_{ij}$ denota la delta de Kronecker (Teorema de caracterización de Lévy).
 
 
-* **Invarianza de escala y simetría:** El proceso $\{-W(t)\}_{t \ge 0}$ es un movimiento browniano respecto a $\{\mathcal{F}_t\}$, y para toda constante $c > 0$, el proceso reescalado $X(t) = c^{-1/2}W(ct)$ constituye también un movimiento browniano respecto a la filtración $\{\mathcal{F}_{ct}\}$.
+* **Invarianza de escala y simetría:** El proceso $\{-W(t)\}_{t \ge 0}$ es un Movimiento Browniano respecto a $\{\mathcal{F}_t\}$, y para toda constante $c > 0$, el proceso reescalado $X(t) = c^{-1/2}W(ct)$ constituye también un Movimiento Browniano respecto a la filtración $\{\mathcal{F}_{ct}\}$.
 
 
 ## Ecuaciones Diferenciales Estocásticas {#sec-sde}
 
-En el modelado de crecimiento biológico o poblacional, una ecuación diferencial ordinaria (EDO) clásica de la forma $\frac{dN(t)}{dt} = a(t)N(t)$ presupone que la tasa relativa de crecimiento $a(t)$ es determinista. Si dicha tasa se ve perturbada por fluctuaciones ambientales aleatorias de la forma $a(t) = r(t) + \sigma(t)\text{``ruido''}$, donde el término de ruido blanco $\dot{W}(t)$ se interpreta formalmente como la derivada temporal del movimiento browniano ($dW(t) = \dot{W}(t)dt$), el sistema adquiere la representación integral [@mao2007stochastic]:
+En el modelado de crecimiento biológico o poblacional, una ecuación diferencial ordinaria (EDO) clásica de la forma $\frac{dN(t)}{dt} = a(t)N(t)$ presupone que la tasa relativa de crecimiento $a(t)$ es determinista. Si dicha tasa se ve perturbada por fluctuaciones ambientales aleatorias de la forma $a(t) = r(t) + \sigma(t)\text{``ruido''}$, donde el término de ruido blanco $\dot{W}(t)$ se interpreta formalmente como la derivada temporal del Movimiento Browniano ($dW(t) = \dot{W}(t)dt$), el sistema adquiere la representación integral [@mao2007stochastic]:
 
 $$
 N(t) = N_0 + \int_0^t r(s)N(s)ds + \int_0^t \sigma(s)N(s)dW(s).
@@ -99,7 +99,7 @@ $${#eq-diferencial-ito}
 
 :::
 
-La herramienta analítica fundamental para operar con transformaciones no lineales de procesos de Itô es la fórmula de Itô, la cual extiende la regla de la cadena del cálculo clásico incorporando una corrección de segundo orden derivada de la variación cuadrática no nula del movimiento browniano ($(dW(t))^2 = dt$).
+La herramienta analítica fundamental para operar con transformaciones no lineales de procesos de Itô es la fórmula de Itô, la cual extiende la regla de la cadena del cálculo clásico incorporando una corrección de segundo orden derivada de la variación cuadrática no nula del Movimiento Browniano ($(dW(t))^2 = dt$).
 
 
 A partir del cálculo de Itô, podemos formular rigurosamente una ecuación diferencial estocástica (SDE) en la cual los coeficientes de deriva y difusión dependen del estado instantáneo del proceso. Sean $0 \le t_0 < T < \infty$, $X_0$ una variable aleatoria $\mathcal{F}_{t_0}$-medible tal que $\mathbb{E}\vert{}X_0\vert{}^2 < \infty$, y sean $f: \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^d$ y $g: \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^{d \times m}$ funciones Borel-medibles. Una SDE de tipo Itô en dimensión $d$ se escribe como:
@@ -343,7 +343,7 @@ donde $X_n \approx X(t_n)$ denota la aproximación numérica en el nodo $t_n$, y
 
 ### Convergencia fuerte, convergencia débil y contraste entre Euler-Maruyama y Milstein
 
-En el análisis numérico estocástico se distinguen dos nociones primordiales de convergencia cuando $\Delta t \to 0$: la convergencia fuerte, que mide la cercanía trayectoria a trayectoria entre la aproximación numérica y la solución exacta acopladas al mismo movimiento browniano (indispensable para simular realizaciones realistas), y la convergencia débil, que evalúa la precisión en la aproximación de los momentos y distribuciones de probabilidad [@kloeden1992numerical; @milstein1995numerical].
+En el análisis numérico estocástico se distinguen dos nociones primordiales de convergencia cuando $\Delta t \to 0$: la convergencia fuerte, que mide la cercanía trayectoria a trayectoria entre la aproximación numérica y la solución exacta acopladas al mismo Movimiento Browniano (indispensable para simular realizaciones realistas), y la convergencia débil, que evalúa la precisión en la aproximación de los momentos y distribuciones de probabilidad [@kloeden1992numerical; @milstein1995numerical].
 
 ::: {#def-convergencia-fuerte-debil}
 
@@ -391,7 +391,7 @@ lo que implica que el método de Euler-Maruyama posee **orden de convergencia fu
 2. Si adicionalmente los coeficientes poseen regularidad espacial suficiente ($C_P^4$), el esquema de Euler-Maruyama alcanza un **orden de convergencia débil $\beta = 1.0$** [@milstein1995numerical; @kloeden1992numerical].
 :::
 
-La reducción del orden de convergencia fuerte a $\gamma = 1/2$ (en contraste con el orden $\gamma = 1.0$ del método de Euler determinista) responde directamente a la variación cuadrática del movimiento browniano cuando la difusión depende del estado ($\partial G / \partial x \neq 0$). Al aplicar la expansión de Itô-Taylor sobre el subintervalo $[t_n, t_{n+1}]$ en un proceso escalar con difusión dependiente del estado $G(X(t), X(t-\tau), t)$, el término principal omitido por el esquema de Euler-Maruyama involucra la integral estocástica iterada doble:
+La reducción del orden de convergencia fuerte a $\gamma = 1/2$ (en contraste con el orden $\gamma = 1.0$ del método de Euler determinista) responde directamente a la variación cuadrática del Movimiento Browniano cuando la difusión depende del estado ($\partial G / \partial x \neq 0$). Al aplicar la expansión de Itô-Taylor sobre el subintervalo $[t_n, t_{n+1}]$ en un proceso escalar con difusión dependiente del estado $G(X(t), X(t-\tau), t)$, el término principal omitido por el esquema de Euler-Maruyama involucra la integral estocástica iterada doble:
 
 $$
 \begin{aligned}
