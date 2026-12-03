@@ -139,9 +139,9 @@ Asimismo, se dice que la solución es **única** (en el sentido de indistinguibi
 
 ### Motivación y ruptura del principio de causalidad instantánea
 
-En numerosas aplicaciones clásicas se asume que el sistema bajo estudio está gobernado por un principio de causalidad instantánea (o propiedad de Markov en $\mathbb{R}^d$), según el cual el estado futuro del sistema queda determinado exclusivamente por su estado presente y es independiente de los estados pasados [@mao2007stochastic]. Sin embargo, bajo un análisis más riguroso, este supuesto suele constituir únicamente una primera aproximación: en sistemas biológicos, ecológicos y físicos reales, la tasa de cambio actual depende intrínsecamente de la historia pasada del sistema [@mohammed1984stochastic; @ogle2015quantifying].
+En numerosas aplicaciones clásicas se asume que el sistema bajo estudio está gobernado por un principio de causalidad instantánea (o propiedad de Markov fuerte en $\mathbb{R}^d$), según el cual el estado futuro del sistema queda determinado exclusivamente por su estado presente y es independiente de los estados pasados [@mao2007stochastic]. Sin embargo, bajo un análisis más riguroso, este supuesto suele constituir únicamente una primera aproximación: en sistemas biológicos, ecológicos y físicos reales, la tasa de cambio actual depende intrínsecamente de la historia pasada del sistema [@mohammed1984stochastic; @ogle2015quantifying].
 
-Históricamente, las ecuaciones diferenciales con dependencia del pasado surgieron en el modelado determinista a través de los trabajos pioneros de @volterra1928theorie y @volterra1931theorie sobre dinámicas depredador-presa con efectos hereditarios, la ecuación en diferencias-diferenciales de Lord Cherwell, y el modelo de crecimiento poblacional con memoria distribuida de @dunkel1968single. Al incorporar simultáneamente la memoria histórica del sistema y las perturbaciones estocásticas ambientales, se arriba a la teoría de las **ecuaciones diferenciales estocásticas funcionales** (SFDE, *Stochastic Functional Differential Equations*) y su caso particular de mayor relevancia práctica: las **Ecuaciones Diferenciales Estocásticas con Retraso** (SDDE, *Stochastic Differential Delay Equations*) [@mao2007stochastic; @mohammed1984stochastic].
+Históricamente, las ecuaciones diferenciales con dependencia del pasado surgieron en el modelado determinista a través de los trabajos pioneros de @volterra1928theorie y @volterra1931theorie sobre dinámicas depredador-presa con efectos hereditarios, la ecuación en diferencias-diferenciales de Lord Cherwell, y el modelo de crecimiento poblacional con memoria distribuida de @dunkel1968single. Al incorporar simultáneamente la memoria histórica del sistema y las perturbaciones estocásticas ambientales, se arriba a la teoría de las **Ecuaciones Diferenciales Estocásticas Funcionales** (SFDE, *Stochastic Functional Differential Equations*) y su caso particular de mayor relevancia práctica: las **Ecuaciones Diferenciales Estocásticas con Retraso** (SDDE, *Stochastic Differential Delay Equations*) [@mao2007stochastic; @mohammed1984stochastic].
 
 ### Espacio de fases funcional infinito-dimensional
 
@@ -435,7 +435,7 @@ Conviene destacar dos propiedades estructurales decisivas para la inferencia y l
 
 ## Modelos de series de tiempo: AR(p) y su relación con SDE {#sec-arp-sde}
 
-Existe un puente teórico directo entre la formulación en tiempo continuo mediante ecuaciones diferenciales estocásticas y el análisis clásico de series de tiempo en tiempo discreto [@sarkka2019applied] .
+Existe un puente teórico directo entre la formulación en tiempo continuo mediante Ecuaciones Diferenciales Estocásticas y el análisis clásico de series de tiempo en tiempo discreto [@sarkka2019applied] .
 
 ### Modelos autorregresivos AR(p) y equivalencia estructural con SDDEs
 

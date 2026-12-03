@@ -20,7 +20,7 @@ Esta investigación aporta contribuciones integradas en los ámbitos teórico-ma
 
 ## Recomendaciones para futuras investigaciones {#sec-recomendaciones-futuras}
 
-Con el propósito de superar de manera rigurosa las siete limitaciones estructurales analizadas en la Sección @sec-limitaciones, se proponen las siguientes líneas concretas de extensión matemática y estadística:
+Con el propósito de superar de manera rigurosa las siete limitaciones estructurales analizadas en la @sec-limitaciones, se proponen las siguientes líneas concretas de extensión matemática y estadística:
 
 1.  **Deriva climática no lineal mediante Modelos Aditivos Generalizados Estocásticos con Retraso (GAM-SDDE):** Para capturar umbrales térmicos cardinales ($T_{\text{mín}}, T_{\text{opt}}, T_{\text{máx}}$) y saturación lumínica de Michaelis-Menten, se propone sustituir el término lineal $\boldsymbol{\delta}^\top C(t)$ por funciones suaves no paramétricas $s_j(\cdot)$ expandidas en bases de *B-splines* penalizados [@hastie2009elements]: 
 $$
