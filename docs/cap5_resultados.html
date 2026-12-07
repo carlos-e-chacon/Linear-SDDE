@@ -922,7 +922,7 @@ Figura&nbsp;5.1: Mapa de calor de la matriz de correlación lineal de Pearson (<
 <p>Los coeficientes de la <a href="#fig-matriz-correlacion" class="quarto-xref">Figura&nbsp;<span>5.1</span></a> destacan tres relaciones estructurales:</p>
 <ol type="1">
 <li><strong>Dominancia del acoplamiento térmico (<span class="math inline">\(r = 0.720\)</span>):</strong> La temperatura del aire exhibe la asociación positiva más intensa con el índice GCC (<span class="math inline">\(r = 0.720\)</span>), confirmando que el régimen térmico boreal actúa como el principal modulador del desarrollo foliar en Röbäcksdalen.</li>
-<li><strong>Co-variación moderada radiación-temperatura sin colinealidad crítica (<span class="math inline">\(r = 0.454\)</span>):</strong> La radiación solar guarda una correlación positiva moderada tanto con el índice GCC (<span class="math inline">\(r = 0.251\)</span>) como con la temperatura del aire (<span class="math inline">\(r = 0.454\)</span>). Dado que todas las correlaciones cruzadas entre covariables climáticas satisfacen <span class="math inline">\(|r| &lt; 0.50\)</span>, los factores de inflación de varianza resultan sumamente bajos (<span class="math inline">\(\mathrm{VIF}_{\mathrm{Rad}} = 1.62\)</span>, <span class="math inline">\(\mathrm{VIF}_{\mathrm{Temp}} = 1.45\)</span>, <span class="math inline">\(\mathrm{VIF}_{\mathrm{Prec}} = 1.32\)</span>), asegurando una adecuada identificabilidad práctica de <span class="math inline">\(\delta_1, \delta_2\)</span> y <span class="math inline">\(\delta_3\)</span>.</li>
+<li><strong>Co-variación moderada radiación-temperatura sin colinealidad crítica (<span class="math inline">\(r = 0.454\)</span>):</strong> La radiación solar guarda una correlación positiva moderada tanto con el índice GCC (<span class="math inline">\(r = 0.251\)</span>) como con la temperatura del aire (<span class="math inline">\(r = 0.454\)</span>) asegurando una adecuada identificabilidad práctica de <span class="math inline">\(\delta_1, \delta_2\)</span> y <span class="math inline">\(\delta_3\)</span>.</li>
 <li><strong>Atenuación radiativa por precipitación (<span class="math inline">\(r = -0.351\)</span>) y asociación hídrica positiva (<span class="math inline">\(r = 0.140\)</span>):</strong> La precipitación mantiene una correlación negativa moderada con la radiación solar (<span class="math inline">\(r = -0.351\)</span>), atribuible a la cobertura nubosa en días lluviosos, y una correlación positiva ligera con el nivel de GCC (<span class="math inline">\(r = 0.140\)</span>) y la temperatura (<span class="math inline">\(r = 0.145\)</span>).</li>
 </ol>
 <p>Complementariamente, la <a href="#fig-boxplots-variables" class="quarto-xref">Figura&nbsp;<span>5.2</span></a> y la <a href="#fig-densidad-gcc" class="quarto-xref">Figura&nbsp;<span>5.3</span></a> ilustran la comparación interperiodo mediante diagramas de caja y distribuciones empíricas superpuestas, evidenciando el contraste térmico y fenológico entre los segmentos estivales (<span class="math inline">\(P_1, P_2\)</span>), el ciclo completo (<span class="math inline">\(P_3\)</span>) y la transición invernal-primaveral (<span class="math inline">\(P_4\)</span>).</p>
@@ -1116,7 +1116,7 @@ Figura&nbsp;5.4: Gráfico de barras agrupadas comparando la magnitud y el signo 
 </div>
 <p>Los resultados de la <a href="#tbl-coeficientes-wls" class="quarto-xref">Tabla&nbsp;<span>5.4</span></a> evidencian cuatro hallazgos dinámicos fundamentales:</p>
 <ol type="1">
-<li><strong>Invarianza de signo y significancia de la autorregulación instantánea (<span class="math inline">\(\hat{\beta} &lt; 0\)</span>):</strong> En los cuatro periodos sin excepción, el coeficiente del estado presente <span class="math inline">\(X_t\)</span> es estrictamente negativo, oscilando entre <span class="math inline">\(\hat{\beta}^{(4)} = -0.253059\,\text{días}^{-1}\)</span> y <span class="math inline">\(\hat{\beta}^{(1)} = -0.039413\,\text{días}^{-1}\)</span>, con alta significancia estadística en <span class="math inline">\(P_2\)</span> (<span class="math inline">\(p = 0.0017\)</span>), <span class="math inline">\(P_3\)</span> (<span class="math inline">\(p = 0.00009\)</span>) y <span class="math inline">\(P_4\)</span> (<span class="math inline">\(p = 0.0070\)</span>). En la representación en niveles (<a href="cap3_modelo.html#eq-matrices-y-x" class="quarto-xref">Ecuación&nbsp;<span>3.17</span></a>), el coeficiente autorregresivo de primer orden satisface <span class="math inline">\(1 + \hat{\beta} \in [0.747, 0.961] \subset (0, 1)\)</span>, demostrando que la evolución del GCC constituye un proceso amortiguado con reversión a la media.</li>
+<li><strong>Invarianza de signo y significancia de la autorregulación instantánea (<span class="math inline">\(\hat{\beta} &lt; 0\)</span>):</strong> En los cuatro periodos sin excepción, el coeficiente del estado presente <span class="math inline">\(X_t\)</span> es estrictamente negativo, oscilando entre <span class="math inline">\(\hat{\beta}^{(4)} = -0.253059\,\text{días}^{-1}\)</span> y <span class="math inline">\(\hat{\beta}^{(1)} = -0.039413\,\text{días}^{-1}\)</span>, con alta significancia estadística en <span class="math inline">\(P_2\)</span> (<span class="math inline">\(p = 0.0017\)</span>), <span class="math inline">\(P_3\)</span> (<span class="math inline">\(p = 0.00009\)</span>) y <span class="math inline">\(P_4\)</span> (<span class="math inline">\(p = 0.0070\)</span>). En la representación en niveles (<a href="cap3_modelo.html#eq-sdde-niveles" class="quarto-xref">Ecuación&nbsp;<span>3.19</span></a>), el coeficiente autorregresivo de primer orden satisface <span class="math inline">\(1 + \hat{\beta} \in [0.747, 0.961] \subset (0, 1)\)</span>, demostrando que la evolución del GCC constituye un proceso amortiguado con reversión a la media.</li>
 <li><strong>Memoria fisiológica positiva en los ciclos extensos (<span class="math inline">\(P_2\)</span> y <span class="math inline">\(P_3\)</span>) y estabilidad del polinomio característico:</strong> En las dos campañas más prolongadas (<span class="math inline">\(n_2 = 130\)</span> y <span class="math inline">\(n_3 = 229\)</span>), la retroalimentación retardada a <span class="math inline">\(\tau = 15\)</span> días resulta consistentemente positiva (<span class="math inline">\(\hat{\gamma}^{(2)} = +0.035503\)</span> y <span class="math inline">\(\hat{\gamma}^{(3)} = +0.050785\,\text{días}^{-1}\)</span>, esta última marginalmente significativa al <span class="math inline">\(10\)</span> % con <span class="math inline">\(p = 0.0615\)</span>). Además, en <span class="math inline">\(P_2\)</span>, <span class="math inline">\(P_3\)</span> y <span class="math inline">\(P_4\)</span> se verifica holgadamente la condición suficiente de estabilidad asintótica <span class="math inline">\(|\hat{\gamma}| &lt; |\hat{\beta}|\)</span> (<span class="math inline">\(0.0355 &lt; 0.1848\)</span> en <span class="math inline">\(P_2\)</span>; <span class="math inline">\(0.0508 &lt; 0.1261\)</span> en <span class="math inline">\(P_3\)</span>; <span class="math inline">\(0.0458 &lt; 0.2531\)</span> en <span class="math inline">\(P_4\)</span>).</li>
 <li><strong>Forzamiento térmico dominante en el ciclo anual completo (<span class="math inline">\(\hat{\delta}_2 &gt; 0\)</span>):</strong> La sensibilidad térmica es positiva en <span class="math inline">\(P_2\)</span>, <span class="math inline">\(P_3\)</span> y <span class="math inline">\(P_4\)</span>, alcanzando significancia estadística al <span class="math inline">\(5\)</span> % en el ciclo anual completo del Periodo 3 (<span class="math inline">\(\hat{\delta}_2^{(3)} = +9.8 \times 10^{-5}\,\text{días}^{-1}\text{K}^{-1}\)</span>, <span class="math inline">\(p = 0.0272\)</span>). Al estar <span class="math inline">\(\mathrm{Temp}_t\)</span> expresada en Kelvin (<span class="math inline">\(\sim 280\,\text{K}\)</span>), este coeficiente aporta un impulso diario significativo a la deriva vegetativa; una vez controlado el efecto térmico en <span class="math inline">\(P_2\)</span> y <span class="math inline">\(P_3\)</span>, el efecto marginal contemporáneo de la radiación solar (<span class="math inline">\(\hat{\delta}_1\)</span>) se vuelve estadísticamente indistinguible de cero (<span class="math inline">\(p &gt; 0.71\)</span>), mientras que sí resulta positivo y significativo en el periodo estival <span class="math inline">\(P_1\)</span> (<span class="math inline">\(p = 0.0196\)</span>).</li>
 <li><strong>Efecto hídrico invariablemente positivo (<span class="math inline">\(\hat{\delta}_3 &gt; 0\)</span>):</strong> En los cuatro periodos analizados, el coeficiente de precipitación resulta positivo (desde <span class="math inline">\(+0.0777\)</span> en <span class="math inline">\(P_3\)</span> hasta <span class="math inline">\(+0.4924\,\text{días}^{-1}/\text{m}\)</span> en <span class="math inline">\(P_4\)</span>), alcanzando significancia al <span class="math inline">\(5\)</span> % en la emergencia primaveral de <span class="math inline">\(P_4\)</span> (<span class="math inline">\(p = 0.0260\)</span>) y significancia marginal en <span class="math inline">\(P_2\)</span> (<span class="math inline">\(p = 0.0819\)</span>).</li>
@@ -1552,7 +1552,7 @@ Tabla&nbsp;5.9: Comparación de criterios de información (<span class="math inl
 </section>
 <section id="sec-interpretacion-sdde-ar" class="level3" data-number="5.4.2">
 <h3 data-number="5.4.2" class="anchored" data-anchor-id="sec-interpretacion-sdde-ar"><span class="header-section-number">5.4.2</span> Interpretación del compromiso entre ajuste en muestra (AIC) y parsimonia estructural (BIC)</h3>
-<p>La comparación en igualdad estricta de muestra de la <a href="#tbl-comparacion-ar-1" class="quarto-xref">Tabla&nbsp;<span>5.8</span></a> y de la <a href="#tbl-comparacion-ar-2" class="quarto-xref">Tabla&nbsp;<span>5.9</span></a> revelan con gran transparencia el compromiso clásico entre flexibilidad empírica en muestra y parsimonia estructural:</p>
+<p>La comparación en igualdad estricta de muestra de la <a href="#tbl-comparacion-ar-1" class="quarto-xref">Tabla&nbsp;<span>5.8</span></a> y de la <a href="#tbl-comparacion-ar-2" class="quarto-xref">Tabla&nbsp;<span>5.9</span></a> revela con gran transparencia el compromiso clásico entre flexibilidad empírica en muestra y parsimonia estructural:</p>
 <ol type="1">
 <li><strong>Ajuste en muestra bajo AIC (<span class="math inline">\(\Delta\mathrm{AIC} &gt; 0\)</span>):</strong> Al disponer de todos los rezagos intermedios consecutivos (<span class="math inline">\(X_{t-1}, X_{t-2}, \dots, X_{t-\tau}\)</span>), el modelo <span class="math inline">\(\text{AR}(\tau)\)</span> no restringido absorbe correlaciones seriales de muy corto plazo y logra una log-verosimilitud en muestra superior (<span class="math inline">\(\ell_{\text{AR}} \in [383.08, 401.26]\)</span> frente a <span class="math inline">\(\ell_{\text{SDDE}} \in [378.78, 380.57]\)</span>). Dado que el criterio AIC penaliza cada parámetro adicional con únicamente <span class="math inline">\(2\)</span> unidades, esta ganancia de ajuste compensa el incremento de complejidad en muestra, otorgando a <span class="math inline">\(\text{AR}(\tau)\)</span> valores menores de AIC en los seis retardos (<span class="math inline">\(\Delta\mathrm{AIC} \in [+7.02, +17.24]\)</span>).</li>
 <li><strong>Superioridad concluyente de la SDDE en parsimonia asintótica bajo BIC para <span class="math inline">\(\tau \ge 12\)</span> días (<span class="math inline">\(\Delta\mathrm{BIC} \ll -2\)</span>):</strong> Cuando se evalúa el Criterio Bayesiano de Schwarz, el cual penaliza cada parámetro adicional con <span class="math inline">\(\ln(n_{\text{común}}) = \ln(81) \approx 4.394\)</span> y es asintóticamente consistente para identificar la dimensión estructural óptima <span class="citation" data-cites="schwarz1978estimating">(<a href="bibliografia.html#ref-schwarz1978estimating" role="doc-biblioref">Schwarz, 1978</a>)</span>, el resultado se invierte de forma decisiva en toda la escala biológica de translocación (<span class="math inline">\(\tau \ge 12\)</span> días). Mientras que en <span class="math inline">\(\tau = 4\)</span> días el modelo <span class="math inline">\(\text{AR}(4)\)</span> resulta ligeramente más compacto (<span class="math inline">\(k_{\text{AR}} = 6\)</span> vs.&nbsp;<span class="math inline">\(k_{\text{SDDE}} = 7\)</span>) y obtiene ventaja (<span class="math inline">\(\Delta\mathrm{BIC} = +9.41\)</span>), a partir de <span class="math inline">\(\tau = 12\)</span> días la sobreparametrización de <span class="math inline">\(\text{AR}(\tau)\)</span> (<span class="math inline">\(14\)</span> a <span class="math inline">\(24\)</span> parámetros para solo <span class="math inline">\(81\)</span> observaciones, consumiendo hasta el <span class="math inline">\(30\)</span> % de los grados de libertad muestrales) deteriora severamente su BIC. En contrapartida, la estructura dispersa de la SDDE mantiene fija su dimensión (<span class="math inline">\(k_{\text{SDDE}} = 7\)</span>) y supera contundentemente a <span class="math inline">\(\text{AR}(\tau)\)</span> en todo el rango <span class="math inline">\(\tau \in [12, 22]\)</span> días, con ventajas crecientes desde <span class="math inline">\(\Delta\mathrm{BIC} = -5.94\)</span> (<span class="math inline">\(\tau = 12\)</span>) y <span class="math inline">\(\Delta\mathrm{BIC} = -9.77\)</span> (<span class="math inline">\(\tau = 15\)</span>) hasta <span class="math inline">\(\Delta\mathrm{BIC} = -32.01\)</span> (<span class="math inline">\(\tau = 22\)</span>), muy por encima del umbral de evidencia fuerte (<span class="math inline">\(|\Delta\mathrm{BIC}| &gt; 10\)</span>; <span class="citation" data-cites="burnham2002model">Burnham &amp; Anderson (<a href="bibliografia.html#ref-burnham2002model" role="doc-biblioref">2002</a>)</span>).</li>
@@ -1575,7 +1575,7 @@ Figura&nbsp;5.6: Comparación de trayectorias simuladas mediante el esquema de E
 <section id="sec-validacion-temporal" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="sec-validacion-temporal"><span class="header-section-number">5.5.1</span> Validación temporal de ventana expansiva (<em>Forward Chaining</em>)</h3>
 <p>Siguiendo el protocolo de validación cruzada temporal a un paso adelante descrito en la <a href="cap4_metodologia.html#sec-esquemas-validacion-mc" class="quarto-xref"><span>Sección 4.7.3</span></a>, se evaluó la capacidad predictiva fuera de muestra sobre el Periodo 3 (2024; <span class="math inline">\(\tau = 15\)</span> días, ventana inicial de entrenamiento <span class="math inline">\(t_{\text{ini}} = 55\)</span> días), reestimando secuencialmente el modelo por <strong>WLS/CMLE</strong> multiplicativo y proyectando <span class="math inline">\(M = 10\,000\)</span> realizaciones diarias a lo largo de las <span class="math inline">\(N_{\text{test}} = 189\)</span> transiciones comprendidas entre el 16 de abril y el 21 de octubre de 2024. La trayectoria secuencial resultante se ilustra en la <a href="#fig-forward-chaining" class="quarto-xref">Figura&nbsp;<span>5.7</span></a>.</p>
-<p>En términos de precisión puntual, la validación arrojó un error cuadrático medio <span class="math inline">\(\mathrm{RMSE} = 0.002531\)</span> (adimensional) y un error absoluto medio <span class="math inline">\(\mathrm{MAE} = 0.001908\)</span> (adimensional), correspondientes a un error relativo medio de <span class="math inline">\(0.560684\)</span> %. Respecto a la calibración probabilística y la preservación del dominio físico, la banda de predicción al 95 % presentó un ancho promedio de <span class="math inline">\(0.010795\)</span> y alcanzó una cobertura empírica de <span class="math inline">\(\mathrm{PICP}_{95\%} = 96.296296\)</span> % , manteniéndose la positividad estricta (<span class="math inline">\(X &gt; 0\)</span>) en el 100 % de las realizaciones simuladas, con un valor mínimo global de <span class="math inline">\(0.306482\)</span>.</p>
+<p>En términos de precisión puntual, la validación arrojó un error cuadrático medio <span class="math inline">\(\mathrm{RMSE} = 0.002531\)</span> (adimensional) y un error absoluto medio <span class="math inline">\(\mathrm{MAE} = 0.001908\)</span> (adimensional), correspondientes a un error relativo medio de <span class="math inline">\(0.560684\)</span> %. Respecto a la calibración probabilística y la preservación del dominio físico, la banda de predicción al <span class="math inline">\(95\)</span>% presentó un ancho promedio de <span class="math inline">\(0.010795\)</span> y alcanzó una cobertura empírica de <span class="math inline">\(\mathrm{PICP}_{95\%} = 96.296296\)</span>% , manteniéndose la positividad estricta (<span class="math inline">\(X &gt; 0\)</span>) en el 100 % de las realizaciones simuladas, con un valor mínimo global de <span class="math inline">\(0.306482\)</span>.</p>
 <div id="fig-forward-chaining" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-forward-chaining-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1644,7 +1644,7 @@ Tabla&nbsp;5.10: Resultados cuantitativos de la validación cruzada interanual <
 <td style="text-align: right;">0.0129</td>
 <td style="text-align: right;">0.0103</td>
 <td style="text-align: right;">50.5617 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.3211</td>
 </tr>
 <tr class="even">
@@ -1658,7 +1658,7 @@ Tabla&nbsp;5.10: Resultados cuantitativos de la validación cruzada interanual <
 <td style="text-align: right;">0.0079</td>
 <td style="text-align: right;">0.0071</td>
 <td style="text-align: right;">99.2307 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.3038</td>
 </tr>
 <tr class="odd">
@@ -1672,7 +1672,7 @@ Tabla&nbsp;5.10: Resultados cuantitativos de la validación cruzada interanual <
 <td style="text-align: right;">0.0067</td>
 <td style="text-align: right;">0.0056</td>
 <td style="text-align: right;">98.2532 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.2971</td>
 </tr>
 <tr class="even">
@@ -1686,7 +1686,7 @@ Tabla&nbsp;5.10: Resultados cuantitativos de la validación cruzada interanual <
 <td style="text-align: right;">0.0057</td>
 <td style="text-align: right;">0.0046</td>
 <td style="text-align: right;">93.3333 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.2948</td>
 </tr>
 <tr class="odd">
@@ -1700,7 +1700,7 @@ Tabla&nbsp;5.10: Resultados cuantitativos de la validación cruzada interanual <
 <td style="text-align: right;"><strong>0.0083</strong></td>
 <td style="text-align: right;"><strong>0.00693</strong></td>
 <td style="text-align: right;"><strong>85.3447 %</strong></td>
-<td style="text-align: center;"><strong><code>True</code></strong></td>
+<td style="text-align: center;"><strong>Sí</strong></td>
 <td style="text-align: right;"><strong>0.2948</strong></td>
 </tr>
 </tbody>
@@ -1765,7 +1765,7 @@ Tabla&nbsp;5.11: Resumen cuantitativo de las simulaciones de Monte Carlo multipl
 <td style="text-align: right;">0.007858</td>
 <td style="text-align: right;">100.0000 %</td>
 <td style="text-align: right;">0.027609</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.298407</td>
 </tr>
 <tr class="even">
@@ -1775,7 +1775,7 @@ Tabla&nbsp;5.11: Resumen cuantitativo de las simulaciones de Monte Carlo multipl
 <td style="text-align: right;">0.005764</td>
 <td style="text-align: right;">95.3846 %</td>
 <td style="text-align: right;">0.017338</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.324142</td>
 </tr>
 <tr class="odd">
@@ -1785,7 +1785,7 @@ Tabla&nbsp;5.11: Resumen cuantitativo de las simulaciones de Monte Carlo multipl
 <td style="text-align: right;">0.007108</td>
 <td style="text-align: right;">97.3799 %</td>
 <td style="text-align: right;">0.021215</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.297880</td>
 </tr>
 <tr class="even">
@@ -1795,7 +1795,7 @@ Tabla&nbsp;5.11: Resumen cuantitativo de las simulaciones de Monte Carlo multipl
 <td style="text-align: right;">0.004991</td>
 <td style="text-align: right;">95.0000 %</td>
 <td style="text-align: right;">0.012409</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.311900</td>
 </tr>
 </tbody>
@@ -1825,7 +1825,7 @@ Figura&nbsp;5.10: Evolución temporal de la amplitud de la banda de predicción 
 </div>
 <p>Los resultados de la <a href="#tbl-mc-insample" class="quarto-xref">Tabla&nbsp;<span>5.11</span></a>, de la <a href="#fig-ensambles-mc" class="quarto-xref">Figura&nbsp;<span>5.9</span></a> y la <a href="#fig-evolucion-incertidumbre" class="quarto-xref">Figura&nbsp;<span>5.10</span></a> demuestran tres propiedades estructurales:</p>
 <ol type="1">
-<li><strong>Fidelidad de la esperanza <span class="math inline">\(\mathbb{E}[X_t]\)</span> y realismo de trayectorias individuales:</strong> De acuerdo con la <a href="cap3_modelo.html#eq-integral-momentos" class="quarto-xref">Ecuación&nbsp;<span>3.9</span></a>, la media del ensamble reproduce con elevada precisión la evolución estacional en lazo cerrado (<span class="math inline">\(\mathrm{RMSE} \in [0.002868, 0.005941]\)</span>), mientras que las trayectorias individuales <span class="math inline">\(\omega_1\)</span> (<span class="math inline">\(\mathrm{RMSE} \in [0.004991, 0.007858]\)</span>) replican la textura de alta frecuencia de la serie real de PhenoCam.</li>
+<li><strong>Fidelidad de la esperanza <span class="math inline">\(\mathbb{E}[X_t]\)</span> y realismo de trayectorias individuales:</strong> De acuerdo con la <a href="cap3_modelo.html#eq-dde-esperanza" class="quarto-xref">Ecuación&nbsp;<span>3.10</span></a>, la media del ensamble reproduce con elevada precisión la evolución estacional en lazo cerrado (<span class="math inline">\(\mathrm{RMSE} \in [0.002868, 0.005941]\)</span>), mientras que las trayectorias individuales <span class="math inline">\(\omega_1\)</span> (<span class="math inline">\(\mathrm{RMSE} \in [0.004991, 0.007858]\)</span>) replican la textura de alta frecuencia de la serie real de PhenoCam.</li>
 <li><strong>Estabilización asintótica de la incertidumbre y cobertura bien calibrada:</strong> En todos los segmentos la cobertura empírica se alinea estrechamente con el nivel nominal (<span class="math inline">\(95.00\)</span> % en <span class="math inline">\(P_4\)</span>, <span class="math inline">\(95.38\)</span> % en <span class="math inline">\(P_2\)</span>, <span class="math inline">\(97.38\)</span> % en <span class="math inline">\(P_3\)</span> y <span class="math inline">\(100.00\)</span> % en <span class="math inline">\(P_1\)</span>). Como exhibe la <a href="#fig-evolucion-incertidumbre" class="quarto-xref">Figura&nbsp;<span>5.10</span></a>, la retroalimentación disipativa (<span class="math inline">\(\hat{\beta} &lt; 0\)</span>) impide que la dispersión del ensamble diverja con el horizonte temporal, estabilizando la amplitud final <span class="math inline">\(W_{0.95}(T)\)</span> entre <span class="math inline">\(0.012409\)</span> (<span class="math inline">\(P_4\)</span>, donde <span class="math inline">\(|\hat{\beta}|\)</span> es máximo) y <span class="math inline">\(0.027609\)</span> (<span class="math inline">\(P_1\)</span>, donde <span class="math inline">\(|\hat{\beta}|\)</span> es menor).</li>
 <li><strong>Verificación numérica Euler-Maruyama frente a Milstein y positividad global:</strong> Para auditar rigurosamente el efecto del término corrector cuadrático <span class="math inline">\(\frac{1}{2}\hat{\sigma}^2 X_i[(\Delta W_i)^2 - \Delta t]\)</span> propio del ruido multiplicativo, la <a href="#tbl-em-vs-milstein" class="quarto-xref">Tabla&nbsp;<span>5.12</span></a> compara ambos integradores acoplados bajo Números Aleatorios Comunes (<span class="math inline">\(M = 10\,000\)</span>, <code>semilla = 42</code>).</li>
 </ol>
@@ -1870,7 +1870,7 @@ Tabla&nbsp;5.12: Verificación numérica comparativa entre los esquemas de Euler
 <td style="text-align: center;">0.000001</td>
 <td style="text-align: center;">0.000076</td>
 <td style="text-align: center;">0.000054</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
@@ -1881,7 +1881,7 @@ Tabla&nbsp;5.12: Verificación numérica comparativa entre los esquemas de Euler
 <td style="text-align: center;">0.000001</td>
 <td style="text-align: center;">0.000045</td>
 <td style="text-align: center;">0.000054</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">3</td>
@@ -1892,7 +1892,7 @@ Tabla&nbsp;5.12: Verificación numérica comparativa entre los esquemas de Euler
 <td style="text-align: center;">0.000001</td>
 <td style="text-align: center;">0.000053</td>
 <td style="text-align: center;">0.000055</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">4</td>
@@ -1903,7 +1903,7 @@ Tabla&nbsp;5.12: Verificación numérica comparativa entre los esquemas de Euler
 <td style="text-align: center;">0.000000</td>
 <td style="text-align: center;">0.000027</td>
 <td style="text-align: center;">0.000044</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 </tr>
 </tbody>
 </table>
@@ -1953,7 +1953,7 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <td style="text-align: right;">0.000000</td>
 <td style="text-align: right;">0.000000</td>
 <td style="text-align: right;">0.000000 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.297880</td>
 </tr>
 <tr class="even">
@@ -1963,7 +1963,7 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <td style="text-align: right;">+0.033011</td>
 <td style="text-align: right;">0.037484</td>
 <td style="text-align: right;">+9.777560 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.308819</td>
 </tr>
 <tr class="odd">
@@ -1973,7 +1973,7 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <td style="text-align: right;">-0.033011</td>
 <td style="text-align: right;">0.037484</td>
 <td style="text-align: right;">-9.777560 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.273287</td>
 </tr>
 <tr class="even">
@@ -1983,7 +1983,7 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <td style="text-align: right;">-0.000074</td>
 <td style="text-align: right;">0.000119</td>
 <td style="text-align: right;">-0.021972 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.297841</td>
 </tr>
 <tr class="odd">
@@ -1993,7 +1993,7 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <td style="text-align: right;">+0.000074</td>
 <td style="text-align: right;">0.000119</td>
 <td style="text-align: right;">+0.021972 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.297920</td>
 </tr>
 <tr class="even">
@@ -2003,7 +2003,7 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <td style="text-align: right;">+0.032937</td>
 <td style="text-align: right;">0.037397</td>
 <td style="text-align: right;">+9.755587 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.308816</td>
 </tr>
 <tr class="odd">
@@ -2013,7 +2013,7 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <td style="text-align: right;">-0.032937</td>
 <td style="text-align: right;">0.037397</td>
 <td style="text-align: right;">-9.755587 %</td>
-<td style="text-align: center;"><code>True</code></td>
+<td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.273327</td>
 </tr>
 </tbody>
@@ -2027,14 +2027,14 @@ Tabla&nbsp;5.13: Resumen cuantitativo del análisis de sensibilidad paramétrica
 <img src="figuras/fig_5_11_analisis_sensibilidad_p3.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sensibilidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.11: Análisis de sensibilidad dinámica en el Periodo 3 bajo el modelo SDDE multiplicativo ante perturbaciones del <span class="math inline">\(\pm 10\)</span> % en los parámetros climáticos y de memoria mediante Números Aleatorios Comunes: (a) Sensibilidad térmica (<span class="math inline">\(\hat{\delta}_2 \pm 10\)</span> %); (b) Sensibilidad a la memoria biológica (<span class="math inline">\(\hat{\gamma} \pm 10\)</span> %) y a la radiación solar (<span class="math inline">\(\hat{\delta}_1 \pm 10\)</span> %).
+Figura&nbsp;5.11: Análisis de sensibilidad dinámica en el Periodo 3 bajo el modelo SDDE multiplicativo ante perturbaciones del <span class="math inline">\(\pm 10\)</span> % en los parámetros climáticos y de memoria mediante Números Aleatorios Comunes: (a) Sensibilidad térmica (<span class="math inline">\(\hat{\delta}_2 \pm 10\)</span> %); (b) Sensibilidad a la radiación solar (<span class="math inline">\(\hat{\delta}_1 \pm 10\)</span> %).
 </figcaption>
 </figure>
 </div>
 <p>El análisis de la <a href="#tbl-sensibilidad" class="quarto-xref">Tabla&nbsp;<span>5.13</span></a> y la <a href="#fig-sensibilidad" class="quarto-xref">Figura&nbsp;<span>5.11</span></a> revela tres propiedades dinámicas notables del sistema:</p>
 <ol type="1">
-<li><strong>Superposición lineal y simetría exacta en la trayectoria esperada:</strong> Como consecuencia directa de la linealidad de la DDE determinista que gobierna <span class="math inline">\(\mathbb{E}[X_t]\)</span> (<a href="cap3_modelo.html#eq-integral-momentos" class="quarto-xref">Ecuación&nbsp;<span>3.9</span></a>), las perturbaciones de <span class="math inline">\(+10\)</span> % y <span class="math inline">\(-10\)</span> % generan desplazamientos exactamente simétricos respecto al escenario base (<span class="math inline">\(\pm 0.033011\)</span> para temperatura y <span class="math inline">\(\mp 0.000074\)</span> para radiación), y el efecto de la perturbación conjunta (<span class="math inline">\(+9.755587\)</span> %) equivale con exactitud a la suma algebraica de los efectos individuales (<span class="math inline">\(+9.777560\)</span> % <span class="math inline">\(- 0.021972\)</span> % <span class="math inline">\(= +9.755588\)</span> %).</li>
-<li><strong>Predominio abrumador del forzamiento térmico sobre el radiativo (razón <span class="math inline">\(445:1\)</span>):</strong> Una variación del <span class="math inline">\(\pm 10\)</span> % en la sensibilidad térmica (<span class="math inline">\(\hat{\delta}_2\)</span>) desplaza el nivel medio del índice GCC en <span class="math inline">\(\pm 0.033011\)</span> unidades (<span class="math inline">\(\pm 9.778\)</span> %, alcanzando una divergencia máxima de <span class="math inline">\(0.037484\)</span> unidades, equivalente al <span class="math inline">\(84.6\)</span> % de la amplitud estacional observada en <span class="math inline">\(P_3\)</span>). En contraste, la misma perturbación relativa en <span class="math inline">\(\hat{\delta}_1\)</span> —cuyo valor puntual en <span class="math inline">\(P_3\)</span> es cercano a cero y estadísticamente no significativo (<span class="math inline">\(p = 0.9009\)</span>)— produce un cambio casi imperceptible de <span class="math inline">\(\mp 0.000074\)</span> unidades (<span class="math inline">\(\mp 0.022\)</span> %). En términos relativos absolutos, la trayectoria fenológica del ciclo completo boreal resulta <strong><span class="math inline">\(444.99\)</span> veces más sensible</strong> a perturbaciones relativas en <span class="math inline">\(\hat{\delta}_2\)</span> que en <span class="math inline">\(\hat{\delta}_1\)</span>, preservando en todos los escenarios el <span class="math inline">\(100\)</span> % de positividad (mínimo global <span class="math inline">\(0.273287\)</span>).</li>
+<li><strong>Superposición lineal y simetría exacta en la trayectoria esperada:</strong> Como consecuencia directa de la linealidad de la DDE determinista que gobierna <span class="math inline">\(\mathbb{E}[X_t]\)</span> (<a href="cap3_modelo.html#eq-dde-esperanza" class="quarto-xref">Ecuación&nbsp;<span>3.10</span></a>), las perturbaciones de <span class="math inline">\(+10\)</span> % y <span class="math inline">\(-10\)</span> % generan desplazamientos exactamente simétricos respecto al escenario base (<span class="math inline">\(\pm 0.033011\)</span> para temperatura y <span class="math inline">\(\mp 0.000074\)</span> para radiación), y el efecto de la perturbación conjunta (<span class="math inline">\(+9.755587\)</span> %) equivale con exactitud a la suma algebraica de los efectos individuales (<span class="math inline">\(+9.777560\)</span> % <span class="math inline">\(- 0.021972\)</span> % <span class="math inline">\(= +9.755588\)</span> %).</li>
+<li><strong>Predominio abrumador del forzamiento térmico sobre el radiativo (razón <span class="math inline">\(445:1\)</span>):</strong> Una variación del <span class="math inline">\(\pm 10\)</span> % en la sensibilidad térmica (<span class="math inline">\(\hat{\delta}_2\)</span>) desplaza el nivel medio del índice GCC en <span class="math inline">\(\pm 0.033011\)</span> unidades (<span class="math inline">\(\pm 9.778\)</span> %, alcanzando una divergencia máxima de <span class="math inline">\(0.037484\)</span> unidades, equivalente al <span class="math inline">\(84.6\)</span> % de la amplitud estacional observada en <span class="math inline">\(P_3\)</span>). En contraste, la misma perturbación relativa en <span class="math inline">\(\hat{\delta}_1\)</span>, cuyo valor puntual en <span class="math inline">\(P_3\)</span> es cercano a cero y estadísticamente no significativo (<span class="math inline">\(p = 0.9009\)</span>), produce un cambio casi imperceptible de <span class="math inline">\(\mp 0.000074\)</span> unidades (<span class="math inline">\(\mp 0.022\)</span> %). En términos relativos absolutos, la trayectoria fenológica del ciclo completo boreal resulta <strong><span class="math inline">\(444.99\)</span> veces más sensible</strong> a perturbaciones relativas en <span class="math inline">\(\hat{\delta}_2\)</span> que en <span class="math inline">\(\hat{\delta}_1\)</span>, preservando en todos los escenarios el <span class="math inline">\(100\)</span> % de positividad (mínimo global <span class="math inline">\(0.273287\)</span>).</li>
 <li><strong>Acotamiento asintótico por disipación neta (<a href="#fig-sensibilidad" class="quarto-xref">Figura&nbsp;<span>5.11</span></a>):</strong> Las trayectorias perturbadas no divergen exponencialmente a lo largo de los ocho meses simulados, sino que se estabilizan hacia un nuevo nivel de equilibrio estacionario. Este acotamiento responde a la tasa neta de disipación del Periodo 3, <span class="math inline">\(|\hat{\beta}^{(3)} + \hat{\gamma}^{(3)}| = |-0.126109 + 0.050785| = 0.075324\,\text{días}^{-1}\)</span>, la cual amortigua de forma exponencial el desplazamiento acumulado ante un cambio sostenido en el forzamiento térmico.</li>
 </ol>
 </section>
@@ -2069,10 +2069,10 @@ Figura&nbsp;5.11: Análisis de sensibilidad dinámica en el Periodo 3 bajo el mo
 </section>
 <section id="sec-limitaciones" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="sec-limitaciones"><span class="header-section-number">5.8</span> Discusión de limitaciones del modelo</h2>
-<p>Si bien el modelo SDDE lineal con ruido multiplicativo y forzamiento climático estimado por WLS/CMLE demostró una marcada parsimonia frente a los modelos <span class="math inline">\(\text{AR}(\tau)\)</span> en la escala biológica de retraso (<span class="math inline">\(\Delta\mathrm{BIC}\)</span> de hasta <span class="math inline">\(-32.01\)</span>), una calibración probabilística precisa en validación secuencial (<span class="math inline">\(\mathrm{PICP}_{95\%} = 96.30\)</span> %, <span class="math inline">\(\mathrm{RMSE} = 0.002531\)</span>), positividad estricta en el <span class="math inline">\(100\)</span> % de las trayectorias y una sólida interpretabilidad biofísica, todo modelo matemático constituye una abstracción simplificada de la realidad ecológica <span class="citation" data-cites="cuddington2013process dietze2017ecological">(<a href="bibliografia.html#ref-cuddington2013process" role="doc-biblioref">Cuddington et&nbsp;al., 2013</a>; <a href="bibliografia.html#ref-dietze2017ecological" role="doc-biblioref">Dietze, 2017</a>)</span>. A partir de la evidencia empírica arrojada por el diagnóstico de innovaciones estandarizadas (<a href="#tbl-diagnostico-z-1" class="quarto-xref">Tabla&nbsp;<span>5.5</span></a>) y la validación cruzada LODO (<a href="#tbl-lodo" class="quarto-xref">Tabla&nbsp;<span>5.10</span></a>), se identifican siete limitaciones estructurales y metodológicas que delimitan el alcance del modelo actual y motivan las líneas de extensión formalizadas en el <a href="cap6_conclusiones.html" class="quarto-xref"><span>Capítulo 6</span></a>.</p>
+<p>Si bien el modelo SDDE lineal con ruido multiplicativo y forzamiento climático estimado por WLS/CMLE demostró una marcada parsimonia frente a los modelos <span class="math inline">\(\text{AR}(\tau)\)</span> en la escala biológica de retraso (<span class="math inline">\(\Delta\mathrm{BIC}\)</span> de hasta <span class="math inline">\(-32.01\)</span>), una calibración probabilística precisa en validación secuencial (<span class="math inline">\(\mathrm{PICP}_{95\%} = 96.30\)</span> %, <span class="math inline">\(\mathrm{RMSE} = 0.002531\)</span>), positividad estricta en el <span class="math inline">\(100\)</span> % de las trayectorias y una sólida interpretabilidad biofísica, todo modelo matemático constituye una abstracción simplificada de la realidad ecológica <span class="citation" data-cites="cuddington2013process dietze2017ecological">(<a href="bibliografia.html#ref-cuddington2013process" role="doc-biblioref">Cuddington et&nbsp;al., 2013</a>; <a href="bibliografia.html#ref-dietze2017ecological" role="doc-biblioref">Dietze, 2017</a>)</span>. A partir de la evidencia empírica arrojada por el diagnóstico de innovaciones estandarizadas (<a href="#tbl-diagnostico-z-1" class="quarto-xref">Tabla&nbsp;<span>5.5</span></a> y <a href="#tbl-diagnostico-z-2" class="quarto-xref">Tabla&nbsp;<span>5.6</span></a>) y la validación cruzada LODO (<a href="#tbl-lodo" class="quarto-xref">Tabla&nbsp;<span>5.10</span></a>), se identifican siete limitaciones estructurales y metodológicas que delimitan el alcance del modelo actual y motivan las líneas de extensión formalizadas en el <a href="cap6_conclusiones.html" class="quarto-xref"><span>Capítulo 6</span></a>.</p>
 <section id="sec-lim-linealidad" class="level3" data-number="5.8.1">
 <h3 data-number="5.8.1" class="anchored" data-anchor-id="sec-lim-linealidad"><span class="header-section-number">5.8.1</span> Supuesto de linealidad en la deriva frente a respuestas ecofisiológicas no lineales</h3>
-<p>La <a href="cap3_modelo.html#eq-sdde" class="quarto-xref">Ecuación&nbsp;<span>3.2</span></a> especifica una función de deriva afín tanto en las variables de estado (<span class="math inline">\(X_t, X_{t-\tau}\)</span>) como en las covariables climáticas <span class="math inline">\(C_t = [\mathrm{Rad}_t, \mathrm{Temp}_t, \mathrm{Prec}_t]^\top\)</span>. Ello supone que el efecto marginal de un incremento de <span class="math inline">\(1\,\text{K}\)</span> en temperatura (<span class="math inline">\(\delta_2\)</span>) o de <span class="math inline">\(1\,\text{W/m}^2\)</span> en radiación (<span class="math inline">\(\delta_1\)</span>) es idéntico a <span class="math inline">\(265\,\text{K}\)</span> (<span class="math inline">\(-8\,^\circ\text{C}\)</span>) que a <span class="math inline">\(293\,\text{K}\)</span> (<span class="math inline">\(20\,^\circ\text{C}\)</span>). Sin embargo, la fisiología vegetal presenta respuestas intrínsecamente no lineales con umbrales cardinales <span class="citation" data-cites="hastie2009elements hatfield2015temperature porter1999temperatures">(<a href="bibliografia.html#ref-hastie2009elements" role="doc-biblioref">Hastie et&nbsp;al., 2009</a>; <a href="bibliografia.html#ref-hatfield2015temperature" role="doc-biblioref">Hatfield &amp; Prueger, 2015</a>; <a href="bibliografia.html#ref-porter1999temperatures" role="doc-biblioref">Porter &amp; Gawith, 1999</a>)</span>:</p>
+<p>La <a href="cap3_modelo.html#eq-sdde" class="quarto-xref">Ecuación&nbsp;<span>3.2</span></a> especifica una función de deriva afín tanto en las variables de estado (<span class="math inline">\(X_t, X_{t-\tau}\)</span>) como en las covariables climáticas <span class="math inline">\(C_t = [\mathrm{Rad}_t, \mathrm{Temp}_t, \mathrm{Prec}_t]^\top\)</span>. Ello supone que el efecto marginal de un incremento de <span class="math inline">\(1\,\text{K}\)</span> en temperatura (<span class="math inline">\(\delta_2\)</span>) o de <span class="math inline">\(1\,\text{W/m}^2\)</span> en radiación (<span class="math inline">\(\delta_1\)</span>) es idéntico a <span class="math inline">\(265\,\text{K}\)</span> (<span class="math inline">\(-8\,^\circ\text{C}\)</span>) que a <span class="math inline">\(293\,\text{K}\)</span> (<span class="math inline">\(20\,^\circ\text{C}\)</span>). Sin embargo, la fisiología vegetal presenta respuestas intrínsecamente no lineales con umbrales cardinales <span class="citation" data-cites="hatfield2015temperature porter1999temperatures">(<a href="bibliografia.html#ref-hatfield2015temperature" role="doc-biblioref">Hatfield &amp; Prueger, 2015</a>; <a href="bibliografia.html#ref-porter1999temperatures" role="doc-biblioref">Porter &amp; Gawith, 1999</a>)</span>:</p>
 <ul>
 <li><strong>Respuesta térmica unimodal asimétrica:</strong> La actividad fotosintética es nula por debajo de una temperatura base mínima <span class="math inline">\(T_{\text{mín}}\)</span>, crece hasta un óptimo <span class="math inline">\(T_{\text{opt}}\)</span> y decrece abruptamente hacia <span class="math inline">\(T_{\text{máx}}\)</span> por inhibición enzimática y cierre estomático.</li>
 <li><strong>Saturación lumínica de Michaelis-Menten:</strong> A irradiancias elevadas, los centros de reacción del fotosistema II se saturan e inician mecanismos de fotoprotección por disipación no fotoquímica (NPQ) <span class="citation" data-cites="taiz2022plant">(<a href="bibliografia.html#ref-taiz2022plant" role="doc-biblioref">Taiz et&nbsp;al., 2022</a>)</span>.</li>
@@ -2086,7 +2086,7 @@ Figura&nbsp;5.11: Análisis de sensibilidad dinámica en el Periodo 3 bajo el mo
 </section>
 <section id="sec-lim-saltos" class="level3" data-number="5.8.3">
 <h3 data-number="5.8.3" class="anchored" data-anchor-id="sec-lim-saltos"><span class="header-section-number">5.8.3</span> No normalidad residual, colas pesadas (leptocurtosis) y perturbaciones con saltos</h3>
-<p>Mientras que las innovaciones estandarizadas <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span> del Periodo 4 satisfacen de forma sobresaliente la normalidad gaussiana (<span class="math inline">\(p_{\text{SW}} = 0.9932\)</span>, <span class="math inline">\(p_{\text{JB}} = 0.9900\)</span>), las pruebas de Shapiro-Wilk y Jarque-Bera rechazan la normalidad exacta en los Periodos 1, 2 y 3 (<span class="math inline">\(p &lt; 0.001\)</span>, <a href="#tbl-diagnostico-z-2" class="quarto-xref">Tabla&nbsp;<span>5.6</span></a>). Como ilustra la Figura 4.3, esta desviación no obedece a sesgo sistemático, sino a <strong>leptocurtosis (colas pesadas)</strong>: aunque la mayoría de los días se agrupan simétricamente en torno a cero, ocurren eventos aislados con innovaciones extremas (<span class="math inline">\(|\hat{z}_t| &gt; 3\hat{\sigma}\)</span>). En los registros ópticos de Röbäcksdalen, tales valores atípicos provienen de artefactos ópticos subdiarios (tormentas intensas, niebla densa, escarcha matutina o sombras sobre la ROI) o perturbaciones meteorológicas y agronómicas discontinuas <span class="citation" data-cites="richardson2018tracking seyednasrollah2019convergence">(<a href="bibliografia.html#ref-richardson2018tracking" role="doc-biblioref">Richardson et&nbsp;al., 2018</a>; <a href="bibliografia.html#ref-seyednasrollah2019convergence" role="doc-biblioref">Seyednasrollah et&nbsp;al., 2019</a>)</span>. Dado que las trayectorias del Movimiento Browniano estándar <span class="math inline">\(W(t)\)</span> son continuas casi seguramente, una difusión gaussiana pura subestima la probabilidad de saltos extremos en las colas.</p>
+<p>Mientras que las innovaciones estandarizadas <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span> del Periodo 4 satisfacen de forma sobresaliente la normalidad gaussiana (<span class="math inline">\(p_{\text{SW}} = 0.9932\)</span>, <span class="math inline">\(p_{\text{JB}} = 0.9900\)</span>), las pruebas de Shapiro-Wilk y Jarque-Bera rechazan la normalidad exacta en los Periodos 1, 2 y 3 (<span class="math inline">\(p &lt; 0.001\)</span>, <a href="#tbl-diagnostico-z-2" class="quarto-xref">Tabla&nbsp;<span>5.6</span></a>). Como ilustra la <a href="cap4_metodologia.html#fig-diagnostico-residuos-p3" class="quarto-xref">Figura&nbsp;<span>4.3</span></a> , esta desviación no obedece a sesgo sistemático, sino a <strong>leptocurtosis (colas pesadas)</strong>: aunque la mayoría de los días se agrupan simétricamente en torno a cero, ocurren eventos aislados con innovaciones extremas (<span class="math inline">\(|\hat{z}_t| &gt; 3\hat{\sigma}\)</span>). En los registros ópticos de Röbäcksdalen, tales valores atípicos provienen de artefactos ópticos subdiarios (tormentas intensas, niebla densa, escarcha matutina o sombras sobre la ROI) o perturbaciones meteorológicas y agronómicas discontinuas <span class="citation" data-cites="richardson2018tracking seyednasrollah2019convergence">(<a href="bibliografia.html#ref-richardson2018tracking" role="doc-biblioref">Richardson et&nbsp;al., 2018</a>; <a href="bibliografia.html#ref-seyednasrollah2019convergence" role="doc-biblioref">Seyednasrollah et&nbsp;al., 2019</a>)</span>. Dado que las trayectorias del Movimiento Browniano estándar <span class="math inline">\(W(t)\)</span> son continuas casi seguramente, una difusión gaussiana pura subestima la probabilidad de saltos extremos en las colas.</p>
 </section>
 <section id="sec-lim-retardo-distribuido" class="level3" data-number="5.8.4">
 <h3 data-number="5.8.4" class="anchored" data-anchor-id="sec-lim-retardo-distribuido"><span class="header-section-number">5.8.4</span> Estructura de retraso puntual único (<span class="math inline">\(\tau\)</span>) frente a memoria fisiológica distribuida</h3>
@@ -2099,7 +2099,7 @@ Figura&nbsp;5.11: Análisis de sensibilidad dinámica en el Periodo 3 bajo el mo
 </section>
 <section id="sec-lim-espacio-estados" class="level3" data-number="5.8.6">
 <h3 data-number="5.8.6" class="anchored" data-anchor-id="sec-lim-espacio-estados"><span class="header-section-number">5.8.6</span> Separación entre ruido de proceso biológico y error radiométrico de observación</h3>
-<p>En la formulación regresiva discretizada (<a href="cap3_modelo.html#eq-milstein-fenologico" class="quarto-xref">Ecuación&nbsp;<span>3.12</span></a>), se asume que el índice GCC medido por la cámara (<span class="math inline">\(X_t\)</span>) coincide sin error instrumental con el estado biológico latente del dosel, atribuyendo la totalidad de la varianza de <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span> al ruido dinámico del proceso (<span class="math inline">\(\sigma\Delta W_t\)</span>). En la práctica ecológica, las observaciones ópticas cercanas a la superficie combinan ruido de proceso real (variabilidad fisiológica que se propaga temporalmente) y error radiométrico de observación (fluctuaciones transitorias de escena o humedad superficial que se revierten al día siguiente) <span class="citation" data-cites="dietze2017ecological sarkka2019applied">(<a href="bibliografia.html#ref-dietze2017ecological" role="doc-biblioref">Dietze, 2017</a>; <a href="bibliografia.html#ref-sarkka2019applied" role="doc-biblioref">Särkkä &amp; Solin, 2019</a>)</span>. Esta superposición introduce sesgo de atenuación (<em>errors-in-variables</em>) y genera correlación serial negativa artificial entre incrementos consecutivos <span class="math inline">\(\Delta X_t\)</span> y <span class="math inline">\(\Delta X_{t-1}\)</span>, explicando por qué el estadístico de Durbin-Watson supera consistentemente el valor <span class="math inline">\(2.0\)</span> en los cuatro segmentos (<span class="math inline">\(DW \in [2.215, 2.726]\)</span>).</p>
+<p>En la formulación regresiva discretizada (<a href="cap3_modelo.html#eq-regresion-sdde" class="quarto-xref">Ecuación&nbsp;<span>3.14</span></a>), se asume que el índice GCC medido por la cámara (<span class="math inline">\(X_t\)</span>) coincide sin error instrumental con el estado biológico latente del dosel, atribuyendo la totalidad de la varianza de <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span> al ruido dinámico del proceso (<span class="math inline">\(\sigma\Delta W_t\)</span>). En la práctica ecológica, las observaciones ópticas cercanas a la superficie combinan ruido de proceso real (variabilidad fisiológica que se propaga temporalmente) y error radiométrico de observación (fluctuaciones transitorias de escena o humedad superficial que se revierten al día siguiente) <span class="citation" data-cites="dietze2017ecological sarkka2019applied">(<a href="bibliografia.html#ref-dietze2017ecological" role="doc-biblioref">Dietze, 2017</a>; <a href="bibliografia.html#ref-sarkka2019applied" role="doc-biblioref">Särkkä &amp; Solin, 2019</a>)</span>. Esta superposición introduce sesgo de atenuación (<em>errors-in-variables</em>) y genera correlación serial negativa artificial entre incrementos consecutivos <span class="math inline">\(\Delta X_t\)</span> y <span class="math inline">\(\Delta X_{t-1}\)</span>, explicando por qué el estadístico de Durbin-Watson supera consistentemente el valor <span class="math inline">\(2.0\)</span> en los cuatro segmentos (<span class="math inline">\(DW \in [2.215, 2.726]\)</span>).</p>
 </section>
 <section id="sec-lim-resolucion" class="level3" data-number="5.8.7">
 <h3 data-number="5.8.7" class="anchored" data-anchor-id="sec-lim-resolucion"><span class="header-section-number">5.8.7</span> Resolución temporal y especificidad geográfica del agroecosistema</h3>
@@ -2121,10 +2121,7 @@ Cuddington, K., Fortin, M.-J., Gerber, L. R., Hastings, A., Liebhold, A., O’Co
 Dietze, M. C. (2017). <em>Ecological Forecasting</em>. Princeton University Press.
 </div>
 <div id="ref-greene2018econometric" class="csl-entry" role="listitem">
-Greene, W. H. (2018). <em>Econometric Analysis</em> (8th ed.). Pearson.
-</div>
-<div id="ref-hastie2009elements" class="csl-entry" role="listitem">
-Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em> (2nd ed.). Springer.
+Greene, W. H. (2018). <em>Econometric Analysis</em> (8.ª ed.). Pearson.
 </div>
 <div id="ref-hatfield2015temperature" class="csl-entry" role="listitem">
 Hatfield, J. L., &amp; Prueger, J. H. (2015). Temperature extremes: Effect on plant growth and development. <em>Weather and Climate Extremes</em>, <em>10</em>, 4-10. <a href="https://doi.org/10.1016/j.wace.2015.08.001">https://doi.org/10.1016/j.wace.2015.08.001</a>
@@ -2163,7 +2160,7 @@ Searle, I. R., &amp; Coupland, G. (2004). Induction of flowering by seasonal cue
 Seyednasrollah, B., Hufkens, K., Milliman, T., Friedl, M. A., &amp; Richardson, A. D. (2019). Convergence across biomes in the sensitivity of vegetation greenness to temperature. <em>Environmental Research Letters</em>, <em>14</em>(6), 064010. <a href="https://doi.org/10.1088/1748-9326/ab1b7f">https://doi.org/10.1088/1748-9326/ab1b7f</a>
 </div>
 <div id="ref-taiz2022plant" class="csl-entry" role="listitem">
-Taiz, L., Zeiger, E., Møller, I. M., &amp; Murphy, A. (2022). <em>Plant Physiology and Development</em> (7th ed.). Oxford University Press.
+Taiz, L., Zeiger, E., Møller, I. M., &amp; Murphy, A. (2022). <em>Plant Physiology and Development</em> (7.ª ed.). Oxford University Press.
 </div>
 <div id="ref-thomas2014stay" class="csl-entry" role="listitem">
 Thomas, H., &amp; Ougham, H. (2014). The stay-green trait. <em>Journal of Experimental Botany</em>, <em>65</em>(14), 3889-3900. <a href="https://doi.org/10.1093/jxb/eru033">https://doi.org/10.1093/jxb/eru033</a>

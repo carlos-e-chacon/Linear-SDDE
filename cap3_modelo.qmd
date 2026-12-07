@@ -113,7 +113,7 @@ Supóngase que el vector de forzantes climáticas $\mathbf{C}(t)$ es una funció
 :::
 
 ::: {.proof}
-Por el Teorema 5.2.1 de @mao2007stochastic (establecido en el @sec-fundamentos-matematicos), basta verificar que los coeficientes dados en la @eq-coeficientes-sdde satisfacen la condición de Lipschitz uniforme y la condición de crecimiento lineal respecto a las variables de estado $(x, y)$.
+Por el @thm-existencia-unicidad-sfde (correspondiente al Teorema 5.2.2 de @mao2007stochastic[p. 150], expuesto en el @sec-fundamentos-matematicos), identificando los funcionales $f(\varphi, t) = \mu(t, \varphi(0), \varphi(-\tau))$ y $g(\varphi, t) = \sigma\varphi(0)$ para $\varphi \in C([-\tau, 0]; \mathbb{R})$, basta verificar las condiciones de Lipschitz uniforme y de crecimiento lineal.
 
 1. **Condición de Lipschitz global:** Para cualesquiera $x_1, x_2, y_1, y_2 \in \mathbb{R}$ y todo $t \in [0, T]$, utilizando la desigualdad elemental $(a + b)^2 \le 2(a^2 + b^2)$, se tiene que:
    $$
@@ -134,9 +134,10 @@ Por el Teorema 5.2.1 de @mao2007stochastic (establecido en el @sec-fundamentos-m
    \end{aligned}
    $$ {#eq-prueba-crecimiento}
    donde $K_C = \max(3M_0^2, 3\beta^2 + \sigma^2, 3\gamma^2) > 0$. Al satisfacerse globalmente ambas desigualdades, el método de aproximaciones sucesivas de Picard converge en media cuadrática hacia una única solución fuerte continua casi seguramente en $[0, T]$ [@mao2007stochastic].
+Dado que $a \vee b \le a + b$ para cualesquiera $a, b \ge 0$ y que $|\varphi(0) - \psi(0)|^2 + |\varphi(-\tau) - \psi(-\tau)|^2 \le 2\|\varphi - \psi\|^2$ (y análogamente $1 + |\varphi(0)|^2 + |\varphi(-\tau)|^2 \le 2(1 + \|\varphi\|^2)$), las cotas @eq-prueba-lipschitz y @eq-prueba-crecimiento garantizan directamente las hipótesis (@eq-lipschitz-funcional) y (@eq-crecimiento-lineal-funcional) del Teorema 5.2.2 de @mao2007stochastic con constantes $\bar{K} = 2K_L$ y $K = 2K_C$. En consecuencia, existe una única solución fuerte continua en $\mathcal{M}^2([-\tau, T]; \mathbb{R})$.
 :::
 
-En lo que respecta a la preservación del dominio biológico, la estructura de difusión multiplicativa $g(t, x, y) = \sigma x$ desempeña un papel cualitativo esencial. Aplicando el método de los pasos sobre cada subintervalo $[j\tau, (j+1)\tau]$ ($j = 0, 1, 2, \dots$), el término retardado $X(t-\tau)$ actúa como un proceso conocido y la SDDE se reduce secuencialmente a una SDE escalar lineal con difusión proporcional al estado. Mediante la fórmula estocástica de variación de constantes (Mao, 2007, Sec. 3.3 y 5.3), la solución sobre $[j\tau, (j+1)\tau]$ admite la representación explícita:
+En lo que respecta a la preservación del dominio biológico, la estructura de difusión multiplicativa $g(t, x, y) = \sigma x$ desempeña un papel cualitativo esencial. Aplicando el método de los pasos sobre cada subintervalo $[j\tau, (j+1)\tau]$ ($j = 0, 1, 2, \dots$), el término retardado $X(t-\tau)$ actúa como un proceso conocido y la SDDE se reduce secuencialmente a una SDE escalar lineal con difusión proporcional al estado. Mediante la fórmula estocástica de variación de constantes [@mao2007stochastic, Teorema 3.3.1, Sec. 3.4 y Sec. 5.3], la solución sobre $[j\tau, (j+1)\tau]$ admite la representación explícita:
 
 $$
 X(t) = \Phi(t)\left[\Phi(j\tau)^{-1}X(j\tau) + \int_{j\tau}^{t} \Phi(s)^{-1}\left(\alpha + \gamma X(s-\tau) + \delta^\top C(s)\right)ds\right],
@@ -188,15 +189,15 @@ En el flujo de inferencia estadística se adopta la @eq-euler-maruyama-fenologic
 
 ### Convergencia numérica y control del error
 
-La validez de la aproximación numérica depende de las condiciones de regularidad de los coeficientes y del comportamiento del historial inicial. Como se estableció en la @sec-euler-maruyama del @sec-fundamentos-matematicos, bajo las condiciones de Lipschitz uniforme, crecimiento lineal y regularidad del historial requeridas por el teorema de convergencia de Euler-Maruyama para SDDEs de @mao2007stochastic (Teorema 5.5.5), la aproximación continua converge a la solución exacta en sentido fuerte con orden $\gamma=1/2$. Asimismo, bajo condiciones adicionales de regularidad espacial, se obtiene convergencia débil de orden $\beta=1$. Estos resultados proporcionan el fundamento teórico para emplear el esquema en la simulación de trayectorias fenológicas y en la aproximación de sus propiedades estadísticas.
+La validez de la aproximación numérica depende de las condiciones de regularidad de los coeficientes y del comportamiento del historial inicial. Como se estableció en la @sec-euler-maruyama del @sec-fundamentos-matematicos, bajo las condiciones de Lipschitz uniforme, crecimiento lineal y regularidad del historial requeridas por el teorema de convergencia de Euler-Maruyama para SDDE de @mao2007stochastic (Teorema 5.5.5), la aproximación continua converge a la solución exacta en sentido fuerte con orden $\gamma=1/2$. Asimismo, bajo condiciones adicionales de regularidad espacial, se obtiene convergencia débil de orden $\beta=1$. Estos resultados proporcionan el fundamento teórico para emplear el esquema en la simulación de trayectorias fenológicas y en la aproximación de sus propiedades estadísticas.
 
 En particular, la convergencia fuerte permite controlar el error entre las trayectorias aproximadas y la solución exacta, mientras que la convergencia débil respalda la estimación de cantidades distribucionales mediante simulaciones de Monte Carlo. Por consiguiente, la esperanza empírica
 
 $$
-\widehat{\mu}(t)=\frac{1}{M}\sum{m=1}^{M}X_t^{(m)}
+\widehat{\mu}(t)=\frac{1}{M}\sum_{m=1}^{M}X_t^{(m)}
 $$
 
-y las bandas de predicción intercuantílicas del $95%$ se interpretan como aproximaciones numéricas de las correspondientes propiedades estadísticas del modelo. La precisión de estas estimaciones depende tanto del paso temporal $\Delta t$ como del número de trayectorias simuladas $M$.
+y las bandas de predicción intercuantílicas del $95$% se interpretan como aproximaciones numéricas de las correspondientes propiedades estadísticas del modelo. La precisión de estas estimaciones depende tanto del paso temporal $\Delta t$ como del número de trayectorias simuladas $M$.
 
 ### Consideraciones prácticas para el paso unitario $\Delta t = 1$ día
 
@@ -216,7 +217,7 @@ $$
 z_t := \frac{\epsilon_t}{X_t} = \sigma \Delta W_t \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma^2).
 $$
 
-3. **Interpretación biofísica en escala diaria:** Los parámetros de deriva $(\alpha, \beta, \gamma, \delta)$ quedan expresados en escala diaria ($\text{días}^{-1}$ o tasas por unidad climática y día), representando el aporte neto de cada proceso al cambio diario $\Delta X_t = X_{t+1} - X_t$ (Dietze, 2017), mientras que el parámetro de difusión $\sigma$ (en $\text{días}^{-1/2}$) mide la volatilidad relativa diaria del dosel.
+3. **Interpretación biofísica en escala diaria:** Los parámetros de deriva $(\alpha, \beta, \gamma, \delta)$ quedan expresados en escala diaria ($\text{días}^{-1}$ o tasas por unidad climática y día), representando el aporte neto de cada proceso al cambio diario $\Delta X_t = X_{t+1} - X_t$ [@dietze2017ecological], mientras que el parámetro de difusión $\sigma$ (en $\text{días}^{-1/2}$) mide la volatilidad relativa diaria del dosel.
 
 4. **Control del error de discretización y preservación de positividad:** Aunque $\Delta t = 1$ día no es infinitesimal, en regímenes de baja volatilidad relativa ($\sigma \sim \mathcal{O}(10^{-3})\,\text{días}^{-1/2}$), la escala del corrector de Milstein $\frac{1}{2}\sigma^2 \bar{X}$ resulta del orden de $10^{-5}$ unidades de GCC (dos órdenes de magnitud menor que la difusión diaria $\sigma \bar{X}$ y que el ruido radiométrico del sensor), por lo que el error de truncamiento fuerte entre Euler-Maruyama y Milstein es despreciable en la práctica [@dietze2017ecological]. Asimismo, al ser $\sigma \sqrt{\Delta t} \ll 1$, la probabilidad de un cruce artificial hacia valores no positivos en un paso discreto de Euler-Maruyama es virtualmente nula, propiedad que se audita explícitamente en el 100 % de las trayectorias de Monte Carlo generadas en el @sec-resultados-discusion.
 
@@ -224,7 +225,7 @@ $$
 
 ### Motivación y transición a la inferencia en tiempo discreto
 
-Uno de los mayores desafíos en la aplicación práctica de ecuaciones diferenciales estocásticas con retraso en ecología cuantitativa radica en el problema inverso: cómo estimar de manera consistente, eficiente y computacionalmente tratable el vector de parámetros desconocidos a partir de series temporales discretas y finitas [@dietze2017ecological; @rupsys2006stochastic]. La discretización de Euler-Maruyama desarrollada en la @sec-discretizacion-numerica proporciona el puente analítico exacto para transformar la SDDE multiplicativa en tiempo continuo [@eq-sdde] en un modelo lineal estadístico en diferencias finitas con **heterocedasticidad condicional de estructura conocida** condicionado a la historia observada del proceso.
+Uno de los mayores desafíos en la aplicación práctica de ecuaciones diferenciales estocásticas con retraso en ecología cuantitativa radica en el problema inverso: cómo estimar de manera consistente, eficiente y computacionalmente tratable el vector de parámetros desconocidos a partir de series temporales discretas y finitas [@dietze2017ecological; @rupsys2006stochastic]. La discretización de Euler-Maruyama desarrollada en la @sec-discretizacion-numerica proporciona el puente analítico exacto para transformar la SDDE multiplicativa en tiempo continuo (@eq-sdde) en un modelo lineal estadístico en diferencias finitas con **heterocedasticidad condicional de estructura conocida** condicionado a la historia observada del proceso.
 
 Esta reformulación estadística ofrece ventajas decisivas frente a métodos de verosimilitud simulada o filtrado no lineal: permite obtener soluciones analíticas cerradas mediante Mínimos Cuadrados Ponderados (exactamente equivalentes a la Máxima Verosimilitud Condicional), facilita la cuantificación exacta de la incertidumbre paramétrica mediante errores estándar e intervalos de confianza, y habilita el uso de pruebas formales de hipótesis para contrastar la significancia biológica de la memoria fenológica ($\gamma$) y de las sensibilidades climáticas ($\delta$) [@greene2018econometric; @montgomery2021introduction].
 
@@ -272,7 +273,7 @@ $$
 \mathbf{Y} = \mathbf{X} \boldsymbol{\theta} + \boldsymbol{\epsilon},
 $$ {#eq-modelo-matricial}
 
-donde $\mathbf{Y}\in \mathbb{R}^{n \times 1}$ y $\mathbf{X} \in \mathbb{R}^{n \times 6}$ definidos como:
+donde $\mathbf{Y}\in \mathbb{R}^{n \times 1}$ y $\mathbf{X} \in \mathbb{R}^{n \times 6}$ se definen como:
 
 $$
 \mathbf{Y} = \begin{bmatrix} \Delta X_\tau \\ \Delta X_{\tau+1} \\ \vdots \\ \Delta X_{N-2} \end{bmatrix}, \quad
@@ -438,7 +439,7 @@ Es importante destacar dos casos límite estructurales que guían nuestra metodo
 
 ### Identificabilidad práctica, condiciones de rango y condicionamiento numérico
 
-En una muestra finita de tamaño $n = N - \tau - 1$, la condición poblacional $\boldsymbol{\Sigma}_{xx}^{(W)}(\tau) \succ 0$ de la Proposición 3.1 se traduce en la **condición de rango completo** de la matriz de diseño ponderada $\tilde{\mathbf{X}} := \mathbf{W}^{1/2}\mathbf{X} \in \mathbb{R}^{n \times 6}$. Puesto que $X_t > 0$ implica que $\mathbf{W}^{1/2}$ es diagonal invertible, esta condición equivale exactamente al rango completo de $\mathbf{X}$:
+En una muestra finita de tamaño $n = N - \tau - 1$, la condición poblacional $\boldsymbol{\Sigma}_{xx}^{(W)}(\tau) \succ 0$ de la @prp-identificabilidad-estructural se traduce en la **condición de rango completo** de la matriz de diseño ponderada $\tilde{\mathbf{X}} := \mathbf{W}^{1/2}\mathbf{X} \in \mathbb{R}^{n \times 6}$. Puesto que $X_t > 0$ implica que $\mathbf{W}^{1/2}$ es diagonal invertible, esta condición equivale exactamente al rango completo de $\mathbf{X}$:
 
 $$
 \operatorname{rank}(\mathbf{X}) = \operatorname{rank}(\mathbf{W}^{1/2}\mathbf{X}) = 6 \iff \det(\mathbf{X}^\top \mathbf{W} \mathbf{X}) > 0,
@@ -585,7 +586,7 @@ La @tbl-supuestos-diagnostico sintetiza los supuestos sobre $z_t = \epsilon_t / 
 
 ### Métodos de diagnóstico visual
 
-En el flujo de trabajo computacional (Sección 4.5, Figura 4.3), se construye un panel de diagnóstico visual de tres subgráficos complementarios sobre las innovaciones estandarizadas $\hat{z}_t = \hat{\epsilon}_t / X_t$:
+En el flujo de trabajo computacional (@sec-estimacion-verosimilitud, @fig-diagnostico-residuos-p3), se construye un panel de diagnóstico visual de tres subgráficos complementarios sobre las innovaciones estandarizadas $\hat{z}_t = \hat{\epsilon}_t / X_t$:
 
 1. **Histograma empírico superpuesto con la densidad gaussiana teórica:** Se grafica la densidad empírica de $\hat{z}_t$ junto con la curva normal teórica $f(z) = \frac{1}{\sqrt{2\pi}\hat{\sigma}}\exp\!\left(-\frac{z^2}{2\hat{\sigma}^2}\right)$, permitiendo identificar visualmente asimetrías o colas pesadas (leptocurtosis) ocasionadas por perturbaciones meteorológicas extremas o artefactos ópticos en PhenoCam.
 2. **Gráfico cuantil-cuantil normal (Q-Q Plot):** Contrasta los cuantiles ordenados de las innovaciones muestrales $\hat{z}_{(1)} \le \dots \le \hat{z}_{(n)}$ frente a los cuantiles teóricos de la distribución normal estándar $\Phi^{-1}\!\left(\frac{i - 0.375}{n + 0.25}\right)$. La alineación a lo largo de la diagonal confirma la gaussianidad de $\Delta W_t$.
@@ -636,7 +637,7 @@ Un $p$-valor $> 0.05$ indica que la difusión proporcional lineal $\sigma X(t)\,
 
 Para contrastar la ausencia de autocorrelación temporal remanente ($H_0: \rho_k = \operatorname{Corr}(z_t, z_{t-k}) = 0$) sobre las innovaciones estandarizadas, se calculan:
 
-- **Estadístico de Durbin-Watson ($DW$):** Evalúa la autocorrelación de primer orden ($z_t = \rho_1 z_{t-1} + \nu_t$) mediante @durbin1950tests:
+- **Estadístico de Durbin-Watson ($DW$):** Evalúa la autocorrelación de primer orden ($z_t = \rho_1 z_{t-1} + \nu_t$) propuesto por @durbin1950tests:
   $$
   DW = \frac{\sum_{t=2}^{n} (\hat{z}_t - \hat{z}_{t-1})^2}{\sum_{t=1}^{n} \hat{z}_t^2} \approx 2(1 - \hat{\rho}_1),
   $$ {#eq-durbin-watson}

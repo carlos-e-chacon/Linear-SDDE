@@ -51,7 +51,7 @@ Para representar matemáticamente las fluctuaciones continuas de alta frecuencia
 
 ### Movimiento Browniano estándar (Proceso de Wiener)
 
-Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio de probabilidad filtrado. Un proceso estocástico a tiempo continuo real-valuado $\{W(t)\}_{t \ge 0}$, continuo y $\{\mathcal{F}_t\}$-adaptado, es un **Movimiento Browniano estándar unidimensional** si cumple con las siguientes propiedades [@mao2007stochastic]:
+Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio de probabilidad filtrado. Un proceso estocástico a tiempo continuo de valores reales $\{W(t)\}_{t \ge 0}$, continuo y $\{\mathcal{F}_t\}$-adaptado, es un **Movimiento Browniano estándar unidimensional** si cumple con las siguientes propiedades [@mao2007stochastic]:
 
 1. **Condición inicial nula:** $W(0) = 0$ casi seguramente ($\mathbb{P}\{W(0) = 0\} = 1$).
 
@@ -63,7 +63,7 @@ Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \ge 0}, \mathbb{P})$ un espacio 
 
 El Movimiento Browniano posee propiedades analíticas y de regularidad de trayectorias que determinan la naturaleza del cálculo estocástico [@mao2007stochastic]:
 
-* **Estructura de martingala y variación cuadrática:** El proceso $\{W(t)\}_{t \ge 0}$ es una martingala continua de cuadrado integrable y su variación cuadrática es determinista e igual al tiempo transcurrido, esto es, $\langle W, W \rangle_t = t$ para todo $t \ge 0$. En el caso $m$-dimensional, las variaciones cuadráticas cruzadas satisfacen $\langle W_i, W_j \rangle_t = \delta_{ij} t$, donde $\delta_{ij}$ denota la delta de Kronecker (Teorema de caracterización de Lévy).
+* **Estructura de martingala y variación cuadrática:** El proceso $\{W(t)\}_{t \ge 0}$ es una martingala continua de cuadrado integrable y su variación cuadrática es determinista e igual al tiempo transcurrido, esto es, $\langle W, W \rangle_t = t$ para todo $t \ge 0$. En el caso $m$-dimensional, las variaciones cuadráticas cruzadas satisfacen $\langle W_i, W_j \rangle_t = \delta_{ij} t$, donde $\delta_{ij}$ denota la delta de Kronecker (Teorema de caracterización de Lévy [@mao2007stochastic, Teorema 1.4.4]).
 
 
 * **Invarianza de escala y simetría:** El proceso $\{-W(t)\}_{t \ge 0}$ es un Movimiento Browniano respecto a $\{\mathcal{F}_t\}$, y para toda constante $c > 0$, el proceso reescalado $X(t) = c^{-1/2}W(ct)$ constituye también un Movimiento Browniano respecto a la filtración $\{\mathcal{F}_{ct}\}$.
@@ -77,7 +77,7 @@ $$
 N(t) = N_0 + \int_0^t r(s)N(s)ds + \int_0^t \sigma(s)N(s)dW(s).
 $${#eq-motivacion-sde}
 
-Dado que las trayectorias del Movimiento Browniano $W(t)$ no son diferenciables en ningún punto ni poseen variación acotada, la segunda integral en la @eq-motivacion-sde no puede definirse en el sentido ordinario de Riemann-Stieltjes ni de Lebesgue-Stieltjes. Para superar esta limitación, Kiyosi Itô introdujo en 1949 la integral estocástica que lleva su nombre, explotando la propiedad de martingala e isometría en $L^2$ del proceso de Wiener.
+Dado que las trayectorias del Movimiento Browniano $W(t)$ no son diferenciables en ningún punto ni poseen variación acotada, la segunda integral en la @eq-motivacion-sde no puede definirse en el sentido ordinario de Riemann-Stieltjes ni de Lebesgue-Stieltjes. Para superar esta limitación, Kiyosi Itô introdujo en 1949 [@mao2007stochastic, pp. 2, 18] la integral estocástica que lleva su nombre, explotando la propiedad de martingala e isometría en $L^2$ del proceso de Wiener. @it
 
 Denotemos por $\mathcal{L}^1(\mathbb{R}_+; \mathbb{R}^d)$ la familia de todos los procesos medibles y $\{\mathcal{F}_t\}$-adaptados $f = \{f(t)\}_{t \ge 0}$ tales que $\int_0^T \vert{}f(t)\vert{}dt < \infty$ c.s. para todo $T > 0$, y por $\mathcal{L}^2(\mathbb{R}_+; \mathbb{R}^{d \times m})$ la familia de procesos matriciales adaptados $g = \{g(t)\}_{t \ge 0}$ tales que $\int_0^T \vert{}g(t)\vert{}^2 dt < \infty$ c.s. para todo $T > 0$. Asimismo, definimos el espacio $\mathcal{M}^2([t_0, T]; \mathbb{R}^d)$ como el subconjunto de procesos en $\mathcal{L}^2([t_0, T]; \mathbb{R}^d)$ que satisfacen $\mathbb{E}\int_{t_0}^T \vert{}g(t)\vert{}^2 dt < \infty$.
 
@@ -141,9 +141,9 @@ Asimismo, se dice que la solución es **única** (en el sentido de indistinguibi
 
 En numerosas aplicaciones clásicas se asume que el sistema bajo estudio está gobernado por un principio de causalidad instantánea (o propiedad de Markov fuerte en $\mathbb{R}^d$), según el cual el estado futuro del sistema queda determinado exclusivamente por su estado presente y es independiente de los estados pasados [@mao2007stochastic]. Sin embargo, bajo un análisis más riguroso, este supuesto suele constituir únicamente una primera aproximación: en sistemas biológicos, ecológicos y físicos reales, la tasa de cambio actual depende intrínsecamente de la historia pasada del sistema [@mohammed1984stochastic; @ogle2015quantifying].
 
-Históricamente, las ecuaciones diferenciales con dependencia del pasado surgieron en el modelado determinista a través de los trabajos pioneros de @volterra1928theorie y @volterra1931theorie sobre dinámicas depredador-presa con efectos hereditarios, la ecuación en diferencias-diferenciales de Lord Cherwell, y el modelo de crecimiento poblacional con memoria distribuida de @dunkel1968single. Al incorporar simultáneamente la memoria histórica del sistema y las perturbaciones estocásticas ambientales, se arriba a la teoría de las **Ecuaciones Diferenciales Estocásticas Funcionales** (SFDE, *Stochastic Functional Differential Equations*) y su caso particular de mayor relevancia práctica: las **Ecuaciones Diferenciales Estocásticas con Retraso** (SDDE, *Stochastic Differential Delay Equations*) [@mao2007stochastic; @mohammed1984stochastic].
+Históricamente, las ecuaciones diferenciales con dependencia del pasado surgieron en el modelado determinista a través de los trabajos pioneros de @volterra1928theorie y @volterra1931theorie sobre dinámicas depredador-presa con efectos hereditarios, la ecuación en diferencias-diferenciales de Lord Cherwell [@mao2007stochastic, Sec. 5.1], y el modelo de crecimiento poblacional con memoria distribuida de @dunkel1968single. Al incorporar simultáneamente la memoria histórica del sistema y las perturbaciones estocásticas ambientales, se arriba a la teoría de las **Ecuaciones Diferenciales Estocásticas Funcionales** (SFDE, *Stochastic Functional Differential Equations*) y su caso particular de mayor relevancia práctica: las **Ecuaciones Diferenciales Estocásticas con Retraso** (SDDE, *Stochastic Differential Delay Equations*) [@mao2007stochastic; @mohammed1984stochastic].
 
-### Espacio de fases funcional infinito-dimensional
+### Espacio de fases funcional de dimensión infinita
 
 Para formular rigurosamente una ecuación con retraso temporal $\tau > 0$, es necesario redefinir el espacio de estados del proceso. Denotemos por $C([-\tau, 0]; \mathbb{R}^d)$ el espacio de Banach de todas las funciones continuas $\varphi: [-\tau, 0] \to \mathbb{R}^d$, dotado con la norma del supremo (o norma uniforme):
 
@@ -155,7 +155,7 @@ donde $|\cdot|$ denota la norma euclidiana en $\mathbb{R}^d$.
 Dado un proceso estocástico continuo $\{X(t)\}_{t \ge t_0 - \tau}$ definido sobre $[t_0 - \tau, T]$, para cada instante $t \in [t_0, T]$ definimos el **segmento de trayectoria** (o historial funcional) $X_t \in C([-\tau, 0]; \mathbb{R}^d)$ mediante la traslación temporal:
 
 $$
-X_t = {X(t + \theta) : -\tau \le \theta \le 0}, \quad \text{es decir,} \quad X_t(\theta) = X(t + \theta).
+X_t = \lbrace X(t + \theta) : -\tau \le \theta \le 0 \rbrace, \quad \text{es decir,} \quad X_t(\theta) = X(t + \theta).
 $${#eq-segmento-funcional}
 
 Sean los funcionales Borel-medibles $f: C([-\tau, 0]; \mathbb{R}^d) \times [t_0, T] \to \mathbb{R}^d$ y $g: C([-\tau, 0]; \mathbb{R}^d) \times [t_0, T] \to \mathbb{R}^{d \times m}$. Una Ecuación Diferencial Estocástica funcional general toma la forma:
@@ -164,7 +164,7 @@ $$
 dX(t) = f(X_t, t)dt + g(X_t, t)dW(t), \quad t_0 \le t \le T.
 $${#eq-sfde-general}
 
-A diferencia de las SDEs ordinarias (@eq-sde-general), donde basta con especificar un vector aleatorio puntual $X(t_0) = X_0 \in \mathbb{R}^d$, el problema de valor inicial para la @eq-sfde-general exige especificar una **trayectoria histórica inicial completa** sobre todo el intervalo $[t_0 - \tau, t_0]$ [@mao2007stochastic]:
+A diferencia de las SDE ordinarias (@eq-sde-general), donde basta con especificar un vector aleatorio puntual $X(t_0) = X_0 \in \mathbb{R}^d$, el problema de valor inicial para la @eq-sfde-general exige especificar una **trayectoria histórica inicial completa** sobre todo el intervalo $[t_0 - \tau, t_0]$ [@mao2007stochastic]:
 
 $$
 X_{t_0} = \xi = {\xi(\theta) : -\tau \le \theta \le 0},
@@ -176,9 +176,9 @@ donde $\xi$ es una variable aleatoria valuada en el espacio funcional $C([-\tau,
 
 ### Implicaciones de la dimensión infinita del espacio de estados
 
-La distinción estructural fundamental entre una SDE clásica y una SDDE radica en la transición de un espacio de estados finito-dimensional ($\mathbb{R}^d$) a uno **infinito-dimensional** ($C([-\tau, 0]; \mathbb{R}^d)$) [@mao2007stochastic; @mohammed1984stochastic]:
+La distinción estructural fundamental entre una SDE clásica y una SDDE radica en la transición de un espacio de estados de dimensión infinita ($\mathbb{R}^d$) a uno de **dimensión infinita** ($C([-\tau, 0]; \mathbb{R}^d)$) [@mao2007stochastic; @mohammed1984stochastic]:
 
-1. **Pérdida de la propiedad de Markov puntual:** El proceso puntual $\{X(t)\}_{t \ge t_0}$ en $\mathbb{R}^d$ **no es un proceso de Markov**, puesto que conocer únicamente el valor instantáneo $X(t)$ resulta insuficiente para determinar la ley de probabilidad de $X(t + h)$ sin conocer los valores en $[t - \tau, t)$. La propiedad de Markov únicamente se recupera si se eleva el proceso al espacio de Banach infinito-dimensional considerando la familia de segmentos $\{X_t\}_{t \ge t_0}$ en $C([-\tau, 0]; \mathbb{R}^d)$ [@mohammed1984stochastic].
+1. **Pérdida de la propiedad de Markov puntual:** El proceso puntual $\{X(t)\}_{t \ge t_0}$ en $\mathbb{R}^d$ **no es un proceso de Markov**, puesto que conocer únicamente el valor instantáneo $X(t)$ resulta insuficiente para determinar la ley de probabilidad de $X(t + h)$ sin conocer los valores en $[t - \tau, t)$. La propiedad de Markov únicamente se recupera si se eleva el proceso al espacio de Banach de dimensión infinita considerando la familia de segmentos $\{X_t\}_{t \ge t_0}$ en $C([-\tau, 0]; \mathbb{R}^d)$ [@mohammed1984stochastic].
 
 
 2. **Análisis de estabilidad y memoria computacional:** En el plano teórico, el análisis de estabilidad asintótica o exponencial no puede realizarse mediante funciones de Lyapunov puntuales ordinarias. En el plano computacional, cualquier algoritmo de simulación numérica debe almacenar en memoria y actualizar el vector histórico completo sobre la ventana $[t - \tau, t]$ en cada iteración temporal.
@@ -186,9 +186,9 @@ La distinción estructural fundamental entre una SDE clásica y una SDDE radica 
 
 
 
-### Formulación de SDDEs con retraso discreto y método de los pasos
+### Formulación de SDDE con retraso discreto y método de los pasos
 
-Dentro de la familia de las SFDEs, las **Ecuaciones Diferenciales Estocásticas con Retraso Discreto** (SDDEs) se obtienen cuando la dependencia funcional sobre el pasado se concentra en uno o varios retardos puntuales [@mao2007stochastic]. Sea $\delta: [t_0, T] \to [0, \tau]$ una función de retraso Borel-medible. Definiendo los funcionales $f(\varphi, t) = F(\varphi(0), \varphi(-\delta(t)), t)$ y $g(\varphi, t) = G(\varphi(0), \varphi(-\delta(t)), t)$ para funciones medibles $F: \mathbb{R}^d \times \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^d$ y $G: \mathbb{R}^d \times \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^{d \times m}$, se obtiene la SDDE con retraso dependiente del tiempo:
+Dentro de la familia de las SFDEs, las **Ecuaciones Diferenciales Estocásticas con Retraso Discreto** (SDDE) se obtienen cuando la dependencia funcional sobre el pasado se concentra en uno o varios retardos puntuales [@mao2007stochastic]. Sea $\delta: [t_0, T] \to [0, \tau]$ una función de retraso Borel-medible. Definiendo los funcionales $f(\varphi, t) = F(\varphi(0), \varphi(-\delta(t)), t)$ y $g(\varphi, t) = G(\varphi(0), \varphi(-\delta(t)), t)$ para funciones medibles $F: \mathbb{R}^d \times \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^d$ y $G: \mathbb{R}^d \times \mathbb{R}^d \times [t_0, T] \to \mathbb{R}^{d \times m}$, se obtiene la SDDE con retraso dependiente del tiempo:
 
 $$
 dX(t) = F(X(t), X(t - \delta(t)), t)dt + G(X(t), X(t - \delta(t)), t)dW(t), \quad t \in [t_0, T].
@@ -207,13 +207,13 @@ $${#eq-sdde-integral}
 
 sujeta al historial inicial $X(t_0 + \theta) = \xi(\theta)$ para $\theta \in [-\tau, 0]$.
 
-A diferencia de las Ecuaciones Diferenciales Estocásticas (SDEs) lineales sin retraso, las Ecuaciones Diferenciales Estocásticas con Retraso (SDDEs) no admiten, en general, una representación analítica global mediante una única exponencial estocástica, debido a la dependencia temporal introducida por el término retardado $X(t-\tau)$. Sin embargo, como demuestra @mao2007stochastic, es posible construir su solución de manera recursiva mediante el **método de los pasos** (*method of steps*). La idea fundamental consiste en dividir el horizonte temporal en subintervalos consecutivos de longitud $\tau$. En el primer intervalo, $[t_0,t_0+\tau]$, el argumento retardado $t-\tau$ pertenece al intervalo histórico $[t_0-\tau,t_0]$, por lo que $X(t-\tau)$ es una función conocida y puede tratarse como un término externo. De esta manera, la SDDE se transforma en una SDE lineal sin retraso, cuya solución puede obtenerse mediante la fórmula de variación de constantes estocástica. Una vez determinada la trayectoria en este primer intervalo, dicha solución pasa a formar parte de la información conocida para resolver el siguiente subintervalo, $[t_0+\tau,t_0+2\tau]$. El procedimiento se repite sucesivamente, utilizando en cada etapa la solución del intervalo anterior como término retardado conocido y la condición final del paso previo como condición inicial del siguiente. Así, mediante una construcción inductiva sobre los intervalos $[t_0+j\tau,t_0+(j+1)\tau]$, con $j=0,1,2,\ldots$, se obtiene una solución que cubre todo el horizonte temporal considerado. No obstante, aunque este procedimiento establece una construcción analítica rigurosa de la solución, la complejidad de las integrales estocásticas acumuladas dificulta su tratamiento explícito conforme aumenta el número de pasos. Por esta razón, en aplicaciones científicas y estadísticas resulta conveniente complementar este enfoque con el análisis de momentos y los métodos de discretización numérica.
+A diferencia de las Ecuaciones Diferenciales Estocásticas (SDE) lineales sin retraso, las Ecuaciones Diferenciales Estocásticas con Retraso (SDDE) no admiten, en general, una representación analítica global mediante una única exponencial estocástica, debido a la dependencia temporal introducida por el término retardado $X(t-\tau)$. Sin embargo, como demuestra @mao2007stochastic, es posible construir su solución de manera recursiva mediante el **método de los pasos** (*method of steps*). La idea fundamental consiste en dividir el horizonte temporal en subintervalos consecutivos de longitud $\tau$. En el primer intervalo, $[t_0,t_0+\tau]$, el argumento retardado $t-\tau$ pertenece al intervalo histórico $[t_0-\tau,t_0]$, por lo que $X(t-\tau)$ es una función conocida y puede tratarse como un término externo. De esta manera, la SDDE se transforma en una SDE lineal sin retraso, cuya solución puede obtenerse mediante la fórmula de variación de constantes estocástica. Una vez determinada la trayectoria en este primer intervalo, dicha solución pasa a formar parte de la información conocida para resolver el siguiente subintervalo, $[t_0+\tau,t_0+2\tau]$. El procedimiento se repite sucesivamente, utilizando en cada etapa la solución del intervalo anterior como término retardado conocido y la condición final del paso previo como condición inicial del siguiente. Así, mediante una construcción inductiva sobre los intervalos $[t_0+j\tau,t_0+(j+1)\tau]$, con $j=0,1,2,\ldots$, se obtiene una solución que cubre todo el horizonte temporal considerado. No obstante, aunque este procedimiento establece una construcción analítica rigurosa de la solución, la complejidad de las integrales estocásticas acumuladas dificulta su tratamiento explícito conforme aumenta el número de pasos. Por esta razón, en aplicaciones científicas y estadísticas resulta conveniente complementar este enfoque con el análisis de momentos y los métodos de discretización numérica.
 
 
 
 ## Existencia y unicidad de soluciones {#sec-existencia-unicidad}
 
-Para garantizar que un modelo basado en SDDEs esté matemáticamente bien planteado (*well-posed*) y no presente explosiones hacia infinito en tiempo finito, es indispensable establecer las condiciones bajo las cuales existe una única solución fuerte global en el espacio $\mathcal{M}^2([t_0 - \tau, T]; \mathbb{R}^d)$ [@mao2007stochastic].
+Para garantizar que un modelo basado en SDDE esté matemáticamente bien planteado (*well-posed*) y no presente explosiones hacia infinito en tiempo finito, es indispensable establecer las condiciones bajo las cuales existe una única solución fuerte global en el espacio $\mathcal{M}^2([t_0 - \tau, T]; \mathbb{R}^d)$ [@mao2007stochastic].
 
 ### Definición rigurosa de solución para ecuaciones funcionales
 
@@ -226,7 +226,7 @@ Un proceso estocástico $\{X(t)\}_{t_0 - \tau \le t \le T}$ valuado en $\mathbb{
 3. $X_{t_0} = \xi$ y para cada $t \in [t_0, T]$ se satisface la ecuación integral: 
 $$
 X(t) = \xi(0) + \int_{t_0}^t f(X_s, s)ds + \int_{t_0}^t g(X_s, s)dW(s),\quad \text{c.s.}
-$$
+$${#eq-sfde-integral}
 
 Se dice que la solución $X(t)$ es **única** si cualquier otra solución $\bar{X}(t)$ es indistinguible de ella, esto es:
 
@@ -240,10 +240,9 @@ $$ {#eq-indistinguibilidad-sdde}
 El resultado clásico de existencia y unicidad para ecuaciones funcionales estocásticas requiere que los funcionales de deriva $f$ y difusión $g$ satisfagan condiciones de regularidad de Lipschitz y de acotamiento lineal sobre el espacio de Banach $C([-\tau, 0]; \mathbb{R}^d)$ [@mao2007stochastic].
 
 ::: {#thm-existencia-unicidad-sfde}
+### Existencia, unicidad y acotamiento en $\mathcal{M}^2$ para SFDE (Teorema 5.2.2 y Lema 5.2.3 de Mao)
 
-### Existencia y unicidad global para SFDEs (Teorema 5.2.2 de Mao)
-
-Supongamos que existen dos constantes positivas $K > 0$ y $\bar{K} > 0$ tales que se verifican las siguientes hipótesis [@mao2007stochastic]:
+Supongamos que existen dos constantes positivas $K > 0$ y $\bar{K} > 0$ tales que se verifican las siguientes hipótesis [@mao2007stochastic, Teorema 5.2.2 y Lema 5.2.3, p. 150]:
 
 1. **Condición de Lipschitz uniforme:** Para cualesquiera funciones $\varphi, \psi \in C([-\tau, 0]; \mathbb{R}^d)$ y para todo $t \in [t_0, T]$:
 
@@ -280,9 +279,9 @@ $$
 
 donde $C>0$ es una constante independiente de $t$. Como ambas soluciones comparten el mismo historial inicial, la desigualdad de Gronwall implica que la diferencia entre sus trayectorias es nula casi seguramente en todo el intervalo considerado. Por consiguiente, la solución es única.
 
-Finalmente, la **existencia se establece mediante el método de iteraciones de Picard**. Se construye una sucesión de procesos aproximados en la que cada iteración se obtiene sustituyendo los argumentos funcionales de la ecuación integral por la trayectoria calculada en el paso anterior. Bajo las condiciones de Lipschitz y crecimiento lineal, las diferencias sucesivas entre las aproximaciones admiten cotas que involucran términos factoriales, lo que garantiza la convergencia de la sucesión en el espacio $\mathcal{M}^2([t_0-\tau,T];\mathbb{R}^d)$. En consecuencia, su límite define un proceso continuo y adaptado que satisface la ecuación integral @eq-sdde-integral, estableciendo así la existencia de una solución. La combinación de estas tres etapas demuestra la existencia y unicidad de la solución de la SDDE bajo las hipótesis del teorema.
+Finalmente, la **existencia se establece mediante el método de iteraciones de Picard**. Se construye una sucesión de procesos aproximados en la que cada iteración se obtiene sustituyendo los argumentos funcionales de la ecuación integral por la trayectoria calculada en el paso anterior. Bajo las condiciones de Lipschitz y crecimiento lineal, las diferencias sucesivas entre las aproximaciones admiten cotas que involucran términos factoriales, lo que garantiza la convergencia de la sucesión en el espacio $\mathcal{M}^2([t_0-\tau,T];\mathbb{R}^d)$. En consecuencia, su límite define un proceso continuo y adaptado que satisface la ecuación integral @eq-sfde-integral, estableciendo así la existencia de una solución. La combinación de estas tres etapas demuestra la existencia y unicidad de la solución de la SDDE bajo las hipótesis del teorema.
 
-### Condiciones debilitadas para SDDEs con retraso discreto
+### Condiciones debilitadas para SDDE con retraso discreto
 
 Para el caso específico de la SDDE con retraso discreto (@eq-sdde-constante), una aplicación directa del @thm-existencia-unicidad-sfde exigiría que las funciones $F(x, y, t)$ y $G(x, y, t)$ fuesen globalmente Lipschitz continuas tanto en el estado presente $x = X(t)$ como en el estado retardado $y = X(t - \tau)$:
 
@@ -292,7 +291,7 @@ $$ {#eq-lipschitz-ambas}
 Sin embargo, explotando la estructura causal del retraso $\tau > 0$ mediante el método de los pasos (Sección 5.3 de @mao2007stochastic), es posible **debilitar sustancialmente estas hipótesis**: no es necesario exigir condición de Lipschitz respecto a la variable retardada $y$, y basta con una condición de Lipschitz local respecto a la variable presente $x$.
 
 ::: {#thm-existencia-sdde-relajada}
-### Existencia y unicidad para SDDEs bajo Lipschitz local en el estado presente (Teorema 5.3.1 de Mao)
+### Existencia y unicidad para SDDE bajo Lipschitz local en el estado presente (Teorema 5.3.1 de Mao)
 Consideremos la SDDE dada por la @eq-sdde-constante en $[t_0, T]$. Supongamos que se cumplen las siguientes dos condiciones [@mao2007stochastic]:
 
 1. **Condición de Lipschitz local únicamente en $x$:** Para cada entero $n \ge 1$, existe una constante positiva $\bar{K}_n > 0$ tal que para todo $t \in [t_0, T]$, para todo $y \in \mathbb{R}^d$ y para cualesquiera $x, \bar{x} \in \mathbb{R}^d$ con $|x| \vee |\bar{x}| \le n$:
@@ -312,14 +311,14 @@ Entonces, dado cualquier historial inicial $\xi \in L^2_{\mathcal{F}_{t_0}}([-\t
 
 La justificación de este teorema radica en que, sobre el primer subintervalo $[t_0, t_0 + \tau]$, la SDDE se escribe como $dX(t) = F(X(t), \xi(t - t_0 - \tau), t)dt + G(X(t), \xi(t - t_0 - \tau), t)dW(t)$ con $X(t_0) = \xi(0)$. Esta es una SDE ordinaria sin retraso que posee solución única bajo crecimiento lineal y continuidad de Lipschitz local exclusivamente en $x$. Una vez conocida de manera única $X(t)$ en $[t_0, t_0 + \tau]$, el argumento se repite inductivamente en $[t_0 + \tau, t_0 + 2\tau]$, $[t_0 + 2\tau, t_0 + 3\tau]$, hasta cubrir todo el intervalo $[t_0 - \tau, T]$. Más aún, en el caso particular donde los coeficientes dependen únicamente del estado retardado ($dX(t) = F(X(t-\tau), t)dt + G(X(t-\tau), t)dW(t)$), ni siquiera se requiere la condición de Lipschitz local, bastando únicamente la condición de crecimiento lineal para que las integrales estocásticas sucesivas estén bien definidas.
 
-En el contexto específico del modelo fenológico lineal estudiado en esta tesis, donde la deriva es afín respecto a $X(t)$ y $X(t-\tau)$, $\mu(t, x, y) = \alpha + \beta x + \gamma y + \delta^\top C(t)$, con covariables climáticas acotadas en $[0, T]$, y la difusión es lineal multiplicativa, $g(t, x, y) = \sigma x$, las condiciones globales (Ecuación 1.18) y (Ecuación 1.20) se satisfacen de forma inmediata, garantizando la existencia y unicidad de una solución fuerte global en todo el dominio temporal $t \ge 0$. 
+En el contexto específico del modelo fenológico lineal estudiado en esta tesis, donde la deriva es afín respecto a $X(t)$ y $X(t-\tau)$, $\mu(t, x, y) = \alpha + \beta x + \gamma y + \delta^\top C(t)$, con covariables climáticas acotadas en $[0, T]$, y la difusión es lineal multiplicativa, $g(t, x, y) = \sigma x$, las condiciones globales (@eq-lipschitz-ambas y @eq-crecimiento-lineal-sdde) se satisfacen de forma inmediata, garantizando la existencia y unicidad de una solución fuerte global en todo el dominio temporal $t \ge 0$. 
 
 
 ## Métodos de discretización: Euler-Maruyama {#sec-euler-maruyama}
 
-Dado que las SDDEs carecen de expresiones analíticas simples cerradas sobre horizontes largos, su implementación práctica en simulación e inferencia estadística requiere aproximar numéricamente sus trayectorias en tiempo discreto [@kloeden1992numerical; @mao2007stochastic]. Como establece @mao2007stochastic en su Sección 5.5, los esquemas de aproximación de Carathéodory y de Euler-Maruyama, originalmente formulados para SDEs sin memoria, pueden extenderse rigurosamente al marco de las SDDEs.
+Dado que las SDDE carecen de expresiones analíticas simples cerradas sobre horizontes largos, su implementación práctica en simulación e inferencia estadística requiere aproximar numéricamente sus trayectorias en tiempo discreto [@kloeden1992numerical; @mao2007stochastic]. Como establece @mao2007stochastic en su Sección 5.5, los esquemas de aproximación de Carathéodory y de Euler-Maruyama, originalmente formulados para SDE sin memoria, pueden extenderse rigurosamente al marco de las SDDE.
 
-### Formulación del esquema para SDDEs
+### Formulación del esquema para SDDE
 
 Consideremos la SDDE dada por la @eq-sdde-constante sobre el intervalo $[0, T]$ con condición inicial $X(t) = \phi(t)$ para $t \in [-\tau, 0]$ . Para discretizar el dominio temporal, elegimos un tamaño de paso $\Delta t > 0$ tal que el retraso $\tau$ y el horizonte $T$ sean múltiplos enteros de $\Delta t$, definiendo el índice de rezago entero $k = \tau / \Delta t \in \mathbb{N}$ y el número total de pasos $N = T / \Delta t \in \mathbb{N}$. Esto induce una malla uniforme de nodos $t_n = n\Delta t$ para $n = -k, -k+1, \dots, 0, 1, \dots, N$.
 
@@ -329,7 +328,7 @@ $$
 X(t_{n+1}) = X(t_n) + \int_{t_n}^{t_{n+1}} F(X(s), X(s - \tau), s)ds + \int_{t_n}^{t_{n+1}} G(X(s), X(s - \tau), s)dW(s).
 $$ {#eq-integral-subintervalo}
 
-Aproximando ambos integrandos mediante su evaluación constante en el extremo izquierdo del subintervalo ($s = t_n$), se obtiene la relación recursiva del **esquema de Euler-Maruyama para SDDEs** [@kloeden1992numerical; @mao2007stochastic]:
+Aproximando ambos integrandos mediante su evaluación constante en el extremo izquierdo del subintervalo ($s = t_n$), se obtiene la relación recursiva del **esquema de Euler-Maruyama para SDDE** [@kloeden1992numerical; @mao2007stochastic]:
 
 $$
 \begin{cases}
@@ -372,7 +371,7 @@ $$ {#eq-def-conv-debil}
 
 ::: {#thm-convergencia-em-sdde}
 
-### Convergencia del esquema de Euler-Maruyama para SDDEs (Teorema 5.5.5 de Mao)
+### Convergencia del esquema de Euler-Maruyama para SDDE (Teorema 5.5.5 de Mao)
 
 Supongamos que los coeficientes $F$ y $G$ satisfacen las condiciones de Lipschitz uniforme (@eq-lipschitz-ambas) y de crecimiento lineal (@eq-crecimiento-lineal-sdde). Supongamos además que el historial inicial $\xi = \{\xi(\theta) : -\tau \le \theta \le 0\}$ es uniformemente Lipschitz $L^2$-continuo, es decir, existe una constante $\tilde{\beta} > 0$ tal que para cualesquiera $-\tau \le \theta_1 < \theta_2 \le 0$ [@mao2007stochastic]:
 
@@ -428,16 +427,16 @@ Al incluir el término $\frac{1}{2}\sigma^2 X_n[(\Delta W_n)^2 - \Delta t]$, los
 
 Conviene destacar dos propiedades estructurales decisivas para la inferencia y la simulación en los capítulos subsecuentes:
 
-1. Invarianza de la esperanza condicional a un paso y orden débil común: Debido a que $\mathbb{E}\!\left[\frac{1}{2}\sigma^2 X_n((\Delta W_n)^2 - \Delta t) \mid \mathcal{F}_{t_n}\right] = 0$, la corrección de Milstein posee media condicional nula; por consiguiente, ambos esquemas comparten exactamente el mismo orden de convergencia débil ($r_w = 1.0$) para aproximar esperanzas y funcionales distribucionales.
+1. Invarianza de la esperanza condicional a un paso y orden débil común: Debido a que $\mathbb{E}\!\left[\frac{1}{2}\sigma^2 X_n((\Delta W_n)^2 - \Delta t) \mid \mathcal{F}_{t_n}\right] = 0$, la corrección de Milstein posee media condicional nula; por consiguiente, ambos esquemas comparten exactamente el mismo orden de convergencia débil para aproximar esperanzas y funcionales distribucionales.
 
 2. Escala del término corrector en regímenes de baja volatilidad: Mientras que el término difusivo de primer orden escala como $\sigma X_n \sqrt{\Delta t}$, el término corrector de Milstein escala cuadráticamente en la volatilidad como $\frac{1}{2}\sigma^2 X_n \Delta t$. En aplicaciones biológicas con intensidad de ruido pequeña ($\sigma \ll 1$), la razón relativa entre ambas contribuciones es de orden $\mathcal{O}(\sigma \sqrt{\Delta t})$. 
 
 
 ## Modelos de series de tiempo: AR(p) y su relación con SDE {#sec-arp-sde}
 
-Existe un puente teórico directo entre la formulación en tiempo continuo mediante Ecuaciones Diferenciales Estocásticas y el análisis clásico de series de tiempo en tiempo discreto [@sarkka2019applied] .
+Existe un puente teórico directo entre la formulación en tiempo continuo mediante Ecuaciones Diferenciales Estocásticas y el análisis clásico de series de tiempo en tiempo discreto [@sarkka2019applied].
 
-### Modelos autorregresivos AR(p) y equivalencia estructural con SDDEs
+### Modelos autorregresivos AR(p) y equivalencia estructural con SDDE
 
 En el análisis de series de tiempo univariadas, un modelo autorregresivo de orden $p$, denotado por $\text{AR}(p)$, explica el valor futuro de una variable como una combinación lineal afín de sus $p$ observaciones inmediatamente anteriores más una perturbación aleatoria homocedástica:
 
@@ -459,7 +458,7 @@ $$
 X_{n+1} = \tilde{\alpha} + (1 + \tilde{\beta})X_n + \tilde{\gamma}X_{n-k} + \tilde{\delta}^T \mathbf{C}_n + \epsilon_n.
 $$ {#eq-sdde-regresion}
 
-Al contrastar componente endógena de la @eq-sdde-regresion con el modelo $\text{AR}(p)$ general (@eq-arp-general) de orden máximo $p = k + 1$ (o indexado sobre el horizonte de rezago biológico $\tau$), se establece la siguiente correspondencia estructural exacta:
+Al contrastar la componente endógena de la @eq-sdde-regresion con el modelo $\text{AR}(p)$ general (@eq-arp-general) de orden máximo $p = k + 1$ (o indexado sobre el horizonte de rezago biológico $\tau$), se establece la siguiente correspondencia estructural exacta:
 
 $$
 \phi_i = \begin{cases} 
