@@ -492,7 +492,7 @@ window.Quarto = {
 <h2 data-number="6.2" class="anchored" data-anchor-id="sec-contribuciones"><span class="header-section-number">6.2</span> Contribuciones del estudio</h2>
 <p>Esta investigación aporta contribuciones integradas en los ámbitos teórico-matemático, estadístico-computacional y ecofisiológico:</p>
 <ul>
-<li><strong>Puente analítico exacto entre SDDEs multiplicativas e inferencia econométrica ponderada:</strong> Se demostró de forma completa cómo la discretización de Euler-Maruyama de una SDDE lineal no autónoma con difusión <span class="math inline">\(\sigma X(t)\,dW(t)\)</span> conduce a una estructura <span class="math inline">\(\text{ARX}(\tau + 1)\)</span> dispersa con heterocedasticidad condicional conocida, unificando la estimación WLS, la Máxima Verosimilitud Condicional con término jacobiano <span class="math inline">\(-\sum \ln X_t\)</span>, el análisis de identificabilidad estructural condicional y el diagnóstico formal sobre las innovaciones estandarizadas <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span>.</li>
+<li><strong>Puente analítico exacto entre SDDE multiplicativas e inferencia econométrica ponderada:</strong> Se demostró de forma completa cómo la discretización de Euler-Maruyama de una SDDE lineal no autónoma con difusión <span class="math inline">\(\sigma X(t)\,dW(t)\)</span> conduce a una estructura <span class="math inline">\(\text{ARX}(\tau + 1)\)</span> dispersa con heterocedasticidad condicional conocida, unificando la estimación WLS, la Máxima Verosimilitud Condicional con término jacobiano <span class="math inline">\(-\sum \ln X_t\)</span>, el análisis de identificabilidad estructural condicional y el diagnóstico formal sobre las innovaciones estandarizadas <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span>.</li>
 <li><strong>Protocolo metodológico libre de artefactos para series fenológicas discontinuas:</strong> Se diseñó un algoritmo reproducible de segmentación automática (Algoritmo 4.1) que aísla las brechas invernales boreales sin interpolación sintética, combinado con un protocolo de <em>Pooled WLS</em> en dos etapas que impide mezclar fronteras interanuales y un esquema estricto de truncamiento por muestra común (<span class="math inline">\(\tau_{\text{corte}} = 23\)</span> días) que garantiza la comparabilidad legítima de AIC y BIC entre retardos y frente a modelos <span class="math inline">\(\text{AR}(\tau)\)</span>.</li>
 <li><strong>Auditoría numérica rigurosa de integración estocástica multiplicativa:</strong> Se desarrolló un motor vectorizado de Monte Carlo en Python capaz de ejecutar simultáneamente los esquemas de Euler-Maruyama multiplicativo y Milstein acoplados por Números Aleatorios Comunes, verificando cuantitativamente el orden de magnitud del término corrector de Itô-Taylor y la preservación estricta de positividad en todos los escenarios de validación y sensibilidad.</li>
 </ul>
@@ -546,13 +546,13 @@ Dietze, M. C. (2017). <em>Ecological Forecasting</em>. Princeton University Pres
 Hamilton, J. D. (1994). <em>Time Series Analysis</em>. Princeton University Press.
 </div>
 <div id="ref-hastie2009elements" class="csl-entry" role="listitem">
-Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em> (2nd ed.). Springer.
+Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em> (2.ª ed.). Springer.
 </div>
 <div id="ref-kloeden1992numerical" class="csl-entry" role="listitem">
 Kloeden, P. E., &amp; Platen, E. (1992). <em>Numerical Solution of Stochastic Differential Equations</em> (Vol. 23). Springer-Verlag. <a href="https://doi.org/10.1007/978-3-662-12616-5">https://doi.org/10.1007/978-3-662-12616-5</a>
 </div>
 <div id="ref-mao2007stochastic" class="csl-entry" role="listitem">
-Mao, X. (2007). <em>Stochastic Differential Equations and Applications</em> (2.ª ed.). Horwood Publishing.
+Mao, X. (2007). <em>Stochastic differential equations and applications</em> (2.ª ed.). Horwood Publishing.
 </div>
 <div id="ref-milstein1995numerical" class="csl-entry" role="listitem">
 Milstein, G. N. (1995). <em>Numerical Integration of Stochastic Differential Equations</em> (Vol. 313). Kluwer Academic Publishers. <a href="https://doi.org/10.1007/978-94-015-8455-5">https://doi.org/10.1007/978-94-015-8455-5</a>
