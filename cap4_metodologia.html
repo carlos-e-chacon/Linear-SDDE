@@ -858,8 +858,11 @@ Algoritmo 4.2: Estimación WLS / CMLE Modular por Periodo Continuo
 <li>Que la log-verosimilitud de <code>statsmodels.api.WLS</code> (<code>modelo.llf</code>) coincide exactamente con <span class="math inline">\(\ell_{\text{exacta}}\)</span> (<a href="#eq-cap4-llf-exacta" class="quarto-xref">Ecuación&nbsp;<span>4.12</span></a>), confirmando la inclusión automática del jacobiano <span class="math inline">\(-\sum_{t=1}^{n}\ln(X_t)\)</span>.</li>
 <li>Que los criterios internos <code>modelo.aic</code> y <code>modelo.bic</code> de <code>statsmodels</code> corresponden a <span class="math inline">\(-2\ell_{\text{exacta}} + 2k_{\text{deriva}}\)</span> y <span class="math inline">\(-2\ell_{\text{exacta}} + k_{\text{deriva}}\ln(n)\)</span> con <span class="math inline">\(k_{\text{deriva}} = 6\)</span> parámetros de deriva (suficiente para optimizar <span class="math inline">\(\tau\)</span> dentro de la misma familia SDDE).</li>
 <li>Que, al realizar la comparación competitiva entre familias no anidadas (<span class="math inline">\(\text{SDDE}(\tau)\)</span> multiplicativa frente a <span class="math inline">\(\text{AR}(\tau)\)</span> homocedástico en la <a href="cap5_resultados.html#sec-comparacion-sdde-ar" class="quarto-xref"><span>Sección 5.4</span></a>), ambos criterios se evalúan con el <strong>conteo completo y simétrico de parámetros</strong> incluyendo el parámetro de difusión/varianza: <span id="eq-cap4-aic-bic-k7"><span class="math display">\[
-\mathrm{AIC}_{\text{CMLE}} = -2\ell_{\text{exacta}} + 2k_{\text{SDDE}}, \qquad
-\mathrm{BIC}_{\text{CMLE}} = -2\ell_{\text{exacta}} + k_{\text{SDDE}}\ln(n), \qquad k_{\text{SDDE}} = 6 + 1 = 7,
+\begin{aligned}
+\mathrm{AIC}_{\text{CMLE}}  = -2\ell_{\text{exacta}} +&amp; 2k_{\text{SDDE}},\qquad  
+\mathrm{BIC}_{\text{CMLE}} = -2\ell_{\text{exacta}} + k_{\text{SDDE}}\ln(n),\\
+&amp; k_{\text{SDDE}} = 6 + 1 = 7,&amp;
+\end{aligned}
 \tag{4.13}\]</span></span> contrastado frente a <span class="math inline">\(k_{\text{AR}} = (\tau + 1) + 1 = \tau + 2\)</span> en <code>AutoReg</code>.</li>
 </ol>
 </section>
@@ -900,8 +903,7 @@ Figura&nbsp;4.3: Panel de diagnóstico visual de las innovaciones estandarizadas
 <p><span id="eq-aic-libre-wls"><span class="math display">\[
 \mathrm{AIC}_{\text{libre}}(\tau) = n_{\text{libre}}(\tau)\left[\ln(2\pi) + 1 + \ln\!\left(\hat{\sigma}_{\text{MLE}}^2(\tau)\right)\right] + 2\sum_{t=\tau}^{N_p - 2}\ln(X_t) + 2k.
 \tag{4.15}\]</span></span></p>
-<p>Dado que en nuestros registros fenológicos la varianza de difusión multiplicativa es del orden de <span class="math inline">\(\hat{\sigma}_{\text{MLE}}^2 \approx 5.2 \times 10^{-5}\)</span> y el estado satisface <span class="math inline">\(X_t \approx 0.34\)</span>, cada observación adicional aporta aproximadamente <span class="math inline">\([\ln(2\pi) + 1 + \ln(5.2 \times 10^{-5})] + 2\ln(0.34) \approx -7.03 - 2.16 \approx -9.19\)</span> unidades al valor de <span class="math inline">\(\mathrm{AIC}_{\text{libre}}(\tau)\)</span>. Por consiguiente, cada vez que <span class="math inline">\(\tau\)</span> disminuye en un día, el modelo incorpora una transición adicional y su <span class="math inline">\(\mathrm{AIC}_{\text{libre}}\)</span> desciende artificialmente en alrededor de <span class="math inline">\(9.2\)</span> unidades con independencia de la calidad del ajuste dinámico, lo que sesgaría trivialmente la selección hacia <span class="math inline">\(\tau_{\text{mín}}\)</span>.</p>
-<p>Para suprimir por completo este sesgo de tamaño muestral, en la función <code>construir_dataset_sdde</code> se impone el <strong>protocolo de truncamiento por muestra común</strong>, fijando el corte inicial de todos los modelos candidatos en el retraso máximo de la malla:</p>
+<p>Dado que en nuestros registros fenológicos la varianza de difusión multiplicativa es del orden de <span class="math inline">\(\hat{\sigma}_{\text{MLE}}^2 \approx 5.2 \times 10^{-5}\)</span> y el estado satisface <span class="math inline">\(X_t \approx 0.34\)</span>, cada observación adicional aporta aproximadamente <span class="math inline">\([\ln(2\pi) + 1 + \ln(5.2 \times 10^{-5})] + 2\ln(0.34) \approx -7.03 - 2.16 \approx -9.19\)</span> unidades al valor de <span class="math inline">\(\mathrm{AIC}_{\text{libre}}(\tau)\)</span>. Por consiguiente, cada vez que <span class="math inline">\(\tau\)</span> disminuye en un día, el modelo incorpora una transición adicional y su <span class="math inline">\(\mathrm{AIC}_{\text{libre}}\)</span> desciende artificialmente en alrededor de <span class="math inline">\(9.2\)</span> unidades con independencia de la calidad del ajuste dinámico, lo que sesgaría trivialmente la selección hacia <span class="math inline">\(\tau_{\text{mín}}\)</span>. Para suprimir por completo este sesgo de tamaño muestral, en la función <code>construir_dataset_sdde</code> se impone el <strong>protocolo de truncamiento por muestra común</strong>, fijando el corte inicial de todos los modelos candidatos en el retraso máximo de la malla:</p>
 <p><span id="eq-tau-corte"><span class="math display">\[
 \tau_{\text{corte}} = \tau_{\text{máx}} = 23 \text{ días}.
 \tag{4.16}\]</span></span></p>
@@ -1645,13 +1647,13 @@ Wilkinson, D. J. (2018). <em>Stochastic Modelling for Systems Biology</em> (3rd 
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Carlos Eduardo Chacón Rodríguez — FCFM, UNACH</p>
+<p>Carlos Eduardo Chacón Rodríguez</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/carlos-e-chacon/Linear-SDDE/edit/main/cap4_metodologia.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/carlos-e-chacon/Linear-SDDE/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li><li><a href="https://github.com/carlos-e-chacon/Linear-SDDE/blob/main/cap4_metodologia.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Dirigida por Dr.&nbsp;Yofre Hernán García Gómez</p>
+<p>FCFM - UNACH</p>
 </div>
   </div>
 </footer>

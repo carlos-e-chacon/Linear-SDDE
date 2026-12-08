@@ -469,7 +469,7 @@ window.Quarto = {
   <li><a href="#sec-comparacion-sdde-ar" id="toc-sec-comparacion-sdde-ar" class="nav-link" data-scroll-target="#sec-comparacion-sdde-ar"><span class="header-section-number">5.4</span> Comparación del rendimiento: <span class="math inline">\(\text{SDDE}(\tau)\)</span> vs.&nbsp;<span class="math inline">\(\text{AR}(\tau)\)</span></a>
   <ul class="collapse">
   <li><a href="#sec-evaluacion-sdde-ar" id="toc-sec-evaluacion-sdde-ar" class="nav-link" data-scroll-target="#sec-evaluacion-sdde-ar"><span class="header-section-number">5.4.1</span> Evaluación cuantitativa en muestra común estricta</a></li>
-  <li><a href="#sec-interpretacion-sdde-ar" id="toc-sec-interpretacion-sdde-ar" class="nav-link" data-scroll-target="#sec-interpretacion-sdde-ar"><span class="header-section-number">5.4.2</span> Interpretación del compromiso entre ajuste en muestra (AIC) y parsimonia estructural (BIC)</a></li>
+  <li><a href="#sec-interpretacion-sdde-ar" id="toc-sec-interpretacion-sdde-ar" class="nav-link" data-scroll-target="#sec-interpretacion-sdde-ar"><span class="header-section-number">5.4.2</span> Interpretación del compromiso entre ajuste en muestra (AIC) y simplicidad estructural (BIC)</a></li>
   </ul></li>
   <li><a href="#sec-validacion-modelo" id="toc-sec-validacion-modelo" class="nav-link" data-scroll-target="#sec-validacion-modelo"><span class="header-section-number">5.5</span> Validación del modelo</a>
   <ul class="collapse">
@@ -520,7 +520,7 @@ window.Quarto = {
 </header>
 
 
-<p>En este capítulo se presentan, analizan y discuten los resultados empíricos obtenidos al aplicar la formulación matemática de la Ecuación Diferencial Estocástica con Retraso (SDDE) con ruido multiplicativo (<a href="cap3_modelo.html" class="quarto-xref"><span>Capítulo 3</span></a>) y el protocolo computacional de estimación y validación (<a href="cap4_metodologia.html" class="quarto-xref"><span>Capítulo 4</span></a>) sobre las series fenológicas de la estación experimental de Röbäcksdalen (Umeå, Suecia) acopladas con el reanálisis climático ERA5 (<code>SE33</code>, <em>Övre Norrland</em>) durante el periodo 2022–2025. El capítulo inicia con la caracterización estadística descriptiva y correlacional de las variables del sistema en los cuatro periodos continuos. Posteriormente, se audita la equivalencia numérica WLS/CMLE y el término jacobiano heterocedástico, se examinan los coeficientes estimados y las pruebas diagnósticas sobre las innovaciones estandarizadas <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span>, se identifica el retraso fisiológico óptimo <span class="math inline">\(\tau^*\)</span> en muestra común y se contrasta la parsimonia del modelo frente a procesos autorregresivos <span class="math inline">\(\text{AR}(\tau)\)</span>. Finalmente, se evalúa la capacidad predictiva y probabilística mediante validación temporal (<em>Forward Chaining</em>), validación interanual <em>Leave-One-Dataset-Out</em> (LODO), ensambles multiplicativos de Monte Carlo (incluyendo la verificación numérica Euler-Maruyama frente a Milstein y positividad estricta) y análisis de sensibilidad climática, concluyendo con la interpretación ecofisiológica integral y la discusión crítica de las limitaciones del modelo.</p>
+<p>En este capítulo se presentan, analizan y discuten los resultados empíricos obtenidos al aplicar la formulación matemática de la Ecuación Diferencial Estocástica con Retraso (SDDE) con ruido multiplicativo (<a href="cap3_modelo.html" class="quarto-xref"><span>Capítulo 3</span></a>) y el protocolo computacional de estimación y validación (<a href="cap4_metodologia.html" class="quarto-xref"><span>Capítulo 4</span></a>) sobre las series fenológicas de la estación experimental de Röbäcksdalen (Umeå, Suecia) acopladas con el reanálisis climático ERA5 (<code>SE33</code>, <em>Övre Norrland</em>) durante el periodo 2022–2025. El capítulo inicia con la caracterización estadística descriptiva y correlacional de las variables del sistema en los cuatro periodos continuos. Posteriormente, se audita la equivalencia numérica WLS/CMLE y el término jacobiano heterocedástico, se examinan los coeficientes estimados y las pruebas diagnósticas sobre las innovaciones estandarizadas <span class="math inline">\(\hat{z}_t = \hat{\epsilon}_t / X_t\)</span>, se identifica el retraso fisiológico óptimo <span class="math inline">\(\tau^*\)</span> en muestra común y se contrasta la economía paramétrica del modelo frente a procesos autorregresivos <span class="math inline">\(\text{AR}(\tau)\)</span>. Finalmente, se evalúa la capacidad predictiva y probabilística mediante validación temporal (<em>Forward Chaining</em>), validación interanual <em>Leave-One-Dataset-Out</em> (LODO), ensambles multiplicativos de Monte Carlo (incluyendo la verificación numérica Euler-Maruyama frente a Milstein y positividad estricta) y análisis de sensibilidad climática, concluyendo con la interpretación ecofisiológica integral y la discusión crítica de las limitaciones del modelo.</p>
 <section id="sec-estadistica-descriptiva" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sec-estadistica-descriptiva"><span class="header-section-number">5.1</span> Estadística descriptiva de los datos</h2>
 <section id="sec-caracterizacion-distributiva" class="level3" data-number="5.1.1">
@@ -1551,11 +1551,11 @@ Tabla&nbsp;5.9: Comparación de criterios de información (<span class="math inl
 </div>
 </section>
 <section id="sec-interpretacion-sdde-ar" class="level3" data-number="5.4.2">
-<h3 data-number="5.4.2" class="anchored" data-anchor-id="sec-interpretacion-sdde-ar"><span class="header-section-number">5.4.2</span> Interpretación del compromiso entre ajuste en muestra (AIC) y parsimonia estructural (BIC)</h3>
-<p>La comparación en igualdad estricta de muestra de la <a href="#tbl-comparacion-ar-1" class="quarto-xref">Tabla&nbsp;<span>5.8</span></a> y de la <a href="#tbl-comparacion-ar-2" class="quarto-xref">Tabla&nbsp;<span>5.9</span></a> revela con gran transparencia el compromiso clásico entre flexibilidad empírica en muestra y parsimonia estructural:</p>
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="sec-interpretacion-sdde-ar"><span class="header-section-number">5.4.2</span> Interpretación del compromiso entre ajuste en muestra (AIC) y simplicidad estructural (BIC)</h3>
+<p>La comparación en igualdad estricta de muestra de la <a href="#tbl-comparacion-ar-1" class="quarto-xref">Tabla&nbsp;<span>5.8</span></a> y de la <a href="#tbl-comparacion-ar-2" class="quarto-xref">Tabla&nbsp;<span>5.9</span></a> revela con gran transparencia el compromiso clásico entre flexibilidad empírica en muestra y compacidad estructural:</p>
 <ol type="1">
 <li><strong>Ajuste en muestra bajo AIC (<span class="math inline">\(\Delta\mathrm{AIC} &gt; 0\)</span>):</strong> Al disponer de todos los rezagos intermedios consecutivos (<span class="math inline">\(X_{t-1}, X_{t-2}, \dots, X_{t-\tau}\)</span>), el modelo <span class="math inline">\(\text{AR}(\tau)\)</span> no restringido absorbe correlaciones seriales de muy corto plazo y logra una log-verosimilitud en muestra superior (<span class="math inline">\(\ell_{\text{AR}} \in [383.08, 401.26]\)</span> frente a <span class="math inline">\(\ell_{\text{SDDE}} \in [378.78, 380.57]\)</span>). Dado que el criterio AIC penaliza cada parámetro adicional con únicamente <span class="math inline">\(2\)</span> unidades, esta ganancia de ajuste compensa el incremento de complejidad en muestra, otorgando a <span class="math inline">\(\text{AR}(\tau)\)</span> valores menores de AIC en los seis retardos (<span class="math inline">\(\Delta\mathrm{AIC} \in [+7.02, +17.24]\)</span>).</li>
-<li><strong>Superioridad concluyente de la SDDE en parsimonia asintótica bajo BIC para <span class="math inline">\(\tau \ge 12\)</span> días (<span class="math inline">\(\Delta\mathrm{BIC} \ll -2\)</span>):</strong> Cuando se evalúa el Criterio Bayesiano de Schwarz, el cual penaliza cada parámetro adicional con <span class="math inline">\(\ln(n_{\text{común}}) = \ln(81) \approx 4.394\)</span> y es asintóticamente consistente para identificar la dimensión estructural óptima <span class="citation" data-cites="schwarz1978estimating">(<a href="bibliografia.html#ref-schwarz1978estimating" role="doc-biblioref">Schwarz, 1978</a>)</span>, el resultado se invierte de forma decisiva en toda la escala biológica de translocación (<span class="math inline">\(\tau \ge 12\)</span> días). Mientras que en <span class="math inline">\(\tau = 4\)</span> días el modelo <span class="math inline">\(\text{AR}(4)\)</span> resulta ligeramente más compacto (<span class="math inline">\(k_{\text{AR}} = 6\)</span> vs.&nbsp;<span class="math inline">\(k_{\text{SDDE}} = 7\)</span>) y obtiene ventaja (<span class="math inline">\(\Delta\mathrm{BIC} = +9.41\)</span>), a partir de <span class="math inline">\(\tau = 12\)</span> días la sobreparametrización de <span class="math inline">\(\text{AR}(\tau)\)</span> (<span class="math inline">\(14\)</span> a <span class="math inline">\(24\)</span> parámetros para solo <span class="math inline">\(81\)</span> observaciones, consumiendo hasta el <span class="math inline">\(30\)</span> % de los grados de libertad muestrales) deteriora severamente su BIC. En contrapartida, la estructura dispersa de la SDDE mantiene fija su dimensión (<span class="math inline">\(k_{\text{SDDE}} = 7\)</span>) y supera contundentemente a <span class="math inline">\(\text{AR}(\tau)\)</span> en todo el rango <span class="math inline">\(\tau \in [12, 22]\)</span> días, con ventajas crecientes desde <span class="math inline">\(\Delta\mathrm{BIC} = -5.94\)</span> (<span class="math inline">\(\tau = 12\)</span>) y <span class="math inline">\(\Delta\mathrm{BIC} = -9.77\)</span> (<span class="math inline">\(\tau = 15\)</span>) hasta <span class="math inline">\(\Delta\mathrm{BIC} = -32.01\)</span> (<span class="math inline">\(\tau = 22\)</span>), muy por encima del umbral de evidencia fuerte (<span class="math inline">\(|\Delta\mathrm{BIC}| &gt; 10\)</span>; <span class="citation" data-cites="burnham2002model">Burnham &amp; Anderson (<a href="bibliografia.html#ref-burnham2002model" role="doc-biblioref">2002</a>)</span>).</li>
+<li><strong>Superioridad concluyente de la SDDE en selección estructural asintótica bajo BIC para <span class="math inline">\(\tau \ge 12\)</span> días (<span class="math inline">\(\Delta\mathrm{BIC} \ll -2\)</span>):</strong> Cuando se evalúa el Criterio Bayesiano de Schwarz, el cual penaliza cada parámetro adicional con <span class="math inline">\(\ln(n_{\text{común}}) = \ln(81) \approx 4.394\)</span> y es asintóticamente consistente para identificar la dimensión estructural óptima <span class="citation" data-cites="schwarz1978estimating">(<a href="bibliografia.html#ref-schwarz1978estimating" role="doc-biblioref">Schwarz, 1978</a>)</span>, el resultado se invierte de forma decisiva en toda la escala biológica de translocación (<span class="math inline">\(\tau \ge 12\)</span> días). Mientras que en <span class="math inline">\(\tau = 4\)</span> días el modelo <span class="math inline">\(\text{AR}(4)\)</span> resulta ligeramente más compacto (<span class="math inline">\(k_{\text{AR}} = 6\)</span> vs.&nbsp;<span class="math inline">\(k_{\text{SDDE}} = 7\)</span>) y obtiene ventaja (<span class="math inline">\(\Delta\mathrm{BIC} = +9.41\)</span>), a partir de <span class="math inline">\(\tau = 12\)</span> días la sobreparametrización de <span class="math inline">\(\text{AR}(\tau)\)</span> (<span class="math inline">\(14\)</span> a <span class="math inline">\(24\)</span> parámetros para solo <span class="math inline">\(81\)</span> observaciones, consumiendo hasta el <span class="math inline">\(30\)</span> % de los grados de libertad muestrales) deteriora severamente su BIC. En contrapartida, la estructura dispersa de la SDDE mantiene fija su dimensión (<span class="math inline">\(k_{\text{SDDE}} = 7\)</span>) y supera contundentemente a <span class="math inline">\(\text{AR}(\tau)\)</span> en todo el rango <span class="math inline">\(\tau \in [12, 22]\)</span> días, con ventajas crecientes desde <span class="math inline">\(\Delta\mathrm{BIC} = -5.94\)</span> (<span class="math inline">\(\tau = 12\)</span>) y <span class="math inline">\(\Delta\mathrm{BIC} = -9.77\)</span> (<span class="math inline">\(\tau = 15\)</span>) hasta <span class="math inline">\(\Delta\mathrm{BIC} = -32.01\)</span> (<span class="math inline">\(\tau = 22\)</span>), muy por encima del umbral de evidencia fuerte (<span class="math inline">\(|\Delta\mathrm{BIC}| &gt; 10\)</span>; <span class="citation" data-cites="burnham2002model">Burnham &amp; Anderson (<a href="bibliografia.html#ref-burnham2002model" role="doc-biblioref">2002</a>)</span>).</li>
 <li><strong>Valor mecanicista y predictivo ante escenarios climáticos:</strong> A diferencia de un modelo autorregresivo univariado <span class="math inline">\(\text{AR}(\tau)\)</span>, que actúa como una caja negra puramente endógena incapaz de proyectar la respuesta vegetal ante anomalías meteorológicas, la SDDE acopla explícitamente el forzamiento climático exógeno (<span class="math inline">\(\mathrm{Rad}_t, \mathrm{Temp}_t, \mathrm{Prec}_t\)</span>) y la difusión proporcional al estado <span class="math inline">\(\sigma X(t)\,dW(t)\)</span>, habilitando el análisis de sensibilidad climática y la simulación física en lazo cerrado. La <a href="#fig-comparacion-taus" class="quarto-xref">Figura&nbsp;<span>5.6</span></a> ilustra las trayectorias simuladas <em>in-sample</em> del modelo SDDE multiplicativo frente a la serie observada del Periodo 1 para los seis horizontes evaluados.</li>
 </ol>
 <div id="fig-comparacion-taus" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1613,93 +1613,93 @@ Tabla&nbsp;5.10: Resultados cuantitativos de la validación cruzada interanual <
 <col style="width: 8%">
 <col style="width: 8%">
 <col style="width: 8%">
-<col style="width: 10%">
 <col style="width: 8%">
+<col style="width: 6%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Periodo de Prueba (Test)</th>
-<th style="text-align: left;">Entrenamiento (<em>Pooled WLS</em>)</th>
-<th style="text-align: right;"><span class="math inline">\(N_{\text{Train}}\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(N_{\text{Test}}\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(\hat{\sigma}_{\text{WLS}}\)</span> (Pool)</th>
-<th style="text-align: right;">RMSE (1-Paso)</th>
-<th style="text-align: right;">MAE (1-Paso)</th>
-<th style="text-align: right;">RMSE (Tray. MC)</th>
-<th style="text-align: right;">MAE (Tray. MC)</th>
-<th style="text-align: right;">Cobertura IC 95 % (MC)</th>
+<th style="text-align: center;">Periodo de Prueba (Test)</th>
+<th style="text-align: center;">Entrenamiento (<em>Pooled WLS</em>)</th>
+<th style="text-align: center;"><span class="math inline">\(N_{\text{Train}}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(N_{\text{Test}}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\hat{\sigma}_{\text{WLS}}\)</span> (Pool)</th>
+<th style="text-align: center;">RMSE (1-Paso)</th>
+<th style="text-align: center;">MAE (1-Paso)</th>
+<th style="text-align: center;">RMSE (Tray. MC)</th>
+<th style="text-align: center;">MAE (Tray. MC)</th>
+<th style="text-align: center;">Cobertura IC 95 % (MC)</th>
 <th style="text-align: center;">Positividad (<span class="math inline">\(X &gt; 0\)</span>)</th>
 <th style="text-align: right;">Mínimo Simulado</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">1 (2022)</td>
-<td style="text-align: left;"><span class="math inline">\(P_2, P_3, P_4\)</span></td>
-<td style="text-align: right;">419</td>
-<td style="text-align: right;">89</td>
-<td style="text-align: right;">0.007199</td>
-<td style="text-align: right;">0.0026</td>
-<td style="text-align: right;">0.0020</td>
-<td style="text-align: right;">0.0129</td>
-<td style="text-align: right;">0.0103</td>
-<td style="text-align: right;">50.5617 %</td>
+<td style="text-align: center;">1 (2022)</td>
+<td style="text-align: center;"><span class="math inline">\(P_2, P_3, P_4\)</span></td>
+<td style="text-align: center;">419</td>
+<td style="text-align: center;">89</td>
+<td style="text-align: center;">0.007199</td>
+<td style="text-align: center;">0.0026</td>
+<td style="text-align: center;">0.0020</td>
+<td style="text-align: center;">0.0129</td>
+<td style="text-align: center;">0.0103</td>
+<td style="text-align: center;">50.5617 %</td>
 <td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.3211</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">2 (2023)</td>
-<td style="text-align: left;"><span class="math inline">\(P_1, P_3, P_4\)</span></td>
-<td style="text-align: right;">378</td>
-<td style="text-align: right;">130</td>
-<td style="text-align: right;">0.007137</td>
-<td style="text-align: right;">0.0026</td>
-<td style="text-align: right;">0.0019</td>
-<td style="text-align: right;">0.0079</td>
-<td style="text-align: right;">0.0071</td>
-<td style="text-align: right;">99.2307 %</td>
+<td style="text-align: center;">2 (2023)</td>
+<td style="text-align: center;"><span class="math inline">\(P_1, P_3, P_4\)</span></td>
+<td style="text-align: center;">378</td>
+<td style="text-align: center;">130</td>
+<td style="text-align: center;">0.007137</td>
+<td style="text-align: center;">0.0026</td>
+<td style="text-align: center;">0.0019</td>
+<td style="text-align: center;">0.0079</td>
+<td style="text-align: center;">0.0071</td>
+<td style="text-align: center;">99.2307 %</td>
 <td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.3038</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">3 (2024)</td>
-<td style="text-align: left;"><span class="math inline">\(P_1, P_2, P_4\)</span></td>
-<td style="text-align: right;">279</td>
-<td style="text-align: right;">229</td>
-<td style="text-align: right;">0.007117</td>
-<td style="text-align: right;">0.0024</td>
-<td style="text-align: right;">0.0018</td>
-<td style="text-align: right;">0.0067</td>
-<td style="text-align: right;">0.0056</td>
-<td style="text-align: right;">98.2532 %</td>
+<td style="text-align: center;">3 (2024)</td>
+<td style="text-align: center;"><span class="math inline">\(P_1, P_2, P_4\)</span></td>
+<td style="text-align: center;">279</td>
+<td style="text-align: center;">229</td>
+<td style="text-align: center;">0.007117</td>
+<td style="text-align: center;">0.0024</td>
+<td style="text-align: center;">0.0018</td>
+<td style="text-align: center;">0.0067</td>
+<td style="text-align: center;">0.0056</td>
+<td style="text-align: center;">98.2532 %</td>
 <td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.2971</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">4 (2025)</td>
-<td style="text-align: left;"><span class="math inline">\(P_1, P_2, P_3\)</span></td>
-<td style="text-align: right;">448</td>
-<td style="text-align: right;">60</td>
-<td style="text-align: right;">0.007285</td>
-<td style="text-align: right;">0.0021</td>
-<td style="text-align: right;">0.0016</td>
-<td style="text-align: right;">0.0057</td>
-<td style="text-align: right;">0.0046</td>
-<td style="text-align: right;">93.3333 %</td>
+<td style="text-align: center;">4 (2025)</td>
+<td style="text-align: center;"><span class="math inline">\(P_1, P_2, P_3\)</span></td>
+<td style="text-align: center;">448</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">0.007285</td>
+<td style="text-align: center;">0.0021</td>
+<td style="text-align: center;">0.0016</td>
+<td style="text-align: center;">0.0057</td>
+<td style="text-align: center;">0.0046</td>
+<td style="text-align: center;">93.3333 %</td>
 <td style="text-align: center;">Sí</td>
 <td style="text-align: right;">0.2948</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Promedio Interanual</strong></td>
-<td style="text-align: left;"><strong>Validación 4-Fold</strong></td>
-<td style="text-align: right;"><strong>381</strong></td>
-<td style="text-align: right;"><strong>127</strong></td>
-<td style="text-align: right;"><strong>0.00718</strong></td>
-<td style="text-align: right;"><strong>0.00245</strong></td>
-<td style="text-align: right;"><strong>0.0018</strong></td>
-<td style="text-align: right;"><strong>0.0083</strong></td>
-<td style="text-align: right;"><strong>0.00693</strong></td>
-<td style="text-align: right;"><strong>85.3447 %</strong></td>
+<td style="text-align: center;"><strong>Media Interanual</strong></td>
+<td style="text-align: center;"><strong>Validación 4-Fold</strong></td>
+<td style="text-align: center;"><strong>381</strong></td>
+<td style="text-align: center;"><strong>127</strong></td>
+<td style="text-align: center;"><strong>0.00718</strong></td>
+<td style="text-align: center;"><strong>0.00245</strong></td>
+<td style="text-align: center;"><strong>0.0018</strong></td>
+<td style="text-align: center;"><strong>0.0083</strong></td>
+<td style="text-align: center;"><strong>0.00693</strong></td>
+<td style="text-align: center;"><strong>85.3447 %</strong></td>
 <td style="text-align: center;"><strong>Sí</strong></td>
 <td style="text-align: right;"><strong>0.2948</strong></td>
 </tr>
@@ -2040,13 +2040,13 @@ Figura&nbsp;5.11: Análisis de sensibilidad dinámica en el Periodo 3 bajo el mo
 </section>
 <section id="sec-interpretacion-biologica" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="sec-interpretacion-biologica"><span class="header-section-number">5.7</span> Interpretación biológica de los resultados</h2>
-<p>Los resultados matemáticos y estadísticos derivados de la estimación WLS/CMLE sobre los registros de Röbäcksdalen acoplados con ERA5 (<code>SE33</code>) admiten una interpretación ecofisiológica coherente con la dinámica de agroecosistemas boreales expuesta en el <a href="cap2_biologicos.html" class="quarto-xref"><span>Capítulo 2</span></a>:</p>
+<p>Los resultados matemáticos y estadísticos derivados de la estimación WLS/CMLE sobre los registros de Röbäcksdalen acoplados con ERA5 (<code>SE33</code>) admiten una interpretación ecofisiológica coherente con la dinámica de los agroecosistemas boreales descrita en el <a href="cap2_biologicos.html" class="quarto-xref"><span>Capítulo 2</span></a>:</p>
 <section id="sec-interp-alfa-beta" class="level3" data-number="5.7.1">
 <h3 data-number="5.7.1" class="anchored" data-anchor-id="sec-interp-alfa-beta"><span class="header-section-number">5.7.1</span> Dinámica de crecimiento intrínseco y autorregulación del dosel (<span class="math inline">\(\alpha\)</span> y <span class="math inline">\(\beta\)</span>)</h3>
-<p>El hallazgo más robusto del ajuste WLS es la negatividad invariante del coeficiente de retroalimentación instantánea (<span class="math inline">\(\hat{\beta} &lt; 0\)</span>) en los cuatro periodos, con alta significancia estadística en <span class="math inline">\(P_2\)</span>, <span class="math inline">\(P_3\)</span> y <span class="math inline">\(P_4\)</span> (<span class="math inline">\(p &lt; 0.01\)</span>). Desde la fisiología vegetal <span class="citation" data-cites="taiz2022plant">(<a href="bibliografia.html#ref-taiz2022plant" role="doc-biblioref">Taiz et&nbsp;al., 2022</a>)</span>, esta estructura representa una regulación denso-dependiente del verdor foliar:</p>
+<p>El hallazgo más robusto del ajuste WLS es el signo consistentemente negativo del coeficiente de retroalimentación instantánea (<span class="math inline">\(\hat{\beta} &lt; 0\)</span>) en los cuatro periodos, con alta significancia estadística en <span class="math inline">\(P_2\)</span>, <span class="math inline">\(P_3\)</span> y <span class="math inline">\(P_4\)</span> (<span class="math inline">\(p &lt; 0.01\)</span>). Desde la fisiología vegetal <span class="citation" data-cites="taiz2022plant">(<a href="bibliografia.html#ref-taiz2022plant" role="doc-biblioref">Taiz et&nbsp;al., 2022</a>)</span>, esta estructura expresa una autorregulación dependiente de la biomasa foliar: una retroalimentación negativa cuya fuerza estabilizadora crece proporcionalmente al nivel de verdor acumulado.</p>
 <ul>
-<li>Durante la salida de la dormancia invernal y el arranque primaveral (<span class="math inline">\(P_4\)</span>), la deriva basal alcanza su máximo (<span class="math inline">\(\hat{\alpha}^{(4)} = 0.0923\,\text{días}^{-1}\)</span>) impulsando el reverdecimiento cuando la cobertura foliar aún es baja; simultáneamente, el coeficiente de amortiguamiento es el más intenso (<span class="math inline">\(\hat{\beta}^{(4)} = -0.2531\,\text{días}^{-1}\)</span>), lo que corresponde a un tiempo característico de relajación muy rápido (<span class="math inline">\(\tau_{\text{rel}} = 1/|\hat{\beta}| \approx 3.95\)</span> días).</li>
-<li>Al aproximarse el dosel al cierre fotosintético (<span class="math inline">\(\mathrm{GCC} \approx 0.35\)</span>), el término disipativo <span class="math inline">\(\hat{\beta} X_t &lt; 0\)</span> frena el crecimiento neto diario reflejando el autosombreado de estratos inferiores <span class="citation" data-cites="monteith1977climate">(<a href="bibliografia.html#ref-monteith1977climate" role="doc-biblioref">Monteith &amp; Moss, 1977</a>)</span>, el incremento proporcional de la respiración de mantenimiento <span class="citation" data-cites="taiz2022plant">(<a href="bibliografia.html#ref-taiz2022plant" role="doc-biblioref">Taiz et&nbsp;al., 2022</a>)</span> y la limitación edáfica local. Los tiempos de relajación <span class="math inline">\(\tau_{\text{rel}} = 1/|\hat{\beta}|\)</span> se sitúan en <span class="math inline">\(5.41\)</span> días en <span class="math inline">\(P_2\)</span>, <span class="math inline">\(7.93\)</span> días en el ciclo completo <span class="math inline">\(P_3\)</span> y <span class="math inline">\(25.37\)</span> días en el régimen de senescencia <span class="math inline">\(P_1\)</span>.</li>
+<li>Durante la reactivación tras el reposo invernal y el rebrote primaveral (<span class="math inline">\(P_4\)</span>), la deriva basal alcanza su máximo (<span class="math inline">\(\hat{\alpha}^{(4)} = 0.0923\,\text{días}^{-1}\)</span>), impulsando el reverdecimiento cuando la cobertura foliar aún es incipiente; simultáneamente, el amortiguamiento es el más intenso (<span class="math inline">\(\hat{\beta}^{(4)} = -0.2531\,\text{días}^{-1}\)</span>), lo que induce un tiempo característico de relajación muy breve (<span class="math inline">\(\tau_{\text{rel}} = 1/|\hat{\beta}| \approx 3.95\)</span> días) y una respuesta rápida del dosel.</li>
+<li>Al aproximarse el dosel a su cierre y meseta de saturación fotosintética (<span class="math inline">\(\mathrm{GCC} \approx 0.35\)</span>), el término disipativo <span class="math inline">\(\hat{\beta} X_t &lt; 0\)</span> modera la tasa de crecimiento neto diario debido a tres mecanismos biofísicos concurrentes: el autosombreado de las hojas inferiores <span class="citation" data-cites="monteith1977climate">(<a href="bibliografia.html#ref-monteith1977climate" role="doc-biblioref">Monteith &amp; Moss, 1977</a>)</span>, el incremento proporcional del costo metabólico por respiración de mantenimiento <span class="citation" data-cites="taiz2022plant">(<a href="bibliografia.html#ref-taiz2022plant" role="doc-biblioref">Taiz et&nbsp;al., 2022</a>)</span> y la competencia local por agua y nutrientes del suelo. En contraste con la primavera, los tiempos de relajación <span class="math inline">\(\tau_{\text{rel}} = 1/|\hat{\beta}|\)</span> se extienden a <span class="math inline">\(5.41\)</span> días en <span class="math inline">\(P_2\)</span>, <span class="math inline">\(7.93\)</span> días en el ciclo completo <span class="math inline">\(P_3\)</span> y <span class="math inline">\(25.37\)</span> días durante la senescencia otoñal en <span class="math inline">\(P_1\)</span>, reflejando una dinámica progresivamente más inercial.</li>
 </ul>
 </section>
 <section id="sec-interp-gamma-tau" class="level3" data-number="5.7.2">
@@ -2069,7 +2069,7 @@ Figura&nbsp;5.11: Análisis de sensibilidad dinámica en el Periodo 3 bajo el mo
 </section>
 <section id="sec-limitaciones" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="sec-limitaciones"><span class="header-section-number">5.8</span> Discusión de limitaciones del modelo</h2>
-<p>Si bien el modelo SDDE lineal con ruido multiplicativo y forzamiento climático estimado por WLS/CMLE demostró una marcada parsimonia frente a los modelos <span class="math inline">\(\text{AR}(\tau)\)</span> en la escala biológica de retraso (<span class="math inline">\(\Delta\mathrm{BIC}\)</span> de hasta <span class="math inline">\(-32.01\)</span>), una calibración probabilística precisa en validación secuencial (<span class="math inline">\(\mathrm{PICP}_{95\%} = 96.30\)</span> %, <span class="math inline">\(\mathrm{RMSE} = 0.002531\)</span>), positividad estricta en el <span class="math inline">\(100\)</span> % de las trayectorias y una sólida interpretabilidad biofísica, todo modelo matemático constituye una abstracción simplificada de la realidad ecológica <span class="citation" data-cites="cuddington2013process dietze2017ecological">(<a href="bibliografia.html#ref-cuddington2013process" role="doc-biblioref">Cuddington et&nbsp;al., 2013</a>; <a href="bibliografia.html#ref-dietze2017ecological" role="doc-biblioref">Dietze, 2017</a>)</span>. A partir de la evidencia empírica arrojada por el diagnóstico de innovaciones estandarizadas (<a href="#tbl-diagnostico-z-1" class="quarto-xref">Tabla&nbsp;<span>5.5</span></a> y <a href="#tbl-diagnostico-z-2" class="quarto-xref">Tabla&nbsp;<span>5.6</span></a>) y la validación cruzada LODO (<a href="#tbl-lodo" class="quarto-xref">Tabla&nbsp;<span>5.10</span></a>), se identifican siete limitaciones estructurales y metodológicas que delimitan el alcance del modelo actual y motivan las líneas de extensión formalizadas en el <a href="cap6_conclusiones.html" class="quarto-xref"><span>Capítulo 6</span></a>.</p>
+<p>Si bien el modelo SDDE lineal con ruido multiplicativo y forzamiento climático estimado por WLS/CMLE demostró una marcada economía de parámetros frente a los modelos <span class="math inline">\(\text{AR}(\tau)\)</span> en la escala biológica de retraso (<span class="math inline">\(\Delta\mathrm{BIC}\)</span> de hasta <span class="math inline">\(-32.01\)</span>), una calibración probabilística precisa en validación secuencial (<span class="math inline">\(\mathrm{PICP}_{95\%} = 96.30\)</span> %, <span class="math inline">\(\mathrm{RMSE} = 0.002531\)</span>), positividad estricta en el <span class="math inline">\(100\)</span> % de las trayectorias y una sólida interpretabilidad biofísica, todo modelo matemático constituye una abstracción simplificada de la realidad ecológica <span class="citation" data-cites="cuddington2013process dietze2017ecological">(<a href="bibliografia.html#ref-cuddington2013process" role="doc-biblioref">Cuddington et&nbsp;al., 2013</a>; <a href="bibliografia.html#ref-dietze2017ecological" role="doc-biblioref">Dietze, 2017</a>)</span>. A partir de la evidencia empírica arrojada por el diagnóstico de innovaciones estandarizadas (<a href="#tbl-diagnostico-z-1" class="quarto-xref">Tabla&nbsp;<span>5.5</span></a> y <a href="#tbl-diagnostico-z-2" class="quarto-xref">Tabla&nbsp;<span>5.6</span></a>) y la validación cruzada LODO (<a href="#tbl-lodo" class="quarto-xref">Tabla&nbsp;<span>5.10</span></a>), se identifican siete limitaciones estructurales y metodológicas que delimitan el alcance del modelo actual y motivan las líneas de extensión formalizadas en el <a href="cap6_conclusiones.html" class="quarto-xref"><span>Capítulo 6</span></a>.</p>
 <section id="sec-lim-linealidad" class="level3" data-number="5.8.1">
 <h3 data-number="5.8.1" class="anchored" data-anchor-id="sec-lim-linealidad"><span class="header-section-number">5.8.1</span> Supuesto de linealidad en la deriva frente a respuestas ecofisiológicas no lineales</h3>
 <p>La <a href="cap3_modelo.html#eq-sdde" class="quarto-xref">Ecuación&nbsp;<span>3.2</span></a> especifica una función de deriva afín tanto en las variables de estado (<span class="math inline">\(X_t, X_{t-\tau}\)</span>) como en las covariables climáticas <span class="math inline">\(C_t = [\mathrm{Rad}_t, \mathrm{Temp}_t, \mathrm{Prec}_t]^\top\)</span>. Ello supone que el efecto marginal de un incremento de <span class="math inline">\(1\,\text{K}\)</span> en temperatura (<span class="math inline">\(\delta_2\)</span>) o de <span class="math inline">\(1\,\text{W/m}^2\)</span> en radiación (<span class="math inline">\(\delta_1\)</span>) es idéntico a <span class="math inline">\(265\,\text{K}\)</span> (<span class="math inline">\(-8\,^\circ\text{C}\)</span>) que a <span class="math inline">\(293\,\text{K}\)</span> (<span class="math inline">\(20\,^\circ\text{C}\)</span>). Sin embargo, la fisiología vegetal presenta respuestas intrínsecamente no lineales con umbrales cardinales <span class="citation" data-cites="hatfield2015temperature porter1999temperatures">(<a href="bibliografia.html#ref-hatfield2015temperature" role="doc-biblioref">Hatfield &amp; Prueger, 2015</a>; <a href="bibliografia.html#ref-porter1999temperatures" role="doc-biblioref">Porter &amp; Gawith, 1999</a>)</span>:</p>
@@ -2603,13 +2603,13 @@ Thomas, H., &amp; Ougham, H. (2014). The stay-green trait. <em>Journal of Experi
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Carlos Eduardo Chacón Rodríguez — FCFM, UNACH</p>
+<p>Carlos Eduardo Chacón Rodríguez</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/carlos-e-chacon/Linear-SDDE/edit/main/cap5_resultados.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/carlos-e-chacon/Linear-SDDE/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li><li><a href="https://github.com/carlos-e-chacon/Linear-SDDE/blob/main/cap5_resultados.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Dirigida por Dr.&nbsp;Yofre Hernán García Gómez</p>
+<p>FCFM - UNACH</p>
 </div>
   </div>
 </footer>
