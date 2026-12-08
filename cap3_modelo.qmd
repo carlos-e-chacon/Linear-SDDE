@@ -81,7 +81,7 @@ La @tbl-parametros-modelo sintetiza la estructura matemática, el significado ec
 
 | Símbolo | Dominio | Interpretación Biológica y Estadística | Unidad Física |
 |:---:|:---:|:---|:---:|
-| $X(t)$ | $\mathbb{R}^+$ | Índice de verdor cromático ($\text{GCC}$), proxy de biomasa foliar activa | Adimensional |
+| $X(t)$ | $\mathbb{R}^+$ | Índice de verdor cromático ($\text{GCC}$), indicador de biomasa foliar activa | Adimensional |
 | $\alpha$ | $\mathbb{R}$ | Tasa de crecimiento intrínseco o deriva basal del dosel | $\text{días}^{-1}$ |
 | $\beta$ | $\mathbb{R}$ | Coeficiente de retroalimentación y autorregulación instantánea | $\text{días}^{-1}$ |
 | $\gamma$ | $\mathbb{R}$ | Coeficiente de retroalimentación retardada (memoria fisiológica) | $\text{días}^{-1}$ |
