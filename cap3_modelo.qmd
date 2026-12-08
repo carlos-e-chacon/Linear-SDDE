@@ -510,13 +510,13 @@ $$
 \hat{\boldsymbol{\theta}}_{\text{WLS}} - \boldsymbol{\theta} = (\mathbf{X}^\top \mathbf{W} \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{W} \boldsymbol{\epsilon} = \left(\frac{1}{n}\sum_{t=\tau}^{N-2} X_t^{-2}\mathbf{x}_t \mathbf{x}_t^\top\right)^{-1}\left(\frac{1}{n}\sum_{t=\tau}^{N-2} X_t^{-1}\mathbf{x}_t z_t\right).
 $$ {#eq-error-estimacion-wls}
 
-Dado que $\{X_t^{-1}\mathbf{x}_t z_t, \mathcal{F}_{t+1}\}$ conforma una secuencia de diferencias de martingala con matriz de varianza condicional $\mathbb{E}[(X_t^{-1}\mathbf{x}_t z_t)(X_t^{-1}\mathbf{x}_t z_t)^\top \mid \mathcal{F}_t] = \sigma^2 X_t^{-2}\mathbf{x}_t \mathbf{x}_t^\top$, la aplicación de la Ley de los Grandes Números y del Teorema del Límite Central para diferencias de martingala ergódicas junto con el Lema de Slutsky [@hamilton1994time] garantiza que, cuando $n \to \infty$:
+Dado que $\{X_t^{-1}\mathbf{x}_t z_t, \mathcal{F}_{t+1}\}$ conforma una secuencia de diferencias de martingala con matriz de varianza condicional $\mathbb{E}[(X_t^{-1}\mathbf{x}_t z_t)(X_t^{-1}\mathbf{x}_t z_t)^\top \mid \mathcal{F}_t] = \sigma^2 X_t^{-2}\mathbf{x}_t \mathbf{x}_t^\top$, la aplicación de la Ley de los Grandes Números y del Teorema del Límite Central para diferencias de martingala ergódicas [@hamilton1994time, Caps. 7 y 8] junto con el Lema de Slutsky [@hamilton1994time; @casella2002statistical] garantiza que, cuando $n \to \infty$:
 
-1. **Consistencia:** $\frac{1}{n}\mathbf{X}^\top \mathbf{W} \mathbf{X} \xrightarrow{p} \boldsymbol{\Sigma}_{xx}^{(W)}(\tau)$ y $\frac{1}{n}\mathbf{X}^\top \mathbf{W} \boldsymbol{\epsilon} \xrightarrow{p} \mathbf{0}$, de donde $\hat{\boldsymbol{\theta}}_{\text{WLS}} \xrightarrow{p} \boldsymbol{\theta}$.
-2. **Normalidad asintótica y eficiencia óptima:** El estimador converge en distribución hacia una normal multivariante que alcanza la cota inferior de Cramér-Rao (y es óptimo en sentido de Gauss-Markov generalizado / Teorema de Aitken frente a OLS):
-   $$
-   \sqrt{n}\left(\hat{\boldsymbol{\theta}}_{\text{WLS}} - \boldsymbol{\theta}\right) \xrightarrow{d} \mathcal{N}_6\!\left(\mathbf{0}, \, \sigma^2 \left[\boldsymbol{\Sigma}_{xx}^{(W)}(\tau)\right]^{-1}\right) \implies \widehat{\operatorname{Var}}\!\left(\hat{\boldsymbol{\theta}}_{\text{WLS}}\right) = \hat{\sigma}_{\text{WLS}}^2 \left(\mathbf{X}^\top \mathbf{W} \mathbf{X}\right)^{-1}.
-   $$ {#eq-covarianza-wls}
+1. **Consistencia:** $\frac{1}{n}\mathbf{X}^\top \mathbf{W} \mathbf{X} \xrightarrow{p} \boldsymbol{\Sigma}_{xx}^{(W)}(\tau)$ y $\frac{1}{n}\mathbf{X}^\top \mathbf{W} \boldsymbol{\epsilon} \xrightarrow{p} \mathbf{0}$, de donde $\hat{\boldsymbol{\theta}}_{\text{WLS}} \xrightarrow{p} \boldsymbol{\theta}$ [@hamilton1994time; @greene2018econometric].
+2. **Normalidad asintótica y eficiencia óptima:** El estimador converge en distribución hacia una normal multivariante que alcanza la cota inferior de Cramér-Rao [@casella2002statistical; @greene2018econometric] y resulta óptimo frente a OLS en el sentido asintótico de Gauss-Markov generalizado / Teorema de Aitken [@greene2018econometric; @montgomery2021introduction]:
+$$
+  \sqrt{n}\left(\hat{\boldsymbol{\theta}}_{\text{WLS}} - \boldsymbol{\theta}\right) \xrightarrow{d} \mathcal{N}_6\!\left(\mathbf{0}, \, \sigma^2 \left[\boldsymbol{\Sigma}_{xx}^{(W)}(\tau)\right]^{-1}\right) \implies \widehat{\operatorname{Var}}\!\left(\hat{\boldsymbol{\theta}}_{\text{WLS}}\right) = \hat{\sigma}_{\text{WLS}}^2 \left(\mathbf{X}^\top \mathbf{W} \mathbf{X}\right)^{-1}.
+$$ {#eq-covarianza-wls}
 
 El **error estándar** de cada parámetro individual $\hat{\theta}_j$ viene dado por la raíz cuadrada del $j$-ésimo elemento diagonal de la matriz de covarianza WLS estimada:
 

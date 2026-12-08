@@ -276,11 +276,14 @@ En el cuaderno computacional, la función `verificar_loglik_wls_exacta(modelo, d
 1. Que la log-verosimilitud de `statsmodels.api.WLS` (`modelo.llf`) coincide exactamente con $\ell_{\text{exacta}}$ (@eq-cap4-llf-exacta), confirmando la inclusión automática del jacobiano $-\sum_{t=1}^{n}\ln(X_t)$.
 2. Que los criterios internos `modelo.aic` y `modelo.bic` de `statsmodels` corresponden a $-2\ell_{\text{exacta}} + 2k_{\text{deriva}}$ y $-2\ell_{\text{exacta}} + k_{\text{deriva}}\ln(n)$ con $k_{\text{deriva}} = 6$ parámetros de deriva (suficiente para optimizar $\tau$ dentro de la misma familia SDDE).
 3. Que, al realizar la comparación competitiva entre familias no anidadas ($\text{SDDE}(\tau)$ multiplicativa frente a $\text{AR}(\tau)$ homocedástico en la @sec-comparacion-sdde-ar), ambos criterios se evalúan con el **conteo completo y simétrico de parámetros** incluyendo el parámetro de difusión/varianza:
-   $$
-   \mathrm{AIC}_{\text{CMLE}} = -2\ell_{\text{exacta}} + 2k_{\text{SDDE}}, \qquad
-   \mathrm{BIC}_{\text{CMLE}} = -2\ell_{\text{exacta}} + k_{\text{SDDE}}\ln(n), \qquad k_{\text{SDDE}} = 6 + 1 = 7,
-   $$ {#eq-cap4-aic-bic-k7}
-   contrastado frente a $k_{\text{AR}} = (\tau + 1) + 1 = \tau + 2$ en `AutoReg`.
+$$
+\begin{aligned}
+\mathrm{AIC}_{\text{CMLE}}  = -2\ell_{\text{exacta}} +& 2k_{\text{SDDE}},\qquad  
+\mathrm{BIC}_{\text{CMLE}} = -2\ell_{\text{exacta}} + k_{\text{SDDE}}\ln(n),\\ 
+& k_{\text{SDDE}} = 6 + 1 = 7,&
+\end{aligned}
+$$ {#eq-cap4-aic-bic-k7}
+contrastado frente a $k_{\text{AR}} = (\tau + 1) + 1 = \tau + 2$ en `AutoReg`.
 
 ### Verificación empírica de los supuestos sobre las innovaciones estandarizadas $\hat{z}_t$ {#sec-verificacion-supuestos-z}
 
@@ -315,9 +318,7 @@ $$
 \mathrm{AIC}_{\text{libre}}(\tau) = n_{\text{libre}}(\tau)\left[\ln(2\pi) + 1 + \ln\!\left(\hat{\sigma}_{\text{MLE}}^2(\tau)\right)\right] + 2\sum_{t=\tau}^{N_p - 2}\ln(X_t) + 2k.
 $$ {#eq-aic-libre-wls}
 
-Dado que en nuestros registros fenológicos la varianza de difusión multiplicativa es del orden de $\hat{\sigma}_{\text{MLE}}^2 \approx 5.2 \times 10^{-5}$ y el estado satisface $X_t \approx 0.34$, cada observación adicional aporta aproximadamente $[\ln(2\pi) + 1 + \ln(5.2 \times 10^{-5})] + 2\ln(0.34) \approx -7.03 - 2.16 \approx -9.19$ unidades al valor de $\mathrm{AIC}_{\text{libre}}(\tau)$. Por consiguiente, cada vez que $\tau$ disminuye en un día, el modelo incorpora una transición adicional y su $\mathrm{AIC}_{\text{libre}}$ desciende artificialmente en alrededor de $9.2$ unidades con independencia de la calidad del ajuste dinámico, lo que sesgaría trivialmente la selección hacia $\tau_{\text{mín}}$.
-
-Para suprimir por completo este sesgo de tamaño muestral, en la función `construir_dataset_sdde` se impone el **protocolo de truncamiento por muestra común**, fijando el corte inicial de todos los modelos candidatos en el retraso máximo de la malla:
+Dado que en nuestros registros fenológicos la varianza de difusión multiplicativa es del orden de $\hat{\sigma}_{\text{MLE}}^2 \approx 5.2 \times 10^{-5}$ y el estado satisface $X_t \approx 0.34$, cada observación adicional aporta aproximadamente $[\ln(2\pi) + 1 + \ln(5.2 \times 10^{-5})] + 2\ln(0.34) \approx -7.03 - 2.16 \approx -9.19$ unidades al valor de $\mathrm{AIC}_{\text{libre}}(\tau)$. Por consiguiente, cada vez que $\tau$ disminuye en un día, el modelo incorpora una transición adicional y su $\mathrm{AIC}_{\text{libre}}$ desciende artificialmente en alrededor de $9.2$ unidades con independencia de la calidad del ajuste dinámico, lo que sesgaría trivialmente la selección hacia $\tau_{\text{mín}}$. Para suprimir por completo este sesgo de tamaño muestral, en la función `construir_dataset_sdde` se impone el **protocolo de truncamiento por muestra común**, fijando el corte inicial de todos los modelos candidatos en el retraso máximo de la malla:
 
 $$
 \tau_{\text{corte}} = \tau_{\text{máx}} = 23 \text{ días}.

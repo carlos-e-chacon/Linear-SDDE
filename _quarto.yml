@@ -51,8 +51,8 @@ book:
   page-navigation: true
   downloads: [pdf]
   page-footer:
-    left: "Carlos Eduardo Chacón Rodríguez — FCFM, UNACH"
-    right: "Dirigida por Dr. Yofre Hernán García Gómez"
+    left: "Carlos Eduardo Chacón Rodríguez"
+    right: "FCFM - UNACH"
 
 comments:
   hypothesis: true
